@@ -34,8 +34,8 @@ window.BENMAR_CONFIG = {
   // Dejá "" para mostrar los avatares diferenciados (#0F2942 / #009B8D).
   // Para usar fotos reales, guardalas en /assets y escribí la ruta, ej: "assets/marcos.jpg"
   teamPhotos: {
-    marcos: "",
-    marianela: "",
+    marcos: "assets/marcos.jpg",
+    marianela: "assets/marianela.jpg",
   },
 
   // Año del footer
