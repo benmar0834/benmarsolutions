@@ -27,8 +27,8 @@ window.BENMAR_CONFIG = {
   // Dejá "" para mostrar el placeholder profesional con iniciales.
   // Para usar fotos reales, guardalas en /assets y escribí la ruta, ej: "assets/marcos.jpg"
   teamPhotos: {
-    marcos: "",
-    marianela: "",
+    marcos: "assets/marcos.jpg",
+    marianela: "assets/marianela.jpg",
   },
 
   // Año del footer

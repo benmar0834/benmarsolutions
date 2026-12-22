@@ -1142,6 +1142,14 @@ h1, h2, h3, h4 {
   object-position: center top;
 }
 
+[data-team-avatar="marcos"] img {
+  object-position: center 22%;
+}
+
+[data-team-avatar="marianela"] img {
+  object-position: center 78%;
+}
+
 .team-name {
   font-size: 1.32rem;
   font-weight: 800;
