@@ -455,7 +455,10 @@ h1, h2, h3, h4 {
 .hero-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
+  max-width: 100%;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--navy);
@@ -465,6 +468,7 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-full);
   box-shadow: var(--shadow-xs);
   margin-bottom: 24px;
+  text-align: center;
 }
 
 .hero-badge-dot {
@@ -1491,17 +1495,18 @@ textarea.form-control {
    ========================================================================== */
 @media (max-width: 1024px) {
   .grid-4 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero-grid,
   .cta-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 
   .hero-content {
     text-align: center;
+    max-width: 100%;
   }
 
   .hero-subtitle {
@@ -1529,7 +1534,7 @@ textarea.form-control {
   .steps-grid,
   .grid-2,
   .team-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1593,7 +1598,7 @@ textarea.form-control {
   }
 
   .grid-4 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
