@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benmar Solutions — Tecnología simple para negocios reales</title>
+  <meta
+    name="description"
+    content="Benmar Solutions: estudio de soluciones digitales y sistemas de gestión a medida en Argentina. Del papel y el Excel a un sistema claro y a tu medida. Trabajo 100% remoto."
+  />
+
+  <!-- Tipografía geométrica moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/jpeg" href="assets/logo-benmar.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       NAVBAR SUPERIOR
+       ==================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="Benmar Solutions - Inicio">
+        <span class="brand-logo-wrap" aria-hidden="true">
+          <img src="assets/logo-benmar.jpg" alt="" class="brand-logo-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">BENMAR</span>
+          <span class="brand-sub">SOLUTIONS</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#problemas">Qué resolvemos</a></li>
+          <li><a href="#soluciones">Soluciones</a></li>
+          <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#whatsapp" class="btn btn-primary btn-sm" data-whatsapp-link>
+          Pedir Diagnóstico
+        </a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menú"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#problemas">Qué resolvemos</a></li>
+      <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#vista-previa">Vista previa</a></li>
+      <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#whatsapp" class="btn btn-primary" data-whatsapp-link>
+      Pedir Diagnóstico
+    </a>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION (PORTADA)
+         ==================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>Soluciones digitales a medida · 100% Remoto</span>
+          </div>
+
+          <h1 class="hero-title">
+            Del papel y el Excel a un sistema <span class="accent">claro y a tu medida.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Tecnología simple para negocios reales. Simplificamos la gestión de comercios,
+            clubes, centros médicos y PyMEs en toda Argentina. Trabajo 100% remoto.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#whatsapp" class="btn btn-primary btn-lg" data-whatsapp-link>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              Pedí tu diagnóstico sin compromiso
+            </a>
+            <a href="#vista-previa" class="btn btn-secondary btn-lg">
+              Ver ejemplos
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span class="hero-trust-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Trato directo con fundadores
+            </span>
+            <span class="hero-trust-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Sin software enlatado
+            </span>
+            <span class="hero-trust-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Soporte continuo
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="hero-mockup-frame">
+            <img
+              src="assets/hero-dashboard.jpg"
+              alt="Mockup conceptual de panel de control de Benmar Solutions mostrando socios, pagos al día, agenda de turnos y alertas"
+              class="hero-mockup-img"
+            />
+          </div>
+
+          <div class="hero-caption">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>Ejemplo conceptual de sistema de gestión</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EL PROBLEMA QUE RESOLVEMOS
+         ==================================================================== -->
+    <section class="section" id="problemas">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Qué resolvemos</span>
+          <h2 class="section-title">Ordenamos el caos administrativo del día a día</h2>
+          <p class="section-subtitle">
+            No vendemos software lleno de botones que nadie usa. Escuchamos cómo trabaja tu negocio hoy
+            para eliminar los cuellos de botella que te hacen perder tiempo y plata.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="problem-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+            </div>
+            <h3>Información dispersa en papel, cuadernos y WhatsApp</h3>
+            <p>
+              Datos repartidos en fichas, chats sueltos y múltiples planillas de Excel sin conectar
+              que dificultan encontrar lo importante.
+            </p>
+          </article>
+
+          <article class="problem-card reveal reveal-delay-1">
+            <div class="icon-box icon-box-navy" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+                <line x1="7" y1="15" x2="11" y2="15" />
+              </svg>
+            </div>
+            <h3>Descontrol en el cobro de cuotas, pagos y vencimientos</h3>
+            <p>
+              Dificultad para saber al instante quién pagó, quién tiene deuda pendiente o qué
+              vencimientos caen esta semana.
+            </p>
+          </article>
+
+          <article class="problem-card reveal reveal-delay-2">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <h3>Turnos, asistencias y agendas desordenadas</h3>
+            <p>
+              Superposición de horarios, cancelaciones sin aviso y falta de historial claro por
+              cliente, socio o paciente.
+            </p>
+          </article>
+
+          <article class="problem-card reveal reveal-delay-3">
+            <div class="icon-box icon-box-navy" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3>Pérdida de tiempo en tareas administrativas repetitivas</h3>
+            <p>
+              Horas cargando los mismos datos a mano todos los días en procesos que podrían
+              resolverse en pocos clics.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SOLUCIONES POR RUBRO
+         ==================================================================== -->
+    <section class="section section-soft" id="soluciones">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Soluciones por rubro</span>
+          <h2 class="section-title">Sistemas adaptables a tu forma de trabajar</h2>
+          <p class="section-subtitle">
+            Cada organización es distinta. Estos son algunos ejemplos de lo que construimos,
+            siempre diseñados desde cero según tu necesidad real.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="solution-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div class="solution-content">
+              <h3>Clubes y Gimnasios</h3>
+              <div class="solution-tagline">Socios, cuotas y vencimientos.</div>
+              <p>
+                Registro digital de socios, control de pagos, carnets o accesos, seguimiento de
+                vencimientos y alertas automáticas.
+              </p>
+              <span class="solution-outcome">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Cero papeles y control claro de morosidad
+              </span>
+            </div>
+          </article>
+
+          <article class="solution-card reveal reveal-delay-1">
+            <div class="icon-box icon-box-navy" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <div class="solution-content">
+              <h3>Centros Médicos y de Salud</h3>
+              <div class="solution-tagline">Turnos, legajos y seguimiento.</div>
+              <p>
+                Legajos digitales, gestión ágil de turnos, registro de asistencias, seguimiento de
+                documentación y respaldo de facturación.
+              </p>
+              <span class="solution-outcome">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Atención ordenada e historial al día
+              </span>
+            </div>
+          </article>
+
+          <article class="solution-card reveal">
+            <div class="icon-box icon-box-navy" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </div>
+            <div class="solution-content">
+              <h3>Comercios y PyMEs</h3>
+              <div class="solution-tagline">Clientes, stock, pedidos y caja.</div>
+              <p>
+                Control de clientes, stock actualizado, pedidos, presupuestos, caja diaria y
+                reportes simples de ventas desde cualquier dispositivo.
+              </p>
+              <span class="solution-outcome">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Visibilidad real del negocio en tiempo real
+              </span>
+            </div>
+          </article>
+
+          <article class="solution-card reveal reveal-delay-1">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+            <div class="solution-content">
+              <h3>Academias y Estudios</h3>
+              <div class="solution-tagline">Alumnos, asistencias y aranceles.</div>
+              <p>
+                Padrón de alumnos o clientes, comisiones, registro de asistencias, cobranza de
+                aranceles y comunicación organizada.
+              </p>
+              <span class="solution-outcome">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Menos carga administrativa y más foco en crecer
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <p class="solutions-note reveal">
+          ¿Tu rubro no figura en la lista? <strong>Contanos tu caso:</strong> nos adaptamos a
+          cualquier negocio, institución o estudio que necesite ordenar su gestión.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MOCKUPS / VISTA PREVIA DE SISTEMAS (Placeholder de Portafolio)
+         ==================================================================== -->
+    <section class="section" id="vista-previa">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Vista previa de sistemas</span>
+          <h2 class="section-title">Así se ve una gestión clara y simple</h2>
+          <p class="section-subtitle">
+            Explorá prototipos conceptuales de las pantallas que diseñamos. Este espacio está listo
+            para incorporar próximamente casos reales implementados en Argentina.
+          </p>
+        </div>
+
+        <div class="mockup-tabs reveal" role="tablist" aria-label="Ejemplos de pantallas de gestión">
+          <button
+            class="mockup-tab active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-mockup-tab="cuotas"
+            data-tab-title="Control de Cuotas de Socios"
+          >
+            Control de Cuotas de Socios
+          </button>
+          <button
+            class="mockup-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-mockup-tab="turnos"
+            data-tab-title="Agenda de Turnos y Asistencias"
+          >
+            Agenda de Turnos y Asistencias
+          </button>
+          <button
+            class="mockup-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-mockup-tab="caja"
+            data-tab-title="Resumen de Caja y Pedidos"
+          >
+            Caja Diaria y Pedidos
+          </button>
+        </div>
+
+        <div class="mockup-stage reveal reveal-delay-1">
+          <div class="mockup-window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="window-title" data-window-title>Control de Cuotas de Socios</div>
+            <span class="prototype-pill">Prototipo conceptual</span>
+          </div>
+
+          <!-- Panel 1: Control de Cuotas de Socios -->
+          <div class="mockup-panel active" role="tabpanel" data-mockup-panel="cuotas">
+            <div class="mockup-kpi-row">
+              <div class="kpi-box">
+                <div class="kpi-label">Socios activos</div>
+                <div class="kpi-value">348</div>
+                <div class="kpi-meta">+12 este mes</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Cuotas al día</div>
+                <div class="kpi-value teal">92%</div>
+                <div class="kpi-meta">320 socios al día</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Próximos vencimientos</div>
+                <div class="kpi-value amber">18</div>
+                <div class="kpi-meta">Vencen en los próximos 5 días</div>
+              </div>
+            </div>
+
+            <div class="mockup-table-wrap">
+              <table class="mockup-table">
+                <thead>
+                  <tr>
+                    <th>Socio</th>
+                    <th>Plan / Actividad</th>
+                    <th>Vencimiento</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Lucía Fernández</strong></td>
+                    <td>Pase Libre · Gimnasio</td>
+                    <td>10 / 01 / 2027</td>
+                    <td><span class="status-badge status-ok">Al día</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Martín Gómez</strong></td>
+                    <td>Fútbol Senior · Club</td>
+                    <td>24 / 12 / 2026</td>
+                    <td><span class="status-badge status-warn">Por vencer</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sofía Pereyra</strong></td>
+                    <td>Natación · 3 veces por semana</td>
+                    <td>05 / 01 / 2027</td>
+                    <td><span class="status-badge status-ok">Al día</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Diego Morales</strong></td>
+                    <td>Musculación · Mañana</td>
+                    <td>15 / 12 / 2026</td>
+                    <td><span class="status-badge status-due">Vencida</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Panel 2: Agenda de Turnos y Asistencias -->
+          <div class="mockup-panel" role="tabpanel" data-mockup-panel="turnos">
+            <div class="mockup-kpi-row">
+              <div class="kpi-box">
+                <div class="kpi-label">Turnos de hoy</div>
+                <div class="kpi-value">24</div>
+                <div class="kpi-meta">4 consultorios activos</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Confirmados</div>
+                <div class="kpi-value teal">19</div>
+                <div class="kpi-meta">Recordatorio enviado</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">En espera / Pendientes</div>
+                <div class="kpi-value amber">5</div>
+                <div class="kpi-meta">Sin confirmar aún</div>
+              </div>
+            </div>
+
+            <div class="agenda-list">
+              <div class="agenda-item">
+                <span class="agenda-time">09:30</span>
+                <div class="agenda-info">
+                  <div class="agenda-name">Carolina López</div>
+                  <div class="agenda-detail">Control general · Legajo #1042</div>
+                </div>
+                <span class="status-badge status-ok">Confirmado</span>
+              </div>
+              <div class="agenda-item">
+                <span class="agenda-time">10:15</span>
+                <div class="agenda-info">
+                  <div class="agenda-name">Tomás Herrera</div>
+                  <div class="agenda-detail">Sesión de seguimiento · Profesional: Dra. Ruiz</div>
+                </div>
+                <span class="status-badge status-info">En sala</span>
+              </div>
+              <div class="agenda-item">
+                <span class="agenda-time">11:00</span>
+                <div class="agenda-info">
+                  <div class="agenda-name">Valentina Castro</div>
+                  <div class="agenda-detail">Primera consulta · Recordatorio enviado por WhatsApp</div>
+                </div>
+                <span class="status-badge status-warn">Pendiente</span>
+              </div>
+              <div class="agenda-item">
+                <span class="agenda-time">11:45</span>
+                <div class="agenda-info">
+                  <div class="agenda-name">Nicolás Silva</div>
+                  <div class="agenda-detail">Evaluación y entrega de documentación</div>
+                </div>
+                <span class="status-badge status-ok">Confirmado</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Caja Diaria y Pedidos -->
+          <div class="mockup-panel" role="tabpanel" data-mockup-panel="caja">
+            <div class="mockup-kpi-row">
+              <div class="kpi-box">
+                <div class="kpi-label">Ventas del día</div>
+                <div class="kpi-value teal">$ 485.200</div>
+                <div class="kpi-meta">14 operaciones registradas</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Pedidos pendientes</div>
+                <div class="kpi-value">6</div>
+                <div class="kpi-meta">3 listos para retirar</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Alertas de stock bajo</div>
+                <div class="kpi-value amber">4</div>
+                <div class="kpi-meta">Requieren reposición</div>
+              </div>
+            </div>
+
+            <div class="mockup-table-wrap">
+              <table class="mockup-table">
+                <thead>
+                  <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>#2048</strong></td>
+                    <td>Distribuidora Norte</td>
+                    <td>$ 142.500</td>
+                    <td><span class="status-badge status-ok">Entregado</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#2049</strong></td>
+                    <td>Kiosco Central</td>
+                    <td>$ 68.000</td>
+                    <td><span class="status-badge status-info">Listo para retirar</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#2050</strong></td>
+                    <td>Ana Rodríguez</td>
+                    <td>$ 34.700</td>
+                    <td><span class="status-badge status-warn">En preparación</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <p class="disclaimer-note reveal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>
+            <strong>Prototipos conceptuales:</strong> los datos mostrados son ilustrativos.
+            Espacio reservado para reemplazar por casos reales a medida que sumamos nuevos proyectos.
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CÓMO TRABAJAMOS (3 PASOS HORIZONTALES)
+         ==================================================================== -->
+    <section class="section section-soft" id="como-trabajamos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Cómo trabajamos</span>
+          <h2 class="section-title">Un proceso simple en 3 pasos</h2>
+          <p class="section-subtitle">
+            Sin frenar tu trabajo diario ni complicarte con tecnicismos. Te acompañamos desde la
+            primera charla hasta que todo el equipo domina el sistema.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-number">01</div>
+            <h3>Diagnóstico inicial</h3>
+            <p>
+              Una charla remota sin compromiso para entender cómo trabajás hoy y detectar los puntos
+              que te hacen perder tiempo o dinero.
+            </p>
+          </article>
+
+          <article class="step-card reveal reveal-delay-1">
+            <div class="step-number">02</div>
+            <h3>Diseño e implementación a medida</h3>
+            <p>
+              Armamos tu sistema por etapas, ordenando y migrando tus datos actuales para que puedas
+              empezar a usarlo sin frenar tu operación.
+            </p>
+          </article>
+
+          <article class="step-card reveal reveal-delay-2">
+            <div class="step-number">03</div>
+            <h3>Capacitación y soporte continuo</h3>
+            <p>
+              Capacitamos a tu equipo y te acompañamos mes a mes con actualizaciones, respaldos y
+              soporte técnico cercano.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         NOSOTROS (EQUIPO FUNDADOR)
+         ==================================================================== -->
+    <section class="section" id="nosotros">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Nosotros</span>
+          <h2 class="section-title">Dos hermanos, contacto directo sin intermediarios</h2>
+          <p class="section-subtitle">
+            En Benmar Solutions hablás siempre con los fundadores. Combinamos desarrollo técnico
+            sólido con orden administrativo real.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <div class="team-avatar">
+              <div
+                class="team-avatar-inner"
+                data-team-avatar="marcos"
+                data-team-name="Marcos Benítez"
+              >
+                <span class="team-initials">MB</span>
+                <span class="team-photo-hint">Foto aquí</span>
+              </div>
+            </div>
+            <h3 class="team-name">Marcos Benítez</h3>
+            <div class="team-role">Co-fundador | Tecnología y Sistemas</div>
+            <p class="team-bio">
+              Desarrollo a medida, arquitectura, integraciones, seguridad y soporte técnico
+              continuo para que tu sistema sea rápido, claro y confiable.
+            </p>
+          </article>
+
+          <article class="team-card reveal reveal-delay-1">
+            <div class="team-avatar">
+              <div
+                class="team-avatar-inner"
+                data-team-avatar="marianela"
+                data-team-name="Marianela Benítez"
+              >
+                <span class="team-initials">MB</span>
+                <span class="team-photo-hint">Foto aquí</span>
+              </div>
+            </div>
+            <h3 class="team-name">Marianela Benítez</h3>
+            <div class="team-role">Co-fundadora | Gestión y Procesos</div>
+            <p class="team-bio">
+              Relevamiento inicial, ordenamiento de información, migración de datos, capacitación al
+              equipo y seguimiento cercano.
+            </p>
+          </article>
+        </div>
+
+        <p class="team-promise reveal">
+          Trabajamos de forma 100% remota para comercios, clubes, centros médicos, academias y PyMEs
+          en toda Argentina.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN FINAL CTA / CONTACTO
+         ==================================================================== -->
+    <section class="cta-section" id="contacto">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-inner">
+            <h2 class="cta-title">¿Listo para ordenar la gestión de tu negocio?</h2>
+            <p class="cta-subtitle">
+              Cada negocio es distinto, por eso no usamos precios cerrados genéricos. Escribinos
+              para coordinar una breve reunión remota y recibir una propuesta pensada exactamente
+              para lo que necesitás.
+            </p>
+
+            <a href="#whatsapp" class="btn btn-light btn-lg" data-whatsapp-link>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              Solicitar diagnóstico por WhatsApp
+            </a>
+
+            <div class="cta-channels">
+              <a href="mailto:contacto@benmarsolutions.com" class="channel-link" data-email-link>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span data-email-text>contacto@benmarsolutions.com</span>
+              </a>
+
+              <a href="#instagram" class="channel-link" data-instagram-link>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                <span>Instagram</span>
+              </a>
+
+              <a href="#linkedin" class="channel-link" data-linkedin-link>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="footer-copy">
+          Copyright © <span data-year>2026</span> Benmar Solutions — Modalidad remota para toda Argentina.
+        </div>
+        <div class="footer-tagline">Tecnología simple para negocios reales.</div>
+      </div>
+
+      <div class="footer-socials" aria-label="Redes sociales y contacto">
+        <a href="#whatsapp" class="social-icon-btn" data-whatsapp-link aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+        </a>
+        <a href="mailto:contacto@benmarsolutions.com" class="social-icon-btn" data-email-link aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+        </a>
+        <a href="#instagram" class="social-icon-btn" data-instagram-link aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+        <a href="#linkedin" class="social-icon-btn" data-linkedin-link aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Configuración centralizada (editar links, correo y fotos aquí) -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
