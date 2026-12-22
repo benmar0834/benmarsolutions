@@ -7,16 +7,17 @@
 
   const cfg = window.BENMAR_CONFIG || {};
   const contact = cfg.contact || {};
+  const formCfg = cfg.contactForm || {};
   const photos = cfg.teamPhotos || {};
 
-  // 1. Construir URL de WhatsApp (o fallback placeholder #whatsapp)
-  function getWhatsAppHref() {
+  // 1. Construir URL de WhatsApp (o fallback placeholder)
+  function getWhatsAppHref(customText) {
     const cleanNumber = (contact.whatsappNumber || "").replace(/[^\d]/g, "");
     if (cleanNumber.length >= 8) {
-      const msg = encodeURIComponent(contact.whatsappMessage || "");
+      const msg = encodeURIComponent(customText || contact.whatsappMessage || "");
       return `https://wa.me/${cleanNumber}${msg ? `?text=${msg}` : ""}`;
     }
-    return contact.whatsappFallbackHref || "#whatsapp";
+    return contact.whatsappFallbackHref || "#contacto";
   }
 
   const waHref = getWhatsAppHref();
@@ -29,6 +30,17 @@
       el.setAttribute("rel", "noopener noreferrer");
     }
   });
+
+  // Botón flotante discreto -> WhatsApp si está configurado, sino #contacto
+  const floatBtn = document.querySelector("[data-float-cta]");
+  if (floatBtn) {
+    floatBtn.setAttribute("href", isRealWa ? waHref : "#contacto");
+    if (isRealWa) {
+      floatBtn.setAttribute("target", "_blank");
+      floatBtn.setAttribute("rel", "noopener noreferrer");
+      floatBtn.setAttribute("aria-label", "Escribinos por WhatsApp");
+    }
+  }
 
   // 2. Aplicar Email y Redes Sociales desde config.js
   if (contact.email) {
@@ -54,7 +66,7 @@
   applySocialLink("[data-instagram-link]", contact.instagramUrl);
   applySocialLink("[data-linkedin-link]", contact.linkedinUrl);
 
-  // 3. Reemplazar placeholders de foto del equipo si hay rutas en config.js
+  // 3. Reemplazar avatares diferenciados si hay rutas de fotos reales en config.js
   Object.entries(photos).forEach(([key, src]) => {
     if (!src) return;
     const container = document.querySelector(`[data-team-avatar="${key}"]`);
@@ -73,11 +85,7 @@
   const navbar = document.getElementById("navbar");
   function handleScroll() {
     if (!navbar) return;
-    if (window.scrollY > 12) {
-      navbar.classList.add("scrolled");
-    } else {
-      navbar.classList.remove("scrolled");
-    }
+    navbar.classList.toggle("scrolled", window.scrollY > 12);
   }
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
@@ -109,7 +117,7 @@
     });
   }
 
-  // 7. Tabs interactivos de la vista previa de sistemas (mockups)
+  // 7. Tabs interactivos de "Vista previa de sistemas"
   const tabs = document.querySelectorAll("[data-mockup-tab]");
   const panels = document.querySelectorAll("[data-mockup-panel]");
   const windowTitle = document.querySelector("[data-window-title]");
@@ -136,7 +144,74 @@
     });
   });
 
-  // 8. Animaciones sutiles al hacer scroll (IntersectionObserver)
+  // 8. Formulario de contacto (preparado para Formspree / WhatsApp)
+  const form = document.getElementById("contact-form");
+  const statusEl = document.getElementById("form-status");
+
+  if (form && statusEl) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = (form.elements.nombre?.value || "").trim();
+      const rubro = (form.elements.rubro?.value || "").trim();
+      const mensaje = (form.elements.mensaje?.value || "").trim();
+
+      if (!nombre || !rubro || !mensaje) {
+        statusEl.textContent = "Por favor completá los tres campos para poder responderte mejor.";
+        statusEl.className = "form-status error";
+        return;
+      }
+
+      const submitBtn = form.querySelector("button[type='submit']");
+      if (submitBtn) submitBtn.disabled = true;
+
+      const endpoint = (formCfg.formspreeEndpoint || "").trim();
+
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ nombre, rubro, mensaje }),
+          });
+          if (!res.ok) throw new Error("Error en el envío");
+          statusEl.textContent = "¡Gracias! Recibimos tu consulta y te respondemos a la brevedad.";
+          statusEl.className = "form-status success";
+          form.reset();
+        } catch {
+          statusEl.textContent =
+            "No pudimos enviar el formulario en este momento. Escribinos por WhatsApp o por correo.";
+          statusEl.className = "form-status error";
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+        return;
+      }
+
+      // Si hay WhatsApp configurado, abre el mensaje ya armado
+      if (isRealWa) {
+        const text = `Hola Benmar Solutions! Soy ${nombre} (${rubro}). Necesito ordenar: ${mensaje}`;
+        window.open(getWhatsAppHref(text), "_blank", "noopener,noreferrer");
+        statusEl.textContent = "Abrimos WhatsApp con tu consulta lista para enviar.";
+        statusEl.className = "form-status success";
+        form.reset();
+        if (submitBtn) submitBtn.disabled = false;
+        return;
+      }
+
+      // Modo demo / placeholder
+      statusEl.textContent =
+        "Consulta registrada en modo vista previa. Conectá Formspree o tu número de WhatsApp en config.js para recibir los mensajes.";
+      statusEl.className = "form-status success";
+      form.reset();
+      if (submitBtn) submitBtn.disabled = false;
+    });
+  }
+
+  // 9. Animaciones sutiles al hacer scroll (IntersectionObserver)
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealItems.length > 0) {
     const observer = new IntersectionObserver(

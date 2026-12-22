@@ -2,8 +2,8 @@
  * BENMAR SOLUTIONS — Configuración centralizada
  * ============================================
  * Editá este archivo para actualizar rápidamente links,
- * correo electrónico, redes sociales, fotos del equipo y
- * casos del portafolio sin tocar el resto del código.
+ * correo electrónico, formulario, redes sociales y fotos
+ * del equipo sin tocar el resto del código.
  */
 
 window.BENMAR_CONFIG = {
@@ -15,7 +15,7 @@ window.BENMAR_CONFIG = {
     whatsappMessage:
       "Hola Benmar Solutions, quiero pedir un diagnóstico sin compromiso para ordenar la gestión de mi negocio.",
     // Mientras whatsappNumber esté vacío, los botones usarán este link placeholder:
-    whatsappFallbackHref: "#whatsapp",
+    whatsappFallbackHref: "#contacto",
 
     email: "contacto@benmarsolutions.com",
     instagramUrl: "#instagram", // Ej: "https://instagram.com/benmarsolutions"
@@ -23,12 +23,19 @@ window.BENMAR_CONFIG = {
     locationLabel: "Modalidad remota · Toda Argentina",
   },
 
+  // Formulario de contacto (opcional)
+  // Para conectarlo a Formspree, pegá tu endpoint acá, ej: "https://formspree.io/f/tu-id"
+  // Si queda vacío y configurás whatsappNumber, enviará la consulta armada por WhatsApp.
+  contactForm: {
+    formspreeEndpoint: "",
+  },
+
   // Fotos del equipo fundador (opcional)
-  // Dejá "" para mostrar el placeholder profesional con iniciales.
+  // Dejá "" para mostrar los avatares diferenciados (#0F2942 / #009B8D).
   // Para usar fotos reales, guardalas en /assets y escribí la ruta, ej: "assets/marcos.jpg"
   teamPhotos: {
-    marcos: "assets/marcos.jpg",
-    marianela: "assets/marianela.jpg",
+    marcos: "",
+    marianela: "",
   },
 
   // Año del footer

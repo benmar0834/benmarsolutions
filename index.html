@@ -9,15 +9,17 @@
     content="Benmar Solutions: estudio de soluciones digitales y sistemas de gestión a medida en Argentina. Del papel y el Excel a un sistema claro y a tu medida. Trabajo 100% remoto."
   />
 
-  <!-- Tipografía geométrica moderna -->
+  <!-- Favicon (nuevo isotipo transparente) -->
+  <link rel="icon" type="image/png" href="assets/isotipo-benmar.png" />
+
+  <!-- Tipografías Google Fonts: Space Grotesk + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="icon" type="image/jpeg" href="assets/logo-benmar.jpg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -27,9 +29,11 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#inicio" class="brand" aria-label="Benmar Solutions - Inicio">
-        <span class="brand-logo-wrap" aria-hidden="true">
-          <img src="assets/logo-benmar.jpg" alt="" class="brand-logo-img" />
-        </span>
+        <img
+          src="assets/isotipo-benmar.png"
+          alt="Isotipo Benmar Solutions"
+          class="brand-isotipo"
+        />
         <span class="brand-text">
           <span class="brand-name">BENMAR</span>
           <span class="brand-sub">SOLUTIONS</span>
@@ -47,7 +51,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#whatsapp" class="btn btn-primary btn-sm" data-whatsapp-link>
+        <a href="#contacto" class="btn btn-primary btn-sm" data-whatsapp-link>
           Pedir Diagnóstico
         </a>
         <button
@@ -78,7 +82,7 @@
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
-    <a href="#whatsapp" class="btn btn-primary" data-whatsapp-link>
+    <a href="#contacto" class="btn btn-primary" data-whatsapp-link>
       Pedir Diagnóstico
     </a>
   </div>
@@ -105,7 +109,7 @@
           </p>
 
           <div class="hero-ctas">
-            <a href="#whatsapp" class="btn btn-primary btn-lg" data-whatsapp-link>
+            <a href="#contacto" class="btn btn-primary btn-lg" data-whatsapp-link>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
               </svg>
@@ -142,19 +146,88 @@
           <div class="hero-mockup-frame">
             <img
               src="assets/hero-dashboard.jpg"
-              alt="Mockup conceptual de panel de control de Benmar Solutions mostrando socios, pagos al día, agenda de turnos y alertas"
+              alt="Panel de control de Benmar Solutions mostrando socios, pagos al día, agenda de turnos y alertas"
               class="hero-mockup-img"
             />
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="hero-caption">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="16" x2="12" y2="12" />
-              <line x1="12" y1="8" x2="12.01" y2="8" />
-            </svg>
-            <span>Ejemplo conceptual de sistema de gestión</span>
-          </div>
+    <!-- ====================================================================
+         ANTES VS. DESPUÉS (IDENTIDAD DE MARCA)
+         ==================================================================== -->
+    <section class="compare-section" aria-label="Comparativa antes y después">
+      <div class="container">
+        <div class="compare-grid reveal">
+          <article class="compare-card compare-before">
+            <div class="compare-head">
+              <h3>El caos de todos los días</h3>
+              <span class="compare-badge">Antes</span>
+            </div>
+            <ul class="compare-list">
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </span>
+                <span>Cuadernos y fichas en papel</span>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </span>
+                <span>Excels desactualizados</span>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </span>
+                <span>Pagos y turnos perdidos en WhatsApp</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="compare-card compare-after">
+            <div class="compare-head">
+              <h3>Gestión clara y en orden</h3>
+              <span class="compare-badge">Con Benmar</span>
+            </div>
+            <ul class="compare-list">
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span>Todo en un solo panel</span>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span>Alertas automáticas de vencimientos</span>
+              </li>
+              <li class="compare-item">
+                <span class="compare-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span>Accesible desde celular y PC</span>
+              </li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -162,7 +235,7 @@
     <!-- ====================================================================
          EL PROBLEMA QUE RESOLVEMOS
          ==================================================================== -->
-    <section class="section" id="problemas">
+    <section class="section section-soft" id="problemas">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">Qué resolvemos</span>
@@ -241,7 +314,7 @@
     <!-- ====================================================================
          SOLUCIONES POR RUBRO
          ==================================================================== -->
-    <section class="section section-soft" id="soluciones">
+    <section class="section" id="soluciones">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">Soluciones por rubro</span>
@@ -356,16 +429,15 @@
     </section>
 
     <!-- ====================================================================
-         MOCKUPS / VISTA PREVIA DE SISTEMAS (Placeholder de Portafolio)
+         MOCKUPS / VISTA PREVIA DE SISTEMAS (Tabs interactivas)
          ==================================================================== -->
-    <section class="section" id="vista-previa">
+    <section class="section section-soft" id="vista-previa">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">Vista previa de sistemas</span>
           <h2 class="section-title">Así se ve una gestión clara y simple</h2>
           <p class="section-subtitle">
-            Explorá prototipos conceptuales de las pantallas que diseñamos. Este espacio está listo
-            para incorporar próximamente casos reales implementados en Argentina.
+            Modelos de referencia — 100% adaptables a tu negocio.
           </p>
         </div>
 
@@ -396,7 +468,7 @@
             role="tab"
             aria-selected="false"
             data-mockup-tab="caja"
-            data-tab-title="Resumen de Caja y Pedidos"
+            data-tab-title="Caja Diaria y Pedidos"
           >
             Caja Diaria y Pedidos
           </button>
@@ -408,7 +480,7 @@
               <span></span><span></span><span></span>
             </div>
             <div class="window-title" data-window-title>Control de Cuotas de Socios</div>
-            <span class="prototype-pill">Prototipo conceptual</span>
+            <div class="window-spacer" aria-hidden="true"></div>
           </div>
 
           <!-- Panel 1: Control de Cuotas de Socios -->
@@ -581,25 +653,13 @@
             </div>
           </div>
         </div>
-
-        <p class="disclaimer-note reveal">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="16" x2="12" y2="12" />
-            <line x1="12" y1="8" x2="12.01" y2="8" />
-          </svg>
-          <span>
-            <strong>Prototipos conceptuales:</strong> los datos mostrados son ilustrativos.
-            Espacio reservado para reemplazar por casos reales a medida que sumamos nuevos proyectos.
-          </span>
-        </p>
       </div>
     </section>
 
     <!-- ====================================================================
-         CÓMO TRABAJAMOS (3 PASOS HORIZONTALES)
+         CÓMO TRABAJAMOS (BLOQUE OSCURO #0F2942)
          ==================================================================== -->
-    <section class="section section-soft" id="como-trabajamos">
+    <section class="section section-dark" id="como-trabajamos">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">Cómo trabajamos</span>
@@ -657,14 +717,13 @@
 
         <div class="team-grid">
           <article class="team-card reveal">
-            <div class="team-avatar">
+            <div class="team-avatar team-avatar-navy">
               <div
                 class="team-avatar-inner"
                 data-team-avatar="marcos"
                 data-team-name="Marcos Benítez"
               >
-                <span class="team-initials">MB</span>
-                <span class="team-photo-hint">Foto aquí</span>
+                <span class="team-initial" aria-hidden="true">M</span>
               </div>
             </div>
             <h3 class="team-name">Marcos Benítez</h3>
@@ -676,14 +735,13 @@
           </article>
 
           <article class="team-card reveal reveal-delay-1">
-            <div class="team-avatar">
+            <div class="team-avatar team-avatar-teal">
               <div
                 class="team-avatar-inner"
                 data-team-avatar="marianela"
                 data-team-name="Marianela Benítez"
               >
-                <span class="team-initials">MB</span>
-                <span class="team-photo-hint">Foto aquí</span>
+                <span class="team-initial" aria-hidden="true">M</span>
               </div>
             </div>
             <h3 class="team-name">Marianela Benítez</h3>
@@ -703,52 +761,101 @@
     </section>
 
     <!-- ====================================================================
-         SECCIÓN FINAL CTA / CONTACTO
+         SECCIÓN FINAL CTA / CONTACTO (#0F2942 + FORMULARIO)
          ==================================================================== -->
     <section class="cta-section" id="contacto">
       <div class="container">
         <div class="cta-box reveal">
-          <div class="cta-inner">
-            <h2 class="cta-title">¿Listo para ordenar la gestión de tu negocio?</h2>
-            <p class="cta-subtitle">
-              Cada negocio es distinto, por eso no usamos precios cerrados genéricos. Escribinos
-              para coordinar una breve reunión remota y recibir una propuesta pensada exactamente
-              para lo que necesitás.
-            </p>
+          <div class="cta-grid">
+            <div class="cta-copy">
+              <h2 class="cta-title">¿Listo para ordenar la gestión de tu negocio?</h2>
+              <p class="cta-subtitle">
+                Cada negocio es distinto, por eso no usamos precios cerrados genéricos. Escribinos
+                para coordinar una breve reunión remota y recibir una propuesta pensada exactamente
+                para lo que necesitás.
+              </p>
 
-            <a href="#whatsapp" class="btn btn-light btn-lg" data-whatsapp-link>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-              </svg>
-              Solicitar diagnóstico por WhatsApp
-            </a>
-
-            <div class="cta-channels">
-              <a href="mailto:contacto@benmarsolutions.com" class="channel-link" data-email-link>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
+              <a href="#contacto" class="btn btn-light btn-lg" data-whatsapp-link>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                 </svg>
-                <span data-email-text>contacto@benmarsolutions.com</span>
+                Solicitar diagnóstico por WhatsApp
               </a>
 
-              <a href="#instagram" class="channel-link" data-instagram-link>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-                <span>Instagram</span>
-              </a>
+              <div class="cta-channels">
+                <a href="mailto:contacto@benmarsolutions.com" class="channel-link" data-email-link>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                  <span data-email-text>contacto@benmarsolutions.com</span>
+                </a>
 
-              <a href="#linkedin" class="channel-link" data-linkedin-link>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect x="2" y="9" width="4" height="12" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
-                <span>LinkedIn</span>
-              </a>
+                <a href="#instagram" class="channel-link" data-instagram-link>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+
+                <a href="#linkedin" class="channel-link" data-linkedin-link>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-form-card">
+              <h3>Envianos tu consulta</h3>
+              <p>Contanos brevemente sobre tu negocio y te respondemos en el día.</p>
+
+              <form id="contact-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="nombre">Nombre</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Ej: Laura Pérez"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="rubro">Rubro de tu negocio</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="rubro"
+                    name="rubro"
+                    placeholder="Ej: Gimnasio, consultorio, comercio..."
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="mensaje">¿Qué necesitás ordenar?</label>
+                  <textarea
+                    class="form-control"
+                    id="mensaje"
+                    name="mensaje"
+                    placeholder="Ej: Control de cuotas, turnos, caja diaria..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  Enviar consulta
+                </button>
+                <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+              </form>
             </div>
           </div>
         </div>
@@ -769,7 +876,7 @@
       </div>
 
       <div class="footer-socials" aria-label="Redes sociales y contacto">
-        <a href="#whatsapp" class="social-icon-btn" data-whatsapp-link aria-label="WhatsApp">
+        <a href="#contacto" class="social-icon-btn" data-whatsapp-link aria-label="WhatsApp">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
           </svg>
@@ -798,7 +905,20 @@
     </div>
   </footer>
 
-  <!-- Configuración centralizada (editar links, correo y fotos aquí) -->
+  <!-- Botón flotante discreto (lleva a #contacto o WhatsApp cuando se configure) -->
+  <a
+    href="#contacto"
+    class="floating-cta"
+    data-float-cta
+    aria-label="Ir a contacto"
+    title="Pedir diagnóstico"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  </a>
+
+  <!-- Configuración centralizada -->
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
