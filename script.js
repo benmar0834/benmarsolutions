@@ -1,5 +1,5 @@
 /**
- * BENMAR SOLUTIONS — Interactividad principal & Demos en vivo (v4)
+ * BENMAR SOLUTIONS — Interactividad principal & 4 Demos con UI/UX Propia (v5)
  */
 
 (function () {
@@ -9,7 +9,7 @@
   const contact = cfg.contact || {};
   const formCfg = cfg.contactForm || {};
 
-  // 1. Selector de Tema Oscuro / Claro (Dark Obsidian por defecto)
+  // 1. Selector de Tema Oscuro / Claro de la web principal de Benmar
   const themeToggle = document.getElementById("theme-toggle");
   const savedTheme = localStorage.getItem("benmar-theme");
   if (savedTheme === "light") {
@@ -122,11 +122,12 @@
   }
 
   // =========================================================================
-  // 8. SHOWCASE DE PROYECTOS & 4 DEMOS INTERACTIVAS EN VIVO
+  // 8. ORQUESTADOR DE LAS 4 DEMOS CON IDENTIDAD Y UX PROPIA
   // =========================================================================
   const tabs = document.querySelectorAll("[data-mockup-tab]");
   const panels = document.querySelectorAll("[data-mockup-panel]");
   const projectCards = document.querySelectorAll("[data-project-card]");
+  const stageBox = document.getElementById("mockup-stage-box");
   const windowTitle = document.querySelector("[data-window-title]");
   const toastEl = document.getElementById("demo-live-toast");
   const demoStageEl = document.getElementById("demo-interactiva");
@@ -135,19 +136,19 @@
   const demoPrefills = {
     gimnasio: {
       rubro: "Gimnasio / Centro Deportivo",
-      msg: "Hola! Vi la demo de FitCore y me gustaría cotizar una aplicación web para administrar socios, cuotas y accesos.",
+      msg: "Hola! Probé la demo de TitanFit Club y quiero cotizar una app web con acceso QR, control de socios y vencimientos.",
     },
     packaging: {
-      rubro: "Emprendimiento / Marca Comercial",
-      msg: "Hola! Vi la demo de EcoPack y quiero una landing page informativa con catálogo y cotizador para mi marca.",
+      rubro: "Emprendimiento de Packaging / Marca",
+      msg: "Hola! Probé la demo editorial de Kraft & Co. y me gustaría una landing page comercial con cotizador a medida.",
     },
     ecommerce: {
-      rubro: "Tienda Online / E-Commerce",
-      msg: "Hola! Vi la demo de PipoKids y quiero desarrollar un e-commerce autogestionable con carrito y pagos.",
+      rubro: "Tienda Infantil / E-Commerce",
+      msg: "Hola! Probé la tienda Nubecita Kids y quiero desarrollar un e-commerce con diseño propio, carrito y medios de pago.",
     },
     construccion: {
       rubro: "PyME Construcción / Corralón",
-      msg: "Hola! Vi la demo de ObraStock y necesito un sistema de gestión básico para stock, listas de precios y presupuestos.",
+      msg: "Hola! Probé Austral ERP y necesito un sistema de gestión para stock, listas de precios y presupuestos/remitos.",
     },
   };
 
@@ -160,7 +161,7 @@
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => {
       toastEl.textContent = "";
-    }, 4200);
+    }, 4500);
   }
 
   function formatARS(num) {
@@ -169,6 +170,10 @@
 
   function activateDemo(targetKey, shouldScroll) {
     activeDemoKey = targetKey;
+
+    if (stageBox) {
+      stageBox.setAttribute("data-active-brand", targetKey);
+    }
 
     tabs.forEach((t) => {
       const isMatch = t.getAttribute("data-mockup-tab") === targetKey;
@@ -213,7 +218,7 @@
     });
   });
 
-  // Pre-llenado inteligente del formulario de contacto según el proyecto elegido
+  // Pre-llenado inteligente del formulario de contacto
   const rubroInput = document.getElementById("rubro");
   const mensajeInput = document.getElementById("mensaje");
   const nombreInput = document.getElementById("nombre");
@@ -242,11 +247,54 @@
     });
   }
 
-  // --- Interactividad Demo 1: Gimnasio ---
+  // =========================================================================
+  // DEMO 01: TITANFIT CLUB (Molinete QR/DNI + Ocupación en Sala + Cards)
+  // =========================================================================
   const gymFilterBtns = document.querySelectorAll("[data-gym-filter]");
-  const gymRows = document.querySelectorAll("#gym-members-tbody tr");
+  const gymCards = document.querySelectorAll("#titan-members-grid [data-gym-status]");
   const gymCheckinCounter = document.getElementById("gym-checkins-count");
+  const titanOccLabel = document.getElementById("titan-occ-label");
+  const titanOccFill = document.getElementById("titan-occ-fill");
+  const titanScanBtn = document.getElementById("titan-scan-btn");
+  const titanDniInput = document.getElementById("titan-dni-input");
+  const titanScanFeedback = document.getElementById("titan-scan-feedback");
+
   let gymCheckins = 87;
+  let gymInRoom = 65;
+  const gymCapacity = 90;
+
+  function registerGymEntry(memberLabel) {
+    gymCheckins += 1;
+    gymInRoom = Math.min(gymCapacity, gymInRoom + 1);
+    if (gymCheckinCounter) gymCheckinCounter.textContent = String(gymCheckins);
+    if (titanOccLabel) titanOccLabel.textContent = `${gymInRoom} / ${gymCapacity}`;
+    if (titanOccFill) {
+      titanOccFill.style.width = `${Math.round((gymInRoom / gymCapacity) * 100)}%`;
+    }
+    if (titanScanFeedback) {
+      titanScanFeedback.textContent = `✓ ACCESO HABILITADO — ${memberLabel} · Molinete liberado`;
+      titanScanFeedback.style.color = "#ccff00";
+    }
+    showDemoToast(`TitanFit: Ingreso validado (${memberLabel}) · Ocupación actual ${gymInRoom}/${gymCapacity}.`);
+  }
+
+  if (titanScanBtn) {
+    titanScanBtn.addEventListener("click", () => {
+      const typed = (titanDniInput?.value || "").trim();
+      const label = typed ? `DNI ${typed}` : "QR Pase Libre";
+      registerGymEntry(label);
+      if (titanDniInput) titanDniInput.value = "";
+    });
+  }
+
+  if (titanDniInput) {
+    titanDniInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        titanScanBtn?.click();
+      }
+    });
+  }
 
   gymFilterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -254,9 +302,9 @@
       gymFilterBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
 
-      gymRows.forEach((row) => {
-        const status = row.getAttribute("data-gym-status");
-        row.style.display = filter === "all" || status === filter ? "" : "none";
+      gymCards.forEach((card) => {
+        const status = card.getAttribute("data-gym-status");
+        card.style.display = filter === "all" || status === filter ? "" : "none";
       });
     });
   });
@@ -264,43 +312,45 @@
   document.querySelectorAll("[data-gym-checkin]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (btn.classList.contains("done")) return;
-      gymCheckins += 1;
-      if (gymCheckinCounter) gymCheckinCounter.textContent = String(gymCheckins);
-      btn.textContent = "✓ Ingresó hoy";
+      btn.textContent = "✓ EN SALA";
       btn.classList.add("done");
-      showDemoToast("Acceso validado e ingreso registrado en tiempo real.");
+      registerGymEntry("Socio verificado");
     });
   });
 
   document.querySelectorAll("[data-gym-remind]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      btn.textContent = "✓ Aviso enviado";
+      btn.textContent = "✓ ENVIADO";
       btn.classList.add("done");
-      showDemoToast("Recordatorio automático de cuota enviado al WhatsApp del socio.");
+      showDemoToast("TitanFit: Link de renovación enviado automáticamente por WhatsApp.");
     });
   });
 
-  // --- Interactividad Demo 2: Landing Packaging ---
+  // =========================================================================
+  // DEMO 02: KRAFT & CO. (Selector Ilustrado + Acabado + Volumen)
+  // =========================================================================
   const packLineBtns = document.querySelectorAll("[data-pack-line]");
+  const packFinishBtns = document.querySelectorAll("[data-pack-finish]");
   const packQtyBtns = document.querySelectorAll("[data-pack-qty]");
   const packSelectedLine = document.getElementById("pack-selected-line");
   const packUnitPrice = document.getElementById("pack-unit-price");
   const packTotalNote = document.getElementById("pack-total-note");
   const packDemoCta = document.getElementById("pack-demo-cta");
 
-  let currentPackLine = "Cajas Mailer E-Commerce";
+  let currentPackLine = "Caja Mailer E-Commerce";
   let currentPackBase = 680;
+  let currentFinishMult = 1;
+  let currentFinishName = "Kraft 1 Tinta";
   let currentPackQty = 500;
   let currentPackDisc = 0.85;
 
   function updatePackQuote() {
-    const unit = Math.round(currentPackBase * currentPackDisc);
+    const unit = Math.round(currentPackBase * currentFinishMult * currentPackDisc);
     const total = unit * currentPackQty;
-    const days = currentPackQty >= 1000 ? "10 días hábiles" : "7 días hábiles";
-    if (packSelectedLine) packSelectedLine.textContent = `Línea: ${currentPackLine}`;
+    if (packSelectedLine) packSelectedLine.textContent = currentPackLine;
     if (packUnitPrice) packUnitPrice.textContent = `${formatARS(unit)} c/u`;
     if (packTotalNote) {
-      packTotalNote.textContent = `Total tirada (${currentPackQty} u.): ${formatARS(total)} · Entrega en ${days}`;
+      packTotalNote.textContent = `Total ${currentPackQty} u.: ${formatARS(total)} · ${currentFinishName}`;
     }
   }
 
@@ -310,6 +360,16 @@
       btn.classList.add("active");
       currentPackLine = btn.getAttribute("data-pack-line") || currentPackLine;
       currentPackBase = Number(btn.getAttribute("data-pack-base")) || 680;
+      updatePackQuote();
+    });
+  });
+
+  packFinishBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      packFinishBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFinishMult = Number(btn.getAttribute("data-pack-finish")) || 1;
+      currentFinishName = btn.getAttribute("data-finish-name") || "Kraft 1 Tinta";
       updatePackQuote();
     });
   });
@@ -327,17 +387,25 @@
   if (packDemoCta) {
     packDemoCta.addEventListener("click", () => {
       showDemoToast(
-        `En la landing real, este botón abre WhatsApp con "${currentPackQty} u. de ${currentPackLine}" ya cargado.`
+        `Kraft & Co.: Se preparó consulta WhatsApp por ${currentPackQty} u. de ${currentPackLine} (${currentFinishName}).`
       );
     });
   }
 
-  // --- Interactividad Demo 3: E-Commerce Niños ---
+  // =========================================================================
+  // DEMO 03: NUBECITA KIDS (Filtros + Selector Talles + Bolsita Interactiva)
+  // =========================================================================
   const kidsFilterBtns = document.querySelectorAll("[data-kids-filter]");
   const kidsCards = document.querySelectorAll("[data-kids-age]");
   const kidsCartDisplay = document.getElementById("kids-cart-display");
+  const kidsCartReset = document.getElementById("kids-cart-reset");
   let kidsCartCount = 1;
   let kidsCartTotal = 28900;
+
+  function renderKidsBag() {
+    if (!kidsCartDisplay) return;
+    kidsCartDisplay.textContent = `🛍️ Mi Bolsita (${kidsCartCount}) · ${formatARS(kidsCartTotal)}`;
+  }
 
   kidsFilterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -351,30 +419,120 @@
     });
   });
 
+  document.querySelectorAll("[data-nube-size]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const parent = chip.parentElement;
+      parent?.querySelectorAll("[data-nube-size]").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      showDemoToast(`Nubecita Kids: Talle ${chip.textContent} seleccionado.`);
+    });
+  });
+
   document.querySelectorAll("[data-kids-add]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const price = Number(btn.getAttribute("data-kids-add")) || 0;
       kidsCartCount += 1;
       kidsCartTotal += price;
-      if (kidsCartDisplay) {
-        kidsCartDisplay.textContent = `🛒 Carrito (${kidsCartCount}) · ${formatARS(kidsCartTotal)}`;
-      }
+      renderKidsBag();
       const prev = btn.textContent;
-      btn.textContent = "✓ Agregado";
+      btn.textContent = "¡Listo! ♥";
       btn.classList.add("done");
-      showDemoToast(`Producto sumado al carrito · Subtotal actualizado: ${formatARS(kidsCartTotal)}`);
+      showDemoToast(`Nubecita Kids: Sumado a tu bolsita · Total ${formatARS(kidsCartTotal)}`);
       setTimeout(() => {
         btn.textContent = prev;
         btn.classList.remove("done");
-      }, 1200);
+      }, 1100);
     });
   });
 
-  // --- Interactividad Demo 4: Sistema Gestión PyME Construcción ---
+  if (kidsCartReset) {
+    kidsCartReset.addEventListener("click", () => {
+      kidsCartCount = 0;
+      kidsCartTotal = 0;
+      renderKidsBag();
+      showDemoToast("Nubecita Kids: Bolsita vaciada.");
+    });
+  }
+
+  // =========================================================================
+  // DEMO 04: AUSTRAL ERP (Buscador SKU + Ajuste +5% + Remito Split-View Vivo)
+  // =========================================================================
+  const australSearch = document.getElementById("austral-search-input");
+  const erpRows = document.querySelectorAll("[data-erp-row]");
   const erpRaiseBtn = document.getElementById("erp-raise-prices");
   const erpPdfBtn = document.getElementById("erp-export-pdf");
+  const erpClearBtn = document.getElementById("erp-clear-quote");
   const erpPriceCells = document.querySelectorAll("[data-erp-price]");
+  const quoteLinesEl = document.getElementById("austral-quote-lines");
+  const subtotalEl = document.getElementById("austral-subtotal");
+  const discountEl = document.getElementById("austral-discount");
+  const totalEl = document.getElementById("austral-total");
+
   let erpMultiplier = 1;
+  let quoteItems = [
+    { name: "Cemento Portland 50kg", base: 11800, qty: 10 },
+    { name: "Hierro ADN 8mm 12m", base: 14500, qty: 4 },
+  ];
+
+  function renderAustralQuote() {
+    if (!quoteLinesEl) return;
+    if (quoteItems.length === 0) {
+      quoteLinesEl.innerHTML = `<li class="austral-line-item" style="border-left-color:#94a3b8; color:#64748b;">Sin ítems — usá "+ Remito" en la tabla</li>`;
+      if (subtotalEl) subtotalEl.textContent = "$ 0";
+      if (discountEl) discountEl.textContent = "- $ 0";
+      if (totalEl) totalEl.textContent = "$ 0";
+      return;
+    }
+
+    let sub = 0;
+    quoteLinesEl.innerHTML = quoteItems
+      .map((item) => {
+        const unitNow = Math.round(item.base * erpMultiplier);
+        const lineTotal = unitNow * item.qty;
+        sub += lineTotal;
+        return `<li class="austral-line-item">
+          <span><strong>${item.qty}x</strong> ${item.name}</span>
+          <strong>${formatARS(lineTotal)}</strong>
+        </li>`;
+      })
+      .join("");
+
+    const disc = Math.round(sub * 0.1);
+    const finalTotal = sub - disc;
+    if (subtotalEl) subtotalEl.textContent = formatARS(sub);
+    if (discountEl) discountEl.textContent = `- ${formatARS(disc)}`;
+    if (totalEl) totalEl.textContent = formatARS(finalTotal);
+  }
+
+  renderAustralQuote();
+
+  if (australSearch) {
+    australSearch.addEventListener("input", () => {
+      const q = australSearch.value.trim().toLowerCase();
+      erpRows.forEach((row) => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = !q || text.includes(q) ? "" : "none";
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-erp-add]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const row = btn.closest("[data-erp-row]");
+      if (!row) return;
+      const name = row.getAttribute("data-erp-name") || "Material";
+      const base = Number(row.getAttribute("data-erp-base")) || 0;
+
+      const existing = quoteItems.find((i) => i.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        quoteItems.push({ name, base, qty: 1 });
+      }
+      renderAustralQuote();
+      showDemoToast(`Austral ERP: "${name}" sumado al Presupuesto #PRE-0489.`);
+    });
+  });
 
   if (erpRaiseBtn) {
     erpRaiseBtn.addEventListener("click", () => {
@@ -383,20 +541,30 @@
         const base = Number(cell.getAttribute("data-erp-price")) || 0;
         cell.textContent = formatARS(base * erpMultiplier);
       });
+      renderAustralQuote();
+
       if (erpMultiplier === 1) {
-        erpRaiseBtn.textContent = "⚡ +5% Actualizar lista proveedor";
-        showDemoToast("Lista de precios restaurada a sus valores base.");
+        erpRaiseBtn.textContent = "⚡ +5% Lista Proveedor";
+        showDemoToast("Austral ERP: Lista de precios restaurada a valores base.");
       } else {
         const pct = Math.round((erpMultiplier - 1) * 100);
-        erpRaiseBtn.textContent = `⚡ +5% Aplicado (+${pct}% acum.)`;
-        showDemoToast(`Precios de materiales actualizados un +5% al instante en todo el catálogo.`);
+        erpRaiseBtn.textContent = `⚡ +${pct}% Aplicado`;
+        showDemoToast(`Austral ERP: Precios de depósito y presupuesto actualizados (+5%) al instante.`);
       }
+    });
+  }
+
+  if (erpClearBtn) {
+    erpClearBtn.addEventListener("click", () => {
+      quoteItems = [];
+      renderAustralQuote();
+      showDemoToast("Austral ERP: Renglones del presupuesto reiniciados.");
     });
   }
 
   if (erpPdfBtn) {
     erpPdfBtn.addEventListener("click", () => {
-      showDemoToast("Presupuesto #00412 generado en PDF con membrete de la PyME listo para enviar.");
+      showDemoToast("Austral ERP: Remito / Presupuesto #PRE-0489 emitido en PDF listo para imprimir o enviar.");
     });
   }
 
