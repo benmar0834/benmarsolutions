@@ -7,20 +7,56 @@
  */
 
 window.BENMAR_CONFIG = {
-  // Información de contacto
+  // Información de contacto general
   contact: {
     // Reemplazá por tu número con código de país (sin +, sin espacios ni guiones).
     // Ejemplo para Argentina: "5491112345678"
     whatsappNumber: "",
     whatsappMessage:
-      "Hola Benmar Solutions, quiero pedir un diagnóstico sin compromiso para ordenar la gestión de mi negocio.",
+      "Hola Benmar Solutions! Vi su página web y me gustaría consultar por un proyecto digital a medida.",
     // Mientras whatsappNumber esté vacío, los botones usarán este link placeholder:
     whatsappFallbackHref: "#contacto",
 
     email: "contacto@benmarsolutions.com",
     instagramUrl: "#instagram", // Ej: "https://instagram.com/benmarsolutions"
-    linkedinUrl: "#linkedin",   // Ej: "https://linkedin.com/company/benmarsolutions"
-    locationLabel: "Modalidad remota · Toda Argentina",
+    linkedinUrl: "https://www.linkedin.com/in/benmar0834/",
+    locationLabel: "Modalidad 100% remota · Toda Argentina",
+  },
+
+  // Perfiles de LinkedIn de los co-fundadores
+  founders: {
+    marcos: {
+      name: "Marcos Benítez",
+      linkedinUrl: "https://www.linkedin.com/in/benmar0834/",
+      mainPhoto: "assets/marcos-aws.jpg",
+      gallery: [
+        {
+          src: "assets/marcos-aws.jpg",
+          label: "En AWS Argentina",
+          caption: "Marcos Benítez — Jefe de Seguridad Física (Team Leader) en AWS Argentina.",
+        },
+        {
+          src: "assets/marcos-office.jpg",
+          label: "Día a día",
+          caption: "Liderazgo de equipos, cultura tecnológica y estándares globales.",
+        },
+        {
+          src: "assets/marcos-viaje.jpg",
+          label: "Viajes & Naturaleza",
+          caption: "Recorriendo paisajes de Argentina — pasión por viajar y desconectar al aire libre.",
+        },
+      ],
+    },
+    marianela: {
+      name: "Marianela Benítez",
+      nickname: "Mona",
+      linkedinUrl: "https://www.linkedin.com/in/marianela-benitez/",
+      mainPhoto: "assets/marianela.jpg",
+    },
+    familyPhoto: {
+      src: "assets/familia-benitez.jpg",
+      caption: "Cinco hermanos y una misma base de valores: unión, palabra cumplida y trabajo en equipo.",
+    },
   },
 
   // Formulario de contacto (opcional)
@@ -28,14 +64,6 @@ window.BENMAR_CONFIG = {
   // Si queda vacío y configurás whatsappNumber, enviará la consulta armada por WhatsApp.
   contactForm: {
     formspreeEndpoint: "",
-  },
-
-  // Fotos del equipo fundador (opcional)
-  // Dejá "" para mostrar los avatares diferenciados (#0F2942 / #009B8D).
-  // Para usar fotos reales, guardalas en /assets y escribí la ruta, ej: "assets/marcos.jpg"
-  teamPhotos: {
-    marcos: "assets/marcos.jpg",
-    marianela: "assets/marianela.jpg",
   },
 
   // Año del footer
