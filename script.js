@@ -569,6 +569,121 @@
   }
 
   // =========================================================================
+  // 8B. ASISTENTE INTERACTIVO PARA PERSONAS SIN CONOCIMIENTO TÉCNICO
+  // =========================================================================
+  const advisorData = {
+    visibilidad: {
+      badge: "✓ Solución recomendada · Presencia Digital",
+      title: "Página Web Profesional o Landing Comercial",
+      desc: "Creamos un sitio moderno, rápido y pensado para el celular que explica con claridad qué hacés, muestra fotos o trabajos reales, genera confianza inmediata y lleva las consultas directo a tu WhatsApp.",
+      step1: "Dependés solo del boca en boca o redes sociales",
+      step2: "Tu web con dominio propio, catálogo y contacto rápido",
+      step3: "Imagen seria en Google y más consultas listas para cerrar",
+      examples: "Ej: profesionales, marcas, constructoras, servicios, estudios, emprendimientos.",
+      rubro: "Página Web / Landing Comercial",
+      msg: "Hola! Usé la guía de su web: quiero tener presencia profesional en internet para recibir más consultas.",
+    },
+    ventas: {
+      badge: "✓ Solución recomendada · Venta Automática 24/7",
+      title: "Tienda Online o Catálogo de Pedidos (Minorista / Mayorista)",
+      desc: "Tus clientes ven tus productos con fotos, precios y variantes (talles, colores o bultos), arman su pedido solos, pagan online o coordinan envío, y vos recibís todo ordenado sin contestar cien mensajes iguales.",
+      step1: "Pasás precios uno por uno y perdés ventas fuera de horario",
+      step2: "Tienda autogestionable con carrito, pagos y control de stock",
+      step3: "Vendés a todo el país las 24 horas con todo automatizado",
+      examples: "Ej: indumentaria, jugueterías, distribuidoras, gastronomía, decoración, repuestos.",
+      rubro: "Tienda Online / Catálogo de Ventas",
+      msg: "Hola! Quiero armar una tienda online o catálogo interactivo para vender mis productos de forma automática.",
+    },
+    turnos: {
+      badge: "✓ Solución recomendada · Autogestión de Clientes",
+      title: "Aplicación Web de Turnos, Reservas o Portal de Socios",
+      desc: "Tus clientes o socios reservan horarios libres desde su celular, pagan señas o abonos, reciben recordatorios para no faltar y consultan su estado o ingresan con QR sin saturar tu teléfono.",
+      step1: "Agenda en papel o WhatsApp colapsado coordinando horarios",
+      step2: "App web con turnos online, padrón digital y recordatorios",
+      step3: "Menos ausencias, cuotas al día y horas libres para vos",
+      examples: "Ej: peluquerías, consultorios, gimnasios, canchas, academias, cabañas.",
+      rubro: "Aplicación Web / Turnero / Portal de Socios",
+      msg: "Hola! Necesito una aplicación web para automatizar turnos, reservas o control de socios/clientes.",
+    },
+    orden: {
+      badge: "✓ Solución recomendada · Orden Operativo Total",
+      title: "Sistema Interno de Gestión hecho 100% a tu Medida",
+      desc: "Reemplazamos cuadernos y planillas desconectadas por un panel privado súper fácil de usar donde controlás stock, listas de precios, presupuestos en PDF, cuentas corrientes, caja diaria y empleados.",
+      step1: "Datos repetidos en cuadernos y Excels donde se pierden números",
+      step2: "Un único sistema pensado exactamente como trabaja tu negocio",
+      step3: "Sabés cuánto ganás, qué falta reponer y quién debe en 1 clic",
+      examples: "Ej: PyMEs, corralones, talleres mecánicos, comercios, fábricas, logística.",
+      rubro: "Sistema de Gestión Interno a Medida",
+      msg: "Hola! Quiero ordenar el control interno de mi negocio (stock, precios, caja o clientes) con un sistema a medida.",
+    },
+    idea: {
+      badge: "✓ Solución recomendada · Desarrollo desde Hoja en Blanco",
+      title: "Tu Propia Aplicación, Plataforma o Proyecto Especial",
+      desc: "¿Tenés una idea para emprender o un flujo de trabajo muy particular que ningún programa estándar resuelve? Nos sentamos con vos, diseñamos las pantallas desde cero y construimos una primera versión real lista para crecer.",
+      step1: "Tenés una gran idea pero no sabés cómo bajarla a tierra",
+      step2: "Boceto visual + desarrollo a medida paso a paso con vos",
+      step3: "Lanzás tu propio producto digital único y escalable",
+      examples: "Ej: plataformas nuevas, startups, portales específicos, herramientas con IA.",
+      rubro: "Idea Propia / Proyecto Especial desde Cero",
+      msg: "Hola! Tengo una idea propia de aplicación/plataforma y me gustaría contarles de qué se trata para desarrollarla.",
+    },
+  };
+
+  const advisorBtns = document.querySelectorAll("[data-advisor-key]");
+  const advBadge = document.getElementById("adv-badge");
+  const advTitle = document.getElementById("adv-title");
+  const advDesc = document.getElementById("adv-desc");
+  const advStep1 = document.getElementById("adv-step-1");
+  const advStep2 = document.getElementById("adv-step-2");
+  const advStep3 = document.getElementById("adv-step-3");
+  const advExamples = document.getElementById("adv-examples");
+  const advCtaBtn = document.getElementById("adv-cta-btn");
+
+  advisorBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-advisor-key");
+      const data = advisorData[key];
+      if (!data) return;
+
+      advisorBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      if (advBadge) advBadge.textContent = data.badge;
+      if (advTitle) advTitle.textContent = data.title;
+      if (advDesc) advDesc.textContent = data.desc;
+      if (advStep1) advStep1.textContent = data.step1;
+      if (advStep2) advStep2.textContent = data.step2;
+      if (advStep3) advStep3.textContent = data.step3;
+      if (advExamples) advExamples.textContent = data.examples;
+      if (advCtaBtn) {
+        advCtaBtn.setAttribute("data-prefill-rubro", data.rubro);
+        advCtaBtn.setAttribute("data-prefill-msg", data.msg);
+      }
+    });
+  });
+
+  // Botones rápidos (Quick Chips) en el formulario de contacto
+  const quickTopicBtns = document.querySelectorAll("[data-quick-topic]");
+  quickTopicBtns.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      quickTopicBtns.forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      const topic = chip.getAttribute("data-quick-topic") || "";
+      if (rubroInput) rubroInput.value = topic;
+      if (mensajeInput && !mensajeInput.value.trim()) {
+        if (topic.includes("asesoramiento")) {
+          mensajeInput.value = "Hola! Todavía no sé exactamente qué herramienta necesito, me gustaría contarles cómo trabajo para que me orienten.";
+        }
+      }
+      if (nombreInput && !nombreInput.value.trim()) {
+        nombreInput.focus();
+      } else if (mensajeInput) {
+        mensajeInput.focus();
+      }
+    });
+  });
+
+  // =========================================================================
   // 9. VISOR LIGHTBOX PARA FOTOS DEL EQUIPO Y FAMILIA
   // =========================================================================
   const lightboxModal = document.getElementById("lightbox-modal");

@@ -3616,6 +3616,441 @@ textarea.form-control {
 }
 
 /* ==========================================================================
+   QUÉ HACEMOS EXPLICADO VISUALMENTE (6 Formatos Ilustrados sin Tecnicismos)
+   ========================================================================== */
+.explainer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.explainer-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--inset-highlight);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.explainer-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.visual-schematic {
+  height: 118px;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.visual-schematic svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.explainer-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-light);
+}
+
+.explainer-card h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.explainer-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.62;
+}
+
+.explainer-ideal {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.explainer-ideal strong {
+  color: var(--amber-light);
+}
+
+/* ==========================================================================
+   ASISTENTE / GUÍA INTERACTIVA ("¿No sabés qué necesita hoy tu negocio?")
+   ========================================================================== */
+.advisor-box {
+  margin-top: 52px;
+  background: var(--bg-card-gradient);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  box-shadow: var(--shadow-md), var(--inset-highlight);
+}
+
+.advisor-header {
+  max-width: 680px;
+  margin-bottom: 26px;
+}
+
+.advisor-header h3 {
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.advisor-header p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.advisor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.advisor-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.advisor-q-btn {
+  text-align: left;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.advisor-q-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  transform: translateX(3px);
+}
+
+.advisor-q-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-light);
+  color: var(--text-primary);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.16);
+}
+
+.advisor-q-arrow {
+  font-family: var(--font-mono);
+  color: var(--accent-light);
+  flex-shrink: 0;
+}
+
+.advisor-result {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.advisor-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: var(--emerald-soft);
+  color: var(--emerald-light);
+  width: fit-content;
+}
+
+.advisor-rec-title {
+  font-size: 1.38rem;
+  font-weight: 800;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+.advisor-rec-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.advisor-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.advisor-flow-box {
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.advisor-flow-step-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber-light);
+  margin-bottom: 4px;
+}
+
+.advisor-flow-step-txt {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.advisor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.advisor-examples-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MURO DE INFINITAS POSIBILIDADES (Más allá de las 4 Demos)
+   ========================================================================== */
+.unlimited-banner {
+  margin-top: 44px;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(99, 102, 241, 0.18), transparent 45%),
+    radial-gradient(circle at 10% 85%, rgba(245, 158, 11, 0.12), transparent 45%),
+    var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.unlimited-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.unlimited-head-copy {
+  max-width: 680px;
+}
+
+.unlimited-head h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.unlimited-head p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.idea-chips-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.idea-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: var(--radius-full);
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.idea-chip:hover {
+  border-color: var(--accent-light);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.idea-chip.idea-chip-custom {
+  border-color: var(--amber-border);
+  background: var(--amber-soft);
+  color: var(--amber-light);
+}
+
+.idea-chip.idea-chip-custom:hover {
+  background: var(--amber);
+  color: #090b10;
+}
+
+/* ==========================================================================
+   PROCESO DE 4 PASOS CON ENTREGABLES CLAROS + PREGUNTAS FRECUENTES (FAQ)
+   ========================================================================== */
+.steps-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.step-deliverable {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--emerald-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--border-accent);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 22px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  color: var(--accent-light);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+  background: var(--accent-soft);
+  border-color: var(--accent-light);
+}
+
+.faq-answer {
+  padding: 0 22px 20px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.68;
+}
+
+/* Quick Chips en Formulario de Contacto */
+.form-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.form-chip-btn {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  transition: all 0.18s ease;
+}
+
+.form-chip-btn:hover,
+.form-chip-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
    Scroll Reveal Animations
    ========================================================================== */
 .reveal {
@@ -3647,11 +4082,17 @@ textarea.form-control {
    Responsive Design
    ========================================================================== */
 @media (max-width: 1040px) {
-  .grid-4 {
+  .grid-4,
+  .steps-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explainer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero-grid,
+  .advisor-grid,
   .origin-grid,
   .cta-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -3691,6 +4132,7 @@ textarea.form-control {
   .nube-grid,
   .austral-workspace,
   .steps-grid,
+  .faq-grid,
   .grid-2,
   .founders-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -3744,6 +4186,9 @@ textarea.form-control {
 
   .command-metrics,
   .cmd-modules,
+  .explainer-grid,
+  .advisor-flow-steps,
+  .steps-grid-4,
   .kraft-catalog-cards,
   .kraft-finishes,
   .grid-4 {
@@ -3752,6 +4197,8 @@ textarea.form-control {
 
   .origin-card,
   .founder-card,
+  .advisor-box,
+  .unlimited-banner,
   .compare-card {
     padding: 24px 20px;
   }
