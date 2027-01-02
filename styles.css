@@ -227,7 +227,7 @@ h1, h2, h3, h4 {
 }
 
 .section {
-  padding: 104px 0;
+  padding: 84px 0;
   position: relative;
 }
 
@@ -367,16 +367,14 @@ h1, h2, h3, h4 {
 .btn-linkedin {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: var(--radius-sm);
-  background: rgba(10, 102, 194, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.32);
-  color: var(--text-primary);
+  gap: 6px;
+  color: var(--text-muted);
   font-family: var(--font-body);
   font-size: 0.86rem;
   font-weight: 600;
-  transition: all 0.2s ease;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 [data-theme="light"] .btn-linkedin {
@@ -386,7 +384,8 @@ h1, h2, h3, h4 {
 }
 
 .btn-linkedin svg {
-  color: #38bdf8;
+  color: var(--text-muted);
+  transition: color 0.18s ease;
 }
 
 [data-theme="light"] .btn-linkedin svg {
@@ -394,15 +393,12 @@ h1, h2, h3, h4 {
 }
 
 .btn-linkedin:hover {
-  background: var(--linkedin);
-  border-color: var(--linkedin);
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(10, 102, 194, 0.35);
+  color: var(--text-primary);
+  border-color: var(--text-primary);
 }
 
 .btn-linkedin:hover svg {
-  color: #ffffff;
+  color: var(--linkedin);
 }
 
 .btn-lg {
@@ -2530,24 +2526,12 @@ h1, h2, h3, h4 {
 }
 
 .founder-workplace {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  color: var(--amber-light);
-  background: var(--amber-soft);
-  border: 1px solid var(--amber-border);
-  padding: 4px 10px;
-  border-radius: var(--radius-xs);
-  width: fit-content;
-  margin-top: 2px;
-}
-
-.founder-workplace.systems {
-  color: var(--cyan);
-  background: var(--cyan-soft);
-  border-color: var(--cyan-border);
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-top: 5px;
+  max-width: 34ch;
 }
 
 .founder-bio {
@@ -2575,7 +2559,7 @@ h1, h2, h3, h4 {
    CTA Final / Contacto
    ========================================================================== */
 .cta-section {
-  padding: 96px 0;
+  padding: 78px 0;
 }
 
 .cta-box {
@@ -2926,39 +2910,17 @@ textarea.form-control {
 }
 
 /* --- Qué hacemos: tres ítems, sin tarjetas con sombra --- */
-.what-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 34px;
-  margin-top: 8px;
-}
 
-.what-item {
-  min-width: 0;
-  padding-top: 20px;
-  border-top: 2px solid var(--border);
-}
-
-.what-item h3 {
-  font-size: 1.16rem;
-  margin-bottom: 10px;
-  letter-spacing: -0.01em;
-}
-
-.what-item p {
-  color: var(--text-muted);
-  line-height: 1.7;
-  font-size: 0.97rem;
-}
 
 .what-footnote {
-  margin-top: 40px;
+  margin: 40px auto 0;
   padding-top: 22px;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.7;
   max-width: 62ch;
+  text-align: center;
 }
 
 @media (max-width: 980px) {
@@ -2971,22 +2933,19 @@ textarea.form-control {
     aspect-ratio: 16 / 10;
   }
 
-  .what-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
-  }
 }
 
 
 /* Nota al pie de las etapas */
 .steps-note {
-  margin-top: 26px;
-  padding-top: 20px;
+  margin: 30px auto 0;
+  padding-top: 22px;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-size: 0.93rem;
   line-height: 1.7;
-  max-width: 70ch;
+  max-width: 62ch;
+  text-align: center;
 }
 
 
