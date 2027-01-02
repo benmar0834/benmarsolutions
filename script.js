@@ -326,6 +326,96 @@
 
 
   // =========================================================================
+  // DEMO: Tienda online con stock sincronizado
+  // =========================================================================
+  // Lo que muestra: el stock baja al sumar al carrito, no al pagar. Cuando
+  // un talle llega a cero el botón se bloquea solo, que es lo que evita
+  // vender algo que ya no está.
+  const tnSizes = document.getElementById("tn-sizes");
+
+  if (tnSizes) {
+    const tnCart = document.getElementById("tn-cart");
+    const tnNote = document.getElementById("tn-note");
+    let unidades = 0;
+    let total = 0;
+
+    tnSizes.addEventListener("click", (e) => {
+      const btn = e.target.closest(".wd-size-btn");
+      if (!btn || btn.disabled) return;
+
+      const fila = btn.closest(".wd-size");
+      const stock = parseInt(fila.getAttribute("data-stock"), 10);
+      const precio = parseInt(fila.getAttribute("data-precio"), 10) || 0;
+      if (!stock || stock <= 0) return;
+
+      const queda = stock - 1;
+      fila.setAttribute("data-stock", String(queda));
+
+      const num = fila.querySelector("[data-stock-num]");
+      const etiqueta = fila.querySelector(".wd-size-stock");
+      if (num) num.textContent = String(queda);
+
+      if (queda === 0) {
+        btn.disabled = true;
+        btn.textContent = "Sin stock";
+        if (etiqueta) {
+          etiqueta.classList.add("agotado");
+          etiqueta.innerHTML = '<b data-stock-num>0</b> · sin stock';
+        }
+      } else if (etiqueta) {
+        etiqueta.innerHTML =
+          '<b data-stock-num>' + queda + '</b> ' +
+          (queda === 1 ? "disponible" : "disponibles");
+      }
+
+      unidades += 1;
+      total += precio;
+      if (tnCart) tnCart.textContent = `Carrito: ${unidades} · ${formatARS(total)}`;
+
+      if (tnNote) {
+        const agotados = tnSizes.querySelectorAll('.wd-size[data-stock="0"]').length;
+        tnNote.textContent = agotados > 1
+          ? "Dos talles agotados. El cliente no los puede ni intentar: no hay sobreventa."
+          : "El stock ya bajó. Si alguien más entra ahora, ve este número, no el de antes.";
+      }
+    });
+  }
+
+  // =========================================================================
+  // DEMO: Consultas de una landing, con el origen identificado
+  // =========================================================================
+  const ldSources = document.getElementById("ld-sources");
+
+  if (ldSources) {
+    const ldList = document.getElementById("ld-list");
+    const ldTotal = document.getElementById("ld-total");
+    const totales = { todas: 24, instagram: 11, google: 8, referido: 5 };
+
+    ldSources.addEventListener("click", (e) => {
+      const btn = e.target.closest(".wd-source");
+      if (!btn) return;
+
+      const fuente = btn.getAttribute("data-fuente");
+
+      ldSources.querySelectorAll(".wd-source").forEach((b) => {
+        b.classList.toggle("on", b === btn);
+      });
+
+      if (ldList) {
+        ldList.querySelectorAll(".wd-lead").forEach((li) => {
+          const visible = fuente === "todas" || li.getAttribute("data-fuente") === fuente;
+          if (visible) li.removeAttribute("hidden");
+          else li.setAttribute("hidden", "");
+        });
+      }
+
+      if (ldTotal && totales[fuente] !== undefined) {
+        ldTotal.textContent = String(totales[fuente]);
+      }
+    });
+  }
+
+  // =========================================================================
   // 9. VISOR LIGHTBOX PARA FOTOS DEL EQUIPO Y FAMILIA
   // =========================================================================
   const lightboxModal = document.getElementById("lightbox-modal");

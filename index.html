@@ -118,15 +118,15 @@
          HERO
          ==================================================================== -->
     <section class="hero" id="inicio">
-      <div class="container hero-grid-solo">
+      <div class="container hero-grid hero-grid-simple">
         <div class="hero-copy">
           <h1 class="hero-title">
             Software a medida para PyMEs y comercios argentinos.
           </h1>
 
           <p class="hero-subtitle">
-            Somos dos hermanos: Marcos, que lidera seguridad en AWS Argentina, y Marianela,
-            que estudia Ingeniería en Sistemas. Ordenamos la operación de tu negocio con
+            Somos dos hermanos: Marcos, que lidera seguridad en AWS Argentina, y Marianela, que
+            desarrolla software y automatiza procesos. Ordenamos la operación de tu negocio con
             herramientas hechas para cómo trabajás vos.
           </p>
 
@@ -143,6 +143,24 @@
             Trabajamos 100% remoto con clientes de todo el país. Hablás directo con nosotros
             dos, no con un comercial.
           </p>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <div
+            class="hero-photo"
+            role="button"
+            tabindex="0"
+            aria-label="Ampliar foto de los hermanos Benítez"
+            data-lightbox-src="assets/familia-benitez.jpg"
+            data-lightbox-caption="Los cinco hermanos Benítez con nuestro papá. Benmar lleva el apellido de la familia."
+          >
+            <img
+              src="assets/familia-benitez.jpg"
+              alt="Marcos y Marianela Benítez junto a sus hermanos y su papá"
+              loading="eager"
+            />
+            <div class="hero-photo-caption">Los hermanos Benítez</div>
+          </div>
         </div>
 
       </div>
@@ -176,7 +194,8 @@
                 Empezamos porque lo veíamos cerca: comercios y PyMEs que perdían horas todos los días
                 peleando con planillas, o sin nada cuando alguien los buscaba en internet. Marcos trae
                 cómo se opera en <strong>AWS Argentina</strong>; Marianela, la
-                <strong>Ingeniería en Sistemas</strong>. Con eso armamos Benmar.
+                <strong>desarrollar sistemas y automatizar procesos</strong> todos los días.
+                Con eso armamos Benmar.
               </p>
 
             </div>
@@ -296,7 +315,7 @@
                   tabindex="0"
                   aria-label="Ampliar foto de Marianela Benítez"
                   data-lightbox-src="assets/marianela.jpg"
-                  data-lightbox-caption="Marianela Benítez, estudiante de Ingeniería en Sistemas y co-fundadora de Benmar Solutions."
+                  data-lightbox-caption="Marianela Benítez, desarrolladora de sistemas y co-fundadora de Benmar Solutions."
                 >
                   <img
                     src="assets/marianela.jpg"
@@ -312,7 +331,7 @@
                   </div>
                   <div class="founder-role">Co-fundadora</div>
                   <div class="founder-workplace systems">
-                    Estudiante de Ingeniería en Sistemas
+                    Desarrollo de sistemas y automatización de procesos
                   </div>
                 </div>
               </div>
@@ -333,9 +352,10 @@
 
             <div class="founder-bio">
               <p>
-                Estudia <strong>Ingeniería en Sistemas</strong>. Es la que se sienta a entender cómo
-                trabajás antes de escribir una línea de código, y después arma las pantallas y le
-                enseña a tu equipo a usarlas.
+                Trabaja en una empresa de software <strong>desarrollando sistemas y automatizando
+                procesos</strong>, y estudia <strong>Ingeniería en Sistemas de Información en la
+                UTN</strong>. Es la que se sienta a entender cómo trabajás antes de escribir una
+                línea de código, y después arma las pantallas y le enseña a tu equipo a usarlas.
               </p>
               <p>
                 En la familia le dicen <strong>"Mona"</strong>. Le gustan los viajes y los animales.
@@ -343,9 +363,9 @@
             </div>
 
             <div class="founder-tags">
-              <span class="founder-tag">Ingeniería en Sistemas</span>
-              <span class="founder-tag">Análisis funcional</span>
-              <span class="founder-tag">Diseño de interfaces</span>
+              <span class="founder-tag">Desarrollo de sistemas</span>
+              <span class="founder-tag">Automatización de procesos</span>
+              <span class="founder-tag">Ingeniería en Sistemas · UTN</span>
               <span class="founder-tag">Viajes y familia</span>
             </div>
 
@@ -374,31 +394,172 @@
           </p>
         </div>
 
-        <div class="what-grid reveal">
-          <article class="what-item">
+        <!-- Sistemas de gestión: la demo grande vive en su propia sección -->
+        <article class="wd-block reveal">
+          <div class="wd-copy">
             <h3>Sistemas de gestión</h3>
             <p>
               Socios, clientes, stock, cuotas y cuentas corrientes en un solo lugar. Cada dato se
               carga una vez. Sirve para gimnasios, consultorios, corralones, academias y estudios.
             </p>
+            <p class="wd-problem">
+              <strong>El problema real:</strong> la plata que alguien <em>dice</em> que cobró no es
+              la misma que se puede verificar contra el banco. Hasta que no se separan las dos
+              cosas, el resultado del mes es una estimación.
+            </p>
+            <a href="#demo" class="wd-link">Ver la demo completa, con sus cuatro secciones →</a>
+          </div>
+
+          <div class="wd-stage wd-stage-quiet">
+            <div class="wd-bar">
+              <span class="wd-bar-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="wd-bar-title">Demo · Sistema de gestión para un gimnasio</span>
+            </div>
+            <div class="wd-preview">
+              <div class="wd-prev-kpi">
+                <b>Cobrado registrado</b>
+                <strong>$ 4.812.000</strong>
+              </div>
+              <div class="wd-prev-kpi ok">
+                <b>Cobrado verificado</b>
+                <strong>$ 3.290.000</strong>
+              </div>
+              <div class="wd-prev-kpi">
+                <b>Resultado real</b>
+                <strong>$ 2.821.600</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+          <!-- ============ DEMO: TIENDA ONLINE ============ -->
+          <article class="wd-block reveal" id="demo-tienda">
+            <div class="wd-copy">
+              <h3>Tiendas online</h3>
+              <p>
+                Catálogo, carrito y cobro propio, sin las comisiones de los marketplaces.
+              </p>
+              <p class="wd-problem">
+                <strong>El problema real:</strong> vendés en el local y en la web al mismo tiempo,
+                y terminás vendiendo algo que ya no tenés. Acá el stock baja cuando alguien suma
+                al carrito, no cuando paga, así dos personas no se pelean por el último talle.
+              </p>
+            </div>
+
+            <div class="wd-stage">
+              <div class="wd-bar">
+                <span class="wd-bar-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="wd-bar-title">Demo · Tienda online con stock sincronizado</span>
+              </div>
+
+              <div class="wd-shop">
+                <div class="wd-shop-head">
+                  <strong>Camperas de polar</strong>
+                  <span class="wd-cart" id="tn-cart">Carrito: 0 · $ 0</span>
+                </div>
+
+                <ul class="wd-sizes" id="tn-sizes">
+                  <li class="wd-size" data-stock="3" data-precio="78000">
+                    <span class="wd-size-name">Talle S</span>
+                    <span class="wd-size-stock"><b data-stock-num>3</b> disponibles</span>
+                    <button type="button" class="wd-size-btn">Sumar</button>
+                  </li>
+                  <li class="wd-size" data-stock="1" data-precio="78000">
+                    <span class="wd-size-name">Talle M</span>
+                    <span class="wd-size-stock"><b data-stock-num>1</b> disponible</span>
+                    <button type="button" class="wd-size-btn">Sumar</button>
+                  </li>
+                  <li class="wd-size" data-stock="0" data-precio="78000">
+                    <span class="wd-size-name">Talle L</span>
+                    <span class="wd-size-stock agotado"><b data-stock-num>0</b> · sin stock</span>
+                    <button type="button" class="wd-size-btn" disabled>Sin stock</button>
+                  </li>
+                  <li class="wd-size" data-stock="5" data-precio="82000">
+                    <span class="wd-size-name">Talle XL</span>
+                    <span class="wd-size-stock"><b data-stock-num>5</b> disponibles</span>
+                    <button type="button" class="wd-size-btn">Sumar</button>
+                  </li>
+                </ul>
+
+                <p class="wd-note" id="tn-note">
+                  Probá sumar el talle M: al quedar en cero, el botón se bloquea solo.
+                </p>
+              </div>
+            </div>
           </article>
 
-          <article class="what-item">
-            <h3>Tiendas online</h3>
-            <p>
-              Catálogo, carrito y cobro propio, sin las comisiones de los marketplaces. Con
-              control de inventario y pedidos conectados a tu gestión.
-            </p>
-          </article>
+          <!-- ============ DEMO: SITIOS Y LANDINGS ============ -->
+          <article class="wd-block wd-block-flip reveal" id="demo-landing">
+            <div class="wd-copy">
+              <h3>Sitios y landings</h3>
+              <p>
+                Para cuando alguien te busca y lo que encuentra tiene que estar a la altura de tu
+                trabajo.
+              </p>
+              <p class="wd-problem">
+                <strong>El problema real:</strong> llegan consultas y no sabés de dónde. Si no
+                sabés qué canal te trae clientes, no sabés dónde poner la plata. Acá cada consulta
+                entra con su origen y va al mismo sistema de gestión, no a un mail que se pierde.
+              </p>
+            </div>
 
-          <article class="what-item">
-            <h3>Sitios y landings</h3>
-            <p>
-              Para cuando alguien te busca y necesitás que lo que encuentre esté a la altura de
-              tu trabajo. Rápidas, medibles y pensadas para que te escriban.
-            </p>
+            <div class="wd-stage">
+              <div class="wd-bar">
+                <span class="wd-bar-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="wd-bar-title">Demo · Consultas con el origen identificado</span>
+              </div>
+
+              <div class="wd-leads">
+                <div class="wd-leads-head">
+                  <strong>Consultas de noviembre</strong>
+                  <span class="wd-leads-total"><b id="ld-total">24</b> en el mes</span>
+                </div>
+
+                <div class="wd-sources" id="ld-sources">
+                  <button type="button" class="wd-source on" data-fuente="todas">
+                    Todas <b>24</b>
+                  </button>
+                  <button type="button" class="wd-source" data-fuente="instagram">
+                    Instagram <b>11</b>
+                  </button>
+                  <button type="button" class="wd-source" data-fuente="google">
+                    Google <b>8</b>
+                  </button>
+                  <button type="button" class="wd-source" data-fuente="referido">
+                    Referidos <b>5</b>
+                  </button>
+                </div>
+
+                <ul class="wd-lead-list" id="ld-list">
+                  <li class="wd-lead" data-fuente="instagram">
+                    <span><strong>Vanina Coria</strong><small>Quiere presupuesto para 40 remeras</small></span>
+                    <span class="wd-lead-src instagram">Instagram</span>
+                  </li>
+                  <li class="wd-lead" data-fuente="google">
+                    <span><strong>Gastón Rivero</strong><small>Buscó "imprenta textil zona sur"</small></span>
+                    <span class="wd-lead-src google">Google</span>
+                  </li>
+                  <li class="wd-lead" data-fuente="referido">
+                    <span><strong>Estudio Paredes</strong><small>Lo recomendó un cliente anterior</small></span>
+                    <span class="wd-lead-src referido">Referido</span>
+                  </li>
+                  <li class="wd-lead" data-fuente="instagram">
+                    <span><strong>Luciana Ferrari</strong><small>Consultó por la historia del viernes</small></span>
+                    <span class="wd-lead-src instagram">Instagram</span>
+                  </li>
+                  <li class="wd-lead" data-fuente="google">
+                    <span><strong>Club Atlético Norte</strong><small>Buscó "camisetas personalizadas"</small></span>
+                    <span class="wd-lead-src google">Google</span>
+                  </li>
+                </ul>
+
+                <p class="wd-note">
+                  Filtrá por canal. Con tres meses de esto sabés si te conviene pagar publicidad
+                  o mover la que ya tenés.
+                </p>
+              </div>
+            </div>
           </article>
-        </div>
 
         <p class="what-footnote reveal">
           Si lo que necesitás no entra en ninguna de las tres, escribinos igual y te decimos con
@@ -437,7 +598,7 @@
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
-                <span>Cobros y gastos · Noviembre 2026</span>
+                <span>Demo · Sistema de gestión para un gimnasio</span>
               </div>
               <div class="window-badge">DATOS DE EJEMPLO</div>
             </div>
@@ -742,40 +903,55 @@
         <div class="section-header reveal">
           <h2 class="section-title">Cómo trabajamos</h2>
           <p class="section-subtitle">
-            Antes de pasarte un precio necesitamos entender bien qué hacés. Eso lleva más de
-            una charla, y preferimos decirlo de entrada.
+            Antes de pasarte un precio necesitamos entender bien qué hacés. Eso lleva más de una
+            charla y un relevamiento en serio, y preferimos decirlo de entrada.
           </p>
         </div>
 
-        <div class="steps-grid">
+        <div class="steps-grid steps-grid-4">
           <article class="step-card spotlight-card reveal">
             <div class="step-number">01</div>
-            <h3>Nos contás qué necesitás</h3>
+            <h3>Una primera llamada</h3>
             <p>
-              Por el formulario o en una llamada, como te quede cómodo. Te vamos a hacer
-              preguntas: cómo cargás los datos hoy, cuánta gente lo va a usar, qué pasa cuando
-              algo se rompe. A veces alcanza con una charla y a veces necesitamos varias.
+              Nos contás qué hacés y qué te está costando. Escuchamos más de lo que hablamos:
+              la idea es entender tu operación, no venderte nada todavía.
             </p>
           </article>
 
           <article class="step-card spotlight-card reveal reveal-delay-1">
             <div class="step-number">02</div>
-            <h3>Te pasamos una propuesta</h3>
+            <h3>Un cuestionario hecho para vos</h3>
             <p>
-              Recién cuando entendimos el problema. Por escrito, con qué incluye, qué no, cuánto
-              sale y en cuánto tiempo. Si al final no te cierra, no nos debés nada.
+              Con lo que entendimos en la llamada armamos un cuestionario de relevamiento y te lo
+              mandamos por mail. No es un formulario genérico: las preguntas salen de tu caso.
+              Lo respondés con tiempo y con los datos a mano.
             </p>
           </article>
 
           <article class="step-card spotlight-card reveal reveal-delay-2">
             <div class="step-number">03</div>
-            <h3>Lo construimos y te acompañamos</h3>
+            <h3>Las vueltas que hagan falta</h3>
             <p>
-              Lo ves funcionando por partes, no al final. Migramos lo que ya tenés en Excel o en
-              papel, le enseñamos a tu equipo a usarlo y después seguimos disponibles.
+              Casi siempre las respuestas abren preguntas nuevas y hace falta otra llamada.
+              Preferimos esa vuelta de más antes que un presupuesto armado sobre supuestos.
+            </p>
+          </article>
+
+          <article class="step-card spotlight-card reveal reveal-delay-3">
+            <div class="step-number">04</div>
+            <h3>El presupuesto y la construcción</h3>
+            <p>
+              Recién acá te pasamos precio y plazo por escrito, con qué incluye y qué no.
+              <strong>Entregamos por etapas:</strong> cada una es una parte que ya podés usar,
+              así lo ves funcionando desde temprano y no esperás hasta el final para opinar.
             </p>
           </article>
         </div>
+
+        <p class="steps-note reveal">
+          Migramos lo que ya tenés cargado en Excel o en papel, le enseñamos a tu equipo a usarlo
+          y después seguimos disponibles para ajustes y nuevas etapas.
+        </p>
       </div>
     </section>
 
