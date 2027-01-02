@@ -3413,10 +3413,15 @@ textarea.form-control {
   color: var(--text-muted);
 }
 
-.ons-plus {
+.ons-plus,
+.ons-amp {
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-muted);
+}
+
+.ons-amp {
+  font-size: 0.98rem;
 }
 
 .origin-aside-note {
