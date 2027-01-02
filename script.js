@@ -38,35 +38,89 @@
     });
   });
 
-  // 3. Construir URL de WhatsApp (o fallback placeholder)
-  function getWhatsAppHref(customText) {
-    const cleanNumber = (contact.whatsappNumber || "").replace(/[^\d]/g, "");
-    if (cleanNumber.length >= 8) {
-      const msg = encodeURIComponent(customText || contact.whatsappMessage || "");
-      return `https://wa.me/${cleanNumber}${msg ? `?text=${msg}` : ""}`;
-    }
-    return contact.whatsappFallbackHref || "#contacto";
-  }
+  // =========================================================================
+  // 3. CANALES DE CONTACTO
+  // =========================================================================
 
-  const waHref = getWhatsAppHref();
-  const isRealWa = waHref.startsWith("https://wa.me/");
+  // --- 3a. Agenda Cal.com (canal principal) -------------------------------
+  const sched = cfg.scheduling || {};
+  const calUser = (sched.username || "").trim().replace(/^@/, "");
+  const calSlug = (sched.eventSlug || "").trim();
+  const hasCal = calUser.length > 0;
+  const calHref = hasCal
+    ? `https://cal.com/${calUser}${calSlug ? `/${calSlug}` : ""}`
+    : "#contacto";
 
-  document.querySelectorAll("[data-whatsapp-link]").forEach((el) => {
-    el.setAttribute("href", waHref);
-    if (isRealWa) {
+  // Si todavía no hay cuenta de Cal.com, los botones bajan al formulario en
+  // lugar de quedar rotos. El visitante nunca ve un aviso de configuración.
+  document.querySelectorAll("[data-schedule-link]").forEach((el) => {
+    el.setAttribute("href", calHref);
+    if (hasCal) {
       el.setAttribute("target", "_blank");
       el.setAttribute("rel", "noopener noreferrer");
     }
+    const labelEl = el.querySelector("[data-schedule-label]");
+    if (labelEl && sched.label) labelEl.textContent = sched.label;
+  });
+
+  // --- 3b. WhatsApp (opcional, apagado por defecto) -----------------------
+  // El número NO se escribe en el HTML. Se arma recién al hacer click, y solo
+  // si contact.exposeWhatsApp es true. Esto frena scrapers automáticos; no
+  // protege contra alguien que inspeccione el código en el navegador.
+  const waEnabled = contact.exposeWhatsApp === true;
+
+  function buildWaNumber() {
+    const parts = Array.isArray(contact.whatsappParts) ? contact.whatsappParts : [];
+    return parts.join("").replace(/[^\d]/g, "");
+  }
+
+  function getWhatsAppHref(customText) {
+    const num = buildWaNumber();
+    if (!waEnabled || num.length < 8) return "";
+    const msg = encodeURIComponent(customText || contact.whatsappMessage || "");
+    return `https://wa.me/${num}${msg ? `?text=${msg}` : ""}`;
+  }
+
+  const isRealWa = waEnabled && buildWaNumber().length >= 8;
+
+  document.querySelectorAll("[data-whatsapp-link]").forEach((el) => {
+    if (!isRealWa) {
+      // Sin WhatsApp activo el botón se retira del DOM, en vez de quedar
+      // apuntando a un ancla que no hace nada.
+      el.remove();
+      return;
+    }
+    el.removeAttribute("hidden");
+    el.setAttribute("href", "#contacto");
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.open(getWhatsAppHref(), "_blank", "noopener,noreferrer");
+    });
   });
 
   const floatBtn = document.querySelector("[data-float-cta]");
   if (floatBtn) {
-    floatBtn.setAttribute("href", isRealWa ? waHref : "#contacto");
     if (isRealWa) {
-      floatBtn.setAttribute("target", "_blank");
-      floatBtn.setAttribute("rel", "noopener noreferrer");
+      floatBtn.setAttribute("href", "#contacto");
       floatBtn.setAttribute("aria-label", "Escribinos por WhatsApp");
+      floatBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.open(getWhatsAppHref(), "_blank", "noopener,noreferrer");
+      });
+    } else {
+      // Sin WhatsApp, el botón flotante pasa a ser el de agendar reunión.
+      floatBtn.setAttribute("href", calHref);
+      floatBtn.setAttribute("aria-label", sched.label || "Agendar una reunión");
+      if (hasCal) {
+        floatBtn.setAttribute("target", "_blank");
+        floatBtn.setAttribute("rel", "noopener noreferrer");
+      }
     }
+  }
+
+  // --- 3c. Instagram: ocultar el link si no hay cuenta cargada -------------
+  if (!(contact.instagramUrl || "").trim()) {
+    document.querySelectorAll("[data-instagram-link]").forEach((el) => el.remove());
   }
 
   // 4. Aplicar Email desde config.js
@@ -673,20 +727,37 @@
         return;
       }
 
-      if (isRealWa) {
-        const text = `Hola Marcos y Marianela (Benmar Solutions)! Soy ${nombre} (${rubro}). Consulta: ${mensaje}`;
-        window.open(getWhatsAppHref(text), "_blank", "noopener,noreferrer");
-        statusEl.textContent = "Abrimos WhatsApp con tu consulta lista para enviar.";
+      // Sin endpoint configurado: abrimos el cliente de correo del visitante
+      // con la consulta ya redactada. Funciona siempre y no expone ningún
+      // número. Lo importante es que el mensaje NUNCA se pierde en silencio.
+      const destino = (contact.email || "").trim();
+
+      if (destino) {
+        const asunto = `Consulta web — ${rubro} — ${nombre}`;
+        const cuerpo =
+          `Hola Marcos y Marianela,\n\n` +
+          `Mi nombre es ${nombre}.\n` +
+          `Rubro o tipo de proyecto: ${rubro}\n\n` +
+          `${mensaje}\n\n` +
+          `— Enviado desde benmarsolutions.com`;
+
+        window.location.href =
+          `mailto:${destino}` +
+          `?subject=${encodeURIComponent(asunto)}` +
+          `&body=${encodeURIComponent(cuerpo)}`;
+
+        statusEl.innerHTML =
+          `Te abrimos tu correo con la consulta ya escrita — solo resta apretar enviar. ` +
+          `Si no se abrió solo, escribinos a <strong>${destino}</strong>.`;
         statusEl.className = "form-status success";
-        form.reset();
         if (submitBtn) submitBtn.disabled = false;
         return;
       }
 
+      // Último recurso: no borramos lo que escribió ni fingimos que se envió.
       statusEl.textContent =
-        "¡Consulta lista! Configurá tu número de WhatsApp o Formspree en config.js para recibirlas directo, o escribinos por LinkedIn / Email.";
-      statusEl.className = "form-status success";
-      form.reset();
+        "No pudimos abrir el envío automático. Escribinos por LinkedIn y te respondemos igual.";
+      statusEl.className = "form-status error";
       if (submitBtn) submitBtn.disabled = false;
     });
   }

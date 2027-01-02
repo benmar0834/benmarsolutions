@@ -3338,6 +3338,24 @@ h1, h2, h3, h4 {
   line-height: 1.68;
 }
 
+/* Texto que baja la barrera justo debajo del botón de agendar */
+.cta-reassure {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-top: 14px;
+  max-width: 44ch;
+}
+
+/* Botón de WhatsApp: solo visible si se activa en config.js */
+.cta-wa-btn {
+  margin-top: 14px;
+}
+
+.cta-wa-btn[hidden] {
+  display: none !important;
+}
+
 .cta-channels {
   display: flex;
   flex-wrap: wrap;
@@ -3540,6 +3558,31 @@ textarea.form-control {
 .floating-cta:hover {
   transform: translateY(-3px) scale(1.05);
   box-shadow: 0 14px 32px var(--accent-glow);
+}
+
+.floating-cta::after {
+  content: "Agendar reunión";
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: none;
+}
+
+/* En pantallas chicas el ícono solo no alcanza para entender la acción */
+@media (max-width: 720px) {
+  .floating-cta {
+    width: auto;
+    height: 48px;
+    border-radius: 999px;
+    padding: 0 18px;
+    gap: 9px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .floating-cta::after {
+    display: inline;
+  }
 }
 
 /* Photo Lightbox Modal */

@@ -7,18 +7,54 @@
  */
 
 window.BENMAR_CONFIG = {
+  // =========================================================================
+  // AGENDA DE REUNIONES (Cal.com) — CANAL PRINCIPAL
+  // =========================================================================
+  // Este es el botón principal de toda la página. Para activarlo:
+  //   1. Entrá a https://cal.com/signup (gratis, sin tarjeta)
+  //   2. Elegí tu usuario, por ejemplo "benmar"
+  //   3. Creá un tipo de evento de 20 min, por ejemplo "diagnostico"
+  //   4. Pegá acá el usuario y el slug del evento
+  // Mientras 'username' esté vacío, los botones llevan al formulario de abajo
+  // (nunca quedan rotos ni muestran mensajes de configuración al visitante).
+  scheduling: {
+    username: "", // Ej: "benmar"
+    eventSlug: "diagnostico-20min",
+    label: "Agendar reunión de 20 min",
+  },
+
   // Información de contacto general
   contact: {
-    // Reemplazá por tu número con código de país (sin +, sin espacios ni guiones).
-    // Ejemplo para Argentina: "5491112345678"
-    whatsappNumber: "",
+    // -----------------------------------------------------------------
+    // WHATSAPP — desactivado, y el número NO está en este archivo
+    // -----------------------------------------------------------------
+    // IMPORTANTE: este archivo se sirve público. Cualquiera puede abrir
+    // https://benmarsolutions.com/config.js y leer lo que haya acá dentro.
+    // No existe forma de publicar un botón de WhatsApp clickeable sin
+    // publicar el número: el link wa.me/<numero> tiene que viajar al
+    // navegador sí o sí. Partirlo en pedazos no sirve, porque los pedazos
+    // quedan igual de visibles y en orden.
+    //
+    // Por eso, mientras esté desactivado, el número directamente no se
+    // guarda en el repositorio. Los canales públicos son Cal.com (que no
+    // expone ningún teléfono) y el formulario por email.
+    //
+    // Si algún día aceptás el riesgo de spam:
+    //   1. exposeWhatsApp: true
+    //   2. whatsappParts: ["549", "11", "XXXX", "XXXX"]  <- tu número
+    //   3. Antes de publicarlo, en WhatsApp revisá
+    //      Configuración > Privacidad: foto de perfil, info, estados y
+    //      "quién puede agregarme a grupos" en Mis contactos.
+    //      Eso es lo que realmente evita que usen el número para otra cosa.
+    exposeWhatsApp: false,
+
+    whatsappParts: [],
+
     whatsappMessage:
       "Hola Benmar Solutions! Vi su página web y me gustaría consultar por un proyecto digital a medida.",
-    // Mientras whatsappNumber esté vacío, los botones usarán este link placeholder:
-    whatsappFallbackHref: "#contacto",
 
     email: "contacto@benmarsolutions.com",
-    instagramUrl: "#instagram", // Ej: "https://instagram.com/benmarsolutions"
+    instagramUrl: "", // Vacío = no se muestra el link. Ej: "https://instagram.com/benmarsolutions"
     linkedinUrl: "https://www.linkedin.com/in/benmar0834/",
     locationLabel: "Modalidad 100% remota · Toda Argentina",
   },
@@ -59,9 +95,17 @@ window.BENMAR_CONFIG = {
     },
   },
 
-  // Formulario de contacto (opcional)
-  // Para conectarlo a Formspree, pegá tu endpoint acá, ej: "https://formspree.io/f/tu-id"
-  // Si queda vacío y configurás whatsappNumber, enviará la consulta armada por WhatsApp.
+  // =========================================================================
+  // FORMULARIO DE CONTACTO
+  // =========================================================================
+  // Orden de envío que usa script.js:
+  //   1. Si hay formspreeEndpoint -> lo manda por POST y te llega al mail.
+  //   2. Si no, abre el cliente de correo del visitante con todo pre-escrito
+  //      hacia contact.email (siempre funciona, sin backend).
+  // Nunca se descarta un mensaje en silencio.
+  //
+  // Para recibirlas directo sin abrir el cliente de correo:
+  //   https://formspree.io -> plan gratis -> pegá el endpoint acá.
   contactForm: {
     formspreeEndpoint: "",
   },
