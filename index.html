@@ -349,7 +349,8 @@
         <div class="section-header reveal">
           <h2 class="section-title">Qué construimos</h2>
           <p class="section-subtitle">
-            Cada uno resuelve un problema concreto. Probalos.
+            Tres cosas, cada una con un problema concreto atrás. Más abajo están las demos
+            para recorrer.
           </p>
         </div>
 
@@ -366,13 +367,13 @@
               la misma que se puede verificar contra el banco. Hasta que no se separan las dos
               cosas, el resultado del mes es una estimación.
             </p>
-            <a href="#demo" class="wd-link">Ver la demo completa, con sus cuatro secciones →</a>
+            <a href="#demo" class="wd-link">Ver tres sistemas de gestión en la demo →</a>
           </div>
 
           <div class="wd-stage wd-stage-quiet">
             <div class="wd-bar">
               <span class="wd-bar-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="wd-bar-title">Demo · Sistema de gestión para un gimnasio</span>
+              <span class="wd-bar-title">Demo · Sistema para un centro de entrenamiento</span>
             </div>
             <div class="wd-preview">
               <div class="wd-prev-kpi">
@@ -392,252 +393,90 @@
         </article>
 
           <!-- ============ DEMO: TIENDA ONLINE ============ -->
-          <article class="wd-block reveal" id="demo-tienda">
-            <div class="wd-copy">
-              <h3>Tiendas online</h3>
-              <p>
-                Catálogo, carrito y cobro propio, sin las comisiones de los marketplaces.
-              </p>
-              <p class="wd-problem">
-                <strong>El problema real:</strong> si vendés en el local y en la web, el stock
-                tiene que ser el mismo número de los dos lados. Cuando no lo es, alguien compra
-                algo que ya no está y te toca avisarle.
-              </p>
+        <article class="wd-block reveal" id="demo-tienda">
+          <div class="wd-copy">
+            <h3>Tiendas online</h3>
+            <p>
+              Catálogo, carrito y cobro propio, sin las comisiones de los marketplaces. El stock
+              es el mismo que el del sistema de gestión: se descuenta una sola vez.
+            </p>
+            <p class="wd-problem">
+              <strong>El problema real:</strong> seis de cada diez carritos se abandonan cuando
+              aparece el costo del envío. Si no sabés en qué paso se va la gente, probás cambios
+              a ciegas.
+            </p>
+            <a href="#demo" class="wd-link">Ver la tienda completa en la demo →</a>
+          </div>
+
+          <div class="wd-stage wd-stage-quiet">
+            <div class="wd-bar">
+              <span class="wd-bar-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="wd-bar-title">Demo · Tienda online con stock propio</span>
             </div>
-
-            <div class="wd-stage">
-              <div class="wd-bar">
-                <span class="wd-bar-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="wd-bar-title">Demo · Tienda online con stock sincronizado</span>
+            <div class="wd-preview">
+              <div class="wd-prev-kpi">
+                <b>Vendido en el mes</b>
+                <strong>$ 6.940.000</strong>
               </div>
-
-              <div class="wd-tabs" role="tablist" aria-label="Secciones de la tienda">
-                <button type="button" role="tab" class="wd-tab on" data-tn-tab="productos" aria-selected="true">Productos</button>
-                <button type="button" role="tab" class="wd-tab" data-tn-tab="pedidos" aria-selected="false">Pedidos</button>
-                <button type="button" role="tab" class="wd-tab" data-tn-tab="stock" aria-selected="false">Stock</button>
+              <div class="wd-prev-kpi ok">
+                <b>Ticket promedio</b>
+                <strong>$ 54.200</strong>
               </div>
-
-              <div class="wd-shop wd-view on" role="tabpanel" data-tn-view="productos">
-                <div class="wd-shop-head">
-                  <strong>Camperas de polar</strong>
-                  <span class="wd-cart" id="tn-cart">Carrito: 0 · $ 0</span>
-                </div>
-
-                <ul class="wd-sizes" id="tn-sizes">
-                  <li class="wd-size" data-stock="3" data-precio="78000">
-                    <span class="wd-size-name">Talle S</span>
-                    <span class="wd-size-stock"><b data-stock-num>3</b> disponibles</span>
-                    <button type="button" class="wd-size-btn">Sumar</button>
-                  </li>
-                  <li class="wd-size" data-stock="1" data-precio="78000">
-                    <span class="wd-size-name">Talle M</span>
-                    <span class="wd-size-stock"><b data-stock-num>1</b> disponible</span>
-                    <button type="button" class="wd-size-btn">Sumar</button>
-                  </li>
-                  <li class="wd-size" data-stock="0" data-precio="78000">
-                    <span class="wd-size-name">Talle L</span>
-                    <span class="wd-size-stock agotado"><b data-stock-num>0</b> · sin stock</span>
-                    <button type="button" class="wd-size-btn" disabled>Sin stock</button>
-                  </li>
-                  <li class="wd-size" data-stock="5" data-precio="82000">
-                    <span class="wd-size-name">Talle XL</span>
-                    <span class="wd-size-stock"><b data-stock-num>5</b> disponibles</span>
-                    <button type="button" class="wd-size-btn">Sumar</button>
-                  </li>
-                </ul>
-
-                <p class="wd-note" id="tn-note">
-                  Probá sumar el talle M: al llegar a cero, deja de poder elegirse.
-                </p>
-              </div>
-
-              <div class="wd-shop wd-view" role="tabpanel" data-tn-view="pedidos" hidden>
-                <div class="wd-shop-head">
-                  <strong>Pedidos de la semana</strong>
-                  <span class="wd-cart">14 pedidos</span>
-                </div>
-                <ul class="wd-lead-list">
-                  <li class="wd-lead">
-                    <span><strong>#1042 · Romina Ayala</strong><small>2 camperas · Envío a Rosario</small></span>
-                    <span class="wd-state ok">Pagado</span>
-                  </li>
-                  <li class="wd-lead">
-                    <span><strong>#1041 · Néstor Brizuela</strong><small>1 campera · Retira en el local</small></span>
-                    <span class="wd-state wait">Esperando pago</span>
-                  </li>
-                  <li class="wd-lead">
-                    <span><strong>#1040 · Carla Montenegro</strong><small>3 camperas · Envío a Córdoba</small></span>
-                    <span class="wd-state sent">Despachado</span>
-                  </li>
-                  <li class="wd-lead">
-                    <span><strong>#1039 · Julián Paz</strong><small>1 campera · Envío a CABA</small></span>
-                    <span class="wd-state sent">Despachado</span>
-                  </li>
-                </ul>
-                <p class="wd-note">
-                  El que está esperando pago mantiene el stock reservado 48 horas. Si no paga,
-                  vuelve solo al catálogo.
-                </p>
-              </div>
-
-              <div class="wd-shop wd-view" role="tabpanel" data-tn-view="stock" hidden>
-                <div class="wd-shop-head">
-                  <strong>Stock por reponer</strong>
-                  <span class="wd-cart">3 avisos</span>
-                </div>
-                <ul class="wd-lead-list">
-                  <li class="wd-lead">
-                    <span><strong>Campera de polar · Talle L</strong><small>Se agotó hace 4 días</small></span>
-                    <span class="wd-state bad">0</span>
-                  </li>
-                  <li class="wd-lead">
-                    <span><strong>Campera de polar · Talle M</strong><small>Se vende 6 por semana</small></span>
-                    <span class="wd-state warn">1</span>
-                  </li>
-                  <li class="wd-lead">
-                    <span><strong>Buzo canguro · Talle S</strong><small>Se vende 4 por semana</small></span>
-                    <span class="wd-state warn">2</span>
-                  </li>
-                </ul>
-                <p class="wd-note">
-                  El aviso sale del ritmo de venta de cada talle, no de un número fijo para todos.
-                </p>
+              <div class="wd-prev-kpi">
+                <b>Carritos abandonados</b>
+                <strong>63</strong>
               </div>
             </div>
-          </article>
+          </div>
+        </article>
 
           <!-- ============ DEMO: SITIOS Y LANDINGS ============ -->
-          <article class="wd-block wd-block-flip reveal" id="demo-landing">
-            <div class="wd-copy">
-              <h3>Sitios y landings</h3>
-              <p>
-                Para cuando alguien te busca y lo que encuentra tiene que estar a la altura de tu
-                trabajo.
-              </p>
-              <p class="wd-problem">
-                <strong>El problema real:</strong> llegan consultas y no sabés de dónde. Si no
-                sabés qué canal te trae clientes, no sabés dónde poner la plata. Acá cada consulta
-                entra con su origen y va al mismo sistema de gestión, no a un mail que se pierde.
-              </p>
+        <article class="wd-block wd-block-flip reveal" id="demo-landing">
+          <div class="wd-copy">
+            <h3>Sitios y landings</h3>
+            <p>
+              Para cuando alguien te busca y lo que encuentra tiene que estar a la altura de tu
+              trabajo.
+            </p>
+            <p class="wd-problem">
+              <strong>El problema real:</strong> llegan consultas y no sabés de dónde. Si no
+              sabés qué canal te trae clientes, no sabés dónde poner la plata. Acá cada consulta
+              entra con su origen y va al mismo sistema de gestión, no a un mail que se pierde.
+            </p>
+            <a href="#demo" class="wd-link">Ver el sitio y sus consultas en la demo →</a>
+          </div>
+
+          <div class="wd-stage wd-stage-quiet">
+            <div class="wd-bar">
+              <span class="wd-bar-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="wd-bar-title">Demo · Sitio con las consultas identificadas</span>
             </div>
-
-            <div class="wd-stage">
-              <div class="wd-bar">
-                <span class="wd-bar-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="wd-bar-title">Demo · Consultas con el origen identificado</span>
+            <div class="wd-preview">
+              <div class="wd-prev-kpi">
+                <b>Visitas en el mes</b>
+                <strong>1.840</strong>
               </div>
-
-              <div class="wd-tabs" role="tablist" aria-label="Secciones del sitio">
-                <button type="button" role="tab" class="wd-tab on" data-ld-tab="consultas" aria-selected="true">Consultas</button>
-                <button type="button" role="tab" class="wd-tab" data-ld-tab="seguimiento" aria-selected="false">Seguimiento</button>
-                <button type="button" role="tab" class="wd-tab" data-ld-tab="paginas" aria-selected="false">Páginas</button>
+              <div class="wd-prev-kpi ok">
+                <b>Consultas</b>
+                <strong>24</strong>
               </div>
-
-              <div class="wd-leads wd-view on" role="tabpanel" data-ld-view="consultas">
-                <div class="wd-leads-head">
-                  <strong>Consultas de noviembre</strong>
-                  <span class="wd-leads-total"><b id="ld-total">24</b> en el mes</span>
-                </div>
-
-                <div class="wd-sources" id="ld-sources">
-                  <button type="button" class="wd-source on" data-fuente="todas">Todas <b>24</b></button>
-                  <button type="button" class="wd-source" data-fuente="instagram">Instagram <b>11</b></button>
-                  <button type="button" class="wd-source" data-fuente="google">Google <b>8</b></button>
-                  <button type="button" class="wd-source" data-fuente="referido">Referidos <b>5</b></button>
-                </div>
-
-                <ul class="wd-lead-list" id="ld-list">
-                  <li class="wd-lead" data-fuente="instagram">
-                    <span><strong>Vanina Coria</strong><small>Quiere presupuesto para 40 remeras</small></span>
-                    <span class="wd-lead-src instagram">Instagram</span>
-                  </li>
-                  <li class="wd-lead" data-fuente="google">
-                    <span><strong>Gastón Rivero</strong><small>Buscó "imprenta textil zona sur"</small></span>
-                    <span class="wd-lead-src google">Google</span>
-                  </li>
-                  <li class="wd-lead" data-fuente="referido">
-                    <span><strong>Estudio Paredes</strong><small>Lo recomendó un cliente anterior</small></span>
-                    <span class="wd-lead-src referido">Referido</span>
-                  </li>
-                  <li class="wd-lead" data-fuente="instagram">
-                    <span><strong>Luciana Ferrari</strong><small>Consultó por la historia del viernes</small></span>
-                    <span class="wd-lead-src instagram">Instagram</span>
-                  </li>
-                  <li class="wd-lead" data-fuente="google">
-                    <span><strong>Club Atlético Norte</strong><small>Buscó "camisetas personalizadas"</small></span>
-                    <span class="wd-lead-src google">Google</span>
-                  </li>
-                </ul>
-
-                <p class="wd-note">
-                  Filtrá por canal. Con tres meses de esto sabés si te conviene pagar publicidad
-                  o mover la que ya tenés.
-                </p>
-              </div>
-
-              <div class="wd-leads wd-view" role="tabpanel" data-ld-view="seguimiento" hidden>
-                <div class="wd-leads-head">
-                  <strong>En qué quedó cada una</strong>
-                  <span class="wd-leads-total"><b>6</b> sin responder</span>
-                </div>
-                <ul class="wd-lead-list">
-                  <li class="wd-lead">
-                    <span><strong>Vanina Coria</strong><small>Entró hace 2 días</small></span>
-                    <span class="wd-state bad">Sin responder</span>
-                  </li>
-                  <li class="wd-lead">
-                    <span><strong>Gastón Rivero</strong><small>Se le mandó presupuesto el 12/11</small></span>
-                    <span class="wd-state wait">Esperando respuesta</span>
-                  </li>
-                  <li class="wd-lead">
-                    <span><strong>Estudio Paredes</strong><small>Aceptó el presupuesto</small></span>
-                    <span class="wd-state ok">Cerrado</span>
-                  </li>
-                  <li class="wd-lead">
-                    <span><strong>Club Atlético Norte</strong><small>Pidió más de lo que hacemos</small></span>
-                    <span class="wd-state">Descartado</span>
-                  </li>
-                </ul>
-                <p class="wd-note">
-                  Las que llevan más de 48 horas sin responder saltan arriba de la lista.
-                </p>
-              </div>
-
-              <div class="wd-leads wd-view" role="tabpanel" data-ld-view="paginas" hidden>
-                <div class="wd-leads-head">
-                  <strong>Qué página trae las consultas</strong>
-                  <span class="wd-leads-total"><b>1.840</b> visitas</span>
-                </div>
-                <ul class="wd-lead-list">
-                  <li class="wd-lead">
-                    <span><strong>/camisetas-deportivas</strong><small>612 visitas · 14 consultas</small></span>
-                    <span class="wd-state ok">2,3%</span>
-                  </li>
-                  <li class="wd-lead">
-                    <span><strong>/inicio</strong><small>884 visitas · 7 consultas</small></span>
-                    <span class="wd-state warn">0,8%</span>
-                  </li>
-                  <li class="wd-lead">
-                    <span><strong>/trabajos</strong><small>344 visitas · 3 consultas</small></span>
-                    <span class="wd-state warn">0,9%</span>
-                  </li>
-                </ul>
-                <p class="wd-note">
-                  La página de camisetas convierte casi el triple que la de inicio. Eso dice dónde
-                  poner el presupuesto de publicidad.
-                </p>
+              <div class="wd-prev-kpi">
+                <b>Sin responder</b>
+                <strong>6</strong>
               </div>
             </div>
-          </article>
+          </div>
+        </article>
 
       </div>
     </section>
 
     <!-- ====================================================================
          DEMO INTERACTIVA
-         Modelada sobre el dominio real de un centro de entrenamiento
-         deportivo: créditos por plan, turnos fijos y rotativos, y la
-         distinción entre cobro registrado y cobro verificado.
+         Cinco sistemas, cada uno con su propio menú: tres de gestión
+         (centro deportivo, consultorio, corralón), una tienda online y un
+         sitio web. Los tres de gestión y la tienda tienen Configuración,
+         con usuarios, roles y permisos.
          Datos inventados. No es el sistema de ningún cliente.
          ==================================================================== -->
     <section class="section" id="demo">
@@ -645,10 +484,12 @@
         <div class="section-header reveal">
           <h2 class="section-title">Así se ve por dentro</h2>
           <p class="section-subtitle">
-            Tres sistemas de rubros distintos. Elegí uno arriba y recorrelo con el menú
-            de la izquierda. En el centro deportivo entrá a <strong>Cobros</strong>: la plata
-            que alguien <em>dice</em> que cobró no es la misma que se puede verificar contra el
-            banco. Tocá "Verificar" en un cobro y mirá cómo se recalcula el mes.
+            Cinco sistemas de rubros distintos. Elegí uno arriba y recorrelo con el menú de
+            la izquierda. Hay dos pantallas donde se toca: en el centro deportivo, entrá a
+            <strong>Cobros</strong> y tocá "Verificar" — la plata que alguien <em>dice</em>
+            que cobró no es la misma que se puede verificar contra el banco, y el resultado
+            del mes se recalcula. En la <strong>tienda</strong>, sumá unidades al carrito y
+            mirá bajar el stock.
           </p>
         </div>
 
@@ -668,6 +509,16 @@
                     data-sys-title="Demo · Sistema para un corralón">
               <b>Corralón</b>
               <small>Mostrador, listas y cuenta corriente</small>
+            </button>
+            <button type="button" role="tab" class="sys-tab" data-sys-tab="tienda" aria-selected="false"
+                    data-sys-title="Demo · Tienda online">
+              <b>Tienda online</b>
+              <small>Catálogo, pedidos y envíos</small>
+            </button>
+            <button type="button" role="tab" class="sys-tab" data-sys-tab="sitio" aria-selected="false"
+                    data-sys-title="Demo · Sitio web con sus consultas">
+              <b>Sitio web</b>
+              <small>La página y de dónde llega cada consulta</small>
             </button>
           </div>
 
@@ -699,6 +550,7 @@
                     <button type="button" role="tab" class="sp-nav-item" data-sp-tab="deportistas" aria-selected="false">Deportistas</button>
                     <button type="button" role="tab" class="sp-nav-item on" data-sp-tab="cobros" aria-selected="true">Cobros y gastos</button>
                     <button type="button" role="tab" class="sp-nav-item" data-sp-tab="dashboard" aria-selected="false">Dashboard</button>
+                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="config" aria-selected="false">Configuración</button>
                   </nav>
                   <div class="sp-side-user">
                     <span class="sp-avatar" aria-hidden="true">PD</span>
@@ -868,7 +720,7 @@
                     </div>
 
                     <div class="sp-panel sp-panel-flush">
-                      <div class="sp-table" role="table" aria-label="Listado de deportistas">
+                      <div class="sp-table cols-narrow" role="table" aria-label="Listado de deportistas">
                         <div class="sp-tr sp-th" role="row">
                           <span role="columnheader">Deportista</span>
                           <span role="columnheader">Plan y horario</span>
@@ -962,6 +814,127 @@
                     </div>
                   </div>
 
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="config" hidden>
+                    <div class="sp-head">
+                      <h3 class="sp-title">Configuración</h3>
+                      <span class="sp-period">Usuarios, roles y permisos</span>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Quién entra al sistema</h4>
+                        <span class="sp-count">4 usuarios</span>
+                      </div>
+                      <ul class="wd-lead-list">
+                        <li class="wd-lead">
+                          <span><strong>Sergio Morales</strong><small>Dueño · entró hoy 08:14</small></span>
+                          <span class="wd-state ok">Activo</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>Carla Núñez</strong><small>Recepción · entró hoy 07:02</small></span>
+                          <span class="wd-state ok">Activo</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>Diego Ponce</strong><small>Profesor · entró ayer 19:40</small></span>
+                          <span class="wd-state ok">Activo</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>Flor Aguirre</strong><small>Recepción · dejó de trabajar el 30/09</small></span>
+                          <span class="wd-state">Dado de baja</span>
+                        </li>
+                      </ul>
+                      <p class="sp-legend">
+                        Al usuario que se va se le da de baja, no se borra: todo lo que cargó
+                        queda con su nombre.
+                      </p>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Qué puede hacer cada rol</h4>
+                      </div>
+                      <div class="sp-perms" role="table" aria-label="Permisos por rol">
+                        <div class="sp-perm-row sp-perm-head" role="row">
+                          <span role="columnheader">Acción</span>
+                          <span role="columnheader">Dueño</span>
+                          <span role="columnheader">Recepción</span>
+                          <span role="columnheader">Profesor</span>
+                        </div>
+                        <div class="sp-perm-row" role="row">
+                          <span role="rowheader">Ver el calendario y tomar asistencia</span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                        </div>
+                        <div class="sp-perm-row" role="row">
+                          <span role="rowheader">Registrar un cobro</span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                        </div>
+                        <div class="sp-perm-row" role="row">
+                          <span role="rowheader">Anular un cobro ya verificado</span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                        </div>
+                        <div class="sp-perm-row" role="row">
+                          <span role="rowheader">Cambiar el precio de los planes</span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                        </div>
+                        <div class="sp-perm-row" role="row">
+                          <span role="rowheader">Ver el tablero con los números del mes</span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                        </div>
+                      </div>
+                      <p class="sp-legend">
+                        Los roles los armás vos. Si mañana querés que recepción vea el tablero,
+                        se marca el casillero y listo.
+                      </p>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Planes y precios</h4>
+                        <span class="sp-count">3 planes</span>
+                      </div>
+                      <div class="sp-table" role="table">
+                        <div class="sp-tr sp-th" role="row">
+                          <span role="columnheader">Plan</span>
+                          <span role="columnheader">Créditos</span>
+                          <span role="columnheader">Precio</span>
+                          <span role="columnheader">Vigencia</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>2 por semana</strong><small>41 deportistas</small></span>
+                          <span role="cell">8 al mes</span>
+                          <span role="cell">$ 38.000</span>
+                          <span role="cell">Desde 01/11</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>3 por semana</strong><small>58 deportistas</small></span>
+                          <span role="cell">12 al mes</span>
+                          <span role="cell">$ 49.000</span>
+                          <span role="cell">Desde 01/11</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Clase suelta</strong><small>Sin plan</small></span>
+                          <span role="cell">1</span>
+                          <span role="cell">$ 7.500</span>
+                          <span role="cell">Desde 01/09</span>
+                        </div>
+                      </div>
+                      <p class="sp-legend">
+                        Cuando cambia un precio, el plan viejo queda guardado con su fecha. Al que
+                        pagó en octubre se le siguen contando los créditos que compró.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -978,6 +951,7 @@
                     <button type="button" role="tab" class="sp-nav-item" data-sp-tab="sal-pacientes" aria-selected="false">Pacientes</button>
                     <button type="button" role="tab" class="sp-nav-item" data-sp-tab="sal-obras" aria-selected="false">Obras sociales</button>
                     <button type="button" role="tab" class="sp-nav-item" data-sp-tab="sal-tablero" aria-selected="false">Tablero</button>
+                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="sal-config" aria-selected="false">Configuración</button>
                   </nav>
                   <div class="sp-side-user">
                     <span class="sp-avatar" aria-hidden="true">LF</span>
@@ -1169,6 +1143,134 @@
                       </p>
                     </div>
                   </div>
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="sal-config" hidden>
+                    <div class="sp-head">
+                      <h3 class="sp-title">Configuración</h3>
+                      <span class="sp-period">Usuarios, roles y permisos</span>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Roles del consultorio</h4>
+                        <span class="sp-count">3 roles · 7 usuarios</span>
+                      </div>
+                      <div class="sp-roles">
+                        <article class="sp-role">
+                          <header>
+                            <strong>Profesional</strong>
+                            <span class="wd-state ok">4 usuarios</span>
+                          </header>
+                          <ul>
+                            <li class="yes">Su agenda y la de los demás</li>
+                            <li class="yes">Historia clínica de sus pacientes</li>
+                            <li class="yes">Cargar diagnósticos y pedir estudios</li>
+                            <li class="no">Facturación y obras sociales</li>
+                            <li class="no">Alta y baja de usuarios</li>
+                          </ul>
+                        </article>
+                        <article class="sp-role">
+                          <header>
+                            <strong>Secretaría</strong>
+                            <span class="wd-state ok">2 usuarios</span>
+                          </header>
+                          <ul>
+                            <li class="yes">Dar, mover y cancelar turnos</li>
+                            <li class="yes">Datos de contacto y cobertura</li>
+                            <li class="yes">Cobrar el coseguro</li>
+                            <li class="no">Historia clínica</li>
+                            <li class="no">Alta y baja de usuarios</li>
+                          </ul>
+                        </article>
+                        <article class="sp-role">
+                          <header>
+                            <strong>Administración</strong>
+                            <span class="wd-state ok">1 usuario</span>
+                          </header>
+                          <ul>
+                            <li class="yes">Facturación y presentación a obras sociales</li>
+                            <li class="yes">Rechazos y débitos</li>
+                            <li class="yes">Alta y baja de usuarios</li>
+                            <li class="no">Historia clínica</li>
+                            <li class="no">Cargar diagnósticos</li>
+                          </ul>
+                        </article>
+                      </div>
+                      <p class="sp-legend">
+                        La historia clínica es el dato más delicado del consultorio. Sólo la abre
+                        el profesional que atiende, y cada apertura queda registrada con nombre y
+                        hora.
+                      </p>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Quién abrió una historia clínica</h4>
+                        <span class="sp-count">Últimos accesos</span>
+                      </div>
+                      <ul class="wd-lead-list">
+                        <li class="wd-lead">
+                          <span><strong>Dra. Soledad Vera</strong><small>Paciente 2841 · hoy 09:12 · turno propio</small></span>
+                          <span class="wd-state ok">Con turno</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>Dr. Matías Roldán</strong><small>Paciente 1730 · hoy 08:44 · turno propio</small></span>
+                          <span class="wd-state ok">Con turno</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>Dra. Soledad Vera</strong><small>Paciente 0915 · ayer 18:20 · sin turno ese día</small></span>
+                          <span class="wd-state warn">Revisar</span>
+                        </li>
+                      </ul>
+                      <p class="sp-legend">
+                        El acceso sin turno no se bloquea, porque a veces hace falta. Queda
+                        marcado para que alguien lo mire.
+                      </p>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Coberturas y valores</h4>
+                        <span class="sp-count">4 convenios</span>
+                      </div>
+                      <div class="sp-table" role="table">
+                        <div class="sp-tr sp-th" role="row">
+                          <span role="columnheader">Obra social</span>
+                          <span role="columnheader">Consulta</span>
+                          <span role="columnheader">Coseguro</span>
+                          <span role="columnheader">Plazo de pago</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>OSDE</strong><small>Plan 210 y superiores</small></span>
+                          <span role="cell">$ 26.400</span>
+                          <span role="cell">$ 4.000</span>
+                          <span role="cell">45 días</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Swiss Medical</strong><small>Todos los planes</small></span>
+                          <span role="cell">$ 24.800</span>
+                          <span role="cell">$ 5.200</span>
+                          <span role="cell">60 días</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>IOMA</strong><small>Convenio provincial</small></span>
+                          <span role="cell">$ 18.200</span>
+                          <span role="cell">sin coseguro</span>
+                          <span role="cell">90 días</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Particular</strong><small>Sin cobertura</small></span>
+                          <span role="cell">$ 32.000</span>
+                          <span role="cell">—</span>
+                          <span role="cell">En el momento</span>
+                        </div>
+                      </div>
+                      <p class="sp-legend">
+                        El plazo de cada convenio es el que usa el sistema para avisar cuándo un
+                        pago ya se pasó de fecha.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1185,6 +1287,7 @@
                     <button type="button" role="tab" class="sp-nav-item" data-sp-tab="cor-listas" aria-selected="false">Listas de precios</button>
                     <button type="button" role="tab" class="sp-nav-item" data-sp-tab="cor-cuentas" aria-selected="false">Cuentas corrientes</button>
                     <button type="button" role="tab" class="sp-nav-item" data-sp-tab="cor-tablero" aria-selected="false">Tablero</button>
+                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="cor-config" aria-selected="false">Configuración</button>
                   </nav>
                   <div class="sp-side-user">
                     <span class="sp-avatar" aria-hidden="true">HT</span>
@@ -1360,6 +1463,655 @@
                       <p class="sp-legend">
                         Los 23 presupuestos sin respuesta son $ 9.400.000 parados. El sistema los
                         lista por antigüedad para que alguien los llame antes de que venzan.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="cor-config" hidden>
+                    <div class="sp-head">
+                      <h3 class="sp-title">Configuración</h3>
+                      <span class="sp-period">Usuarios, roles y permisos</span>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Hasta dónde llega cada uno</h4>
+                        <span class="sp-count">3 roles</span>
+                      </div>
+                      <div class="sp-table" role="table">
+                        <div class="sp-tr sp-th" role="row">
+                          <span role="columnheader">Rol</span>
+                          <span role="columnheader">Descuento</span>
+                          <span role="columnheader">Cuenta corriente</span>
+                          <span role="columnheader">Precios</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Mostrador</strong><small>Hugo, Romina, Nahuel</small></span>
+                          <span role="cell">hasta 10%</span>
+                          <span role="cell">hasta el límite</span>
+                          <span role="cell">sólo consulta</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Depósito</strong><small>Walter, Cristian</small></span>
+                          <span role="cell">no aplica</span>
+                          <span role="cell">no ve saldos</span>
+                          <span role="cell">no ve precios</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Dueño</strong><small>Rubén Ferreyra</small></span>
+                          <span role="cell">sin tope</span>
+                          <span role="cell">puede excederlo</span>
+                          <span role="cell">carga listas nuevas</span>
+                        </div>
+                      </div>
+                      <p class="sp-legend">
+                        Arriba del 10% el presupuesto no se bloquea: queda pedido de autorización
+                        y le llega al dueño. Mientras tanto el cliente se sigue atendiendo.
+                      </p>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Autorizaciones pendientes</h4>
+                        <span class="sp-count">2 pedidos</span>
+                      </div>
+                      <ul class="wd-lead-list">
+                        <li class="wd-lead">
+                          <span><strong>Romina Díaz · 18% en hierro</strong><small>Obra Saavedra · $ 472.500 · hace 12 min</small></span>
+                          <span class="wd-state warn">Esperando</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>Hugo Tapia · exceder límite</strong><small>Constructora Vega · $ 180.000 sobre el tope · hace 1 h</small></span>
+                          <span class="wd-state warn">Esperando</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Qué se tocó y quién lo tocó</h4>
+                        <span class="sp-count">Últimos 5 cambios</span>
+                      </div>
+                      <div class="sp-table" role="table">
+                        <div class="sp-tr sp-th" role="row">
+                          <span role="columnheader">Cambio</span>
+                          <span role="columnheader">Quién</span>
+                          <span role="columnheader">Cuándo</span>
+                          <span role="columnheader">Antes</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Lista Cementera del Sur</strong><small>Precio de cemento 50 kg</small></span>
+                          <span role="cell">R. Ferreyra</span>
+                          <span role="cell">14/11 09:20</span>
+                          <span role="cell">$ 11.680</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Límite de Obra Saavedra</strong><small>Cuenta corriente</small></span>
+                          <span role="cell">R. Ferreyra</span>
+                          <span role="cell">12/11 17:05</span>
+                          <span role="cell">$ 350.000</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Alta de usuario</strong><small>Nahuel Sosa · Mostrador</small></span>
+                          <span role="cell">R. Ferreyra</span>
+                          <span role="cell">04/11 08:40</span>
+                          <span role="cell">—</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Anulación de remito 8812</strong><small>Se cargó dos veces</small></span>
+                          <span role="cell">H. Tapia</span>
+                          <span role="cell">29/10 11:12</span>
+                          <span role="cell">$ 96.400</span>
+                        </div>
+                      </div>
+                      <p class="sp-legend">
+                        Cada cambio guarda el valor anterior. Cuando aparece una diferencia, se
+                        puede ver quién la hizo y desde cuándo, sin depender de que alguien se
+                        acuerde.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sys-panel" hidden data-sys-view="tienda" role="tabpanel" aria-label="Demo: tienda online">
+              <div class="sp-app">
+                <aside class="sp-side">
+                  <div class="sp-side-brand">
+                    <span class="sp-side-mark mark-tienda" aria-hidden="true"></span>
+                    <span>Tienda online</span>
+                  </div>
+                  <nav class="sp-nav" role="tablist" aria-label="Secciones de la tienda">
+                    <button type="button" role="tab" class="sp-nav-item on" data-sp-tab="tda-catalogo" aria-selected="true">Catálogo</button>
+                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="tda-pedidos" aria-selected="false">Pedidos</button>
+                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="tda-envios" aria-selected="false">Envíos</button>
+                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="tda-tablero" aria-selected="false">Tablero</button>
+                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="tda-config" aria-selected="false">Configuración</button>
+                  </nav>
+                  <div class="sp-side-user">
+                    <span class="sp-avatar" aria-hidden="true">VC</span>
+                    <span><strong>Vanina Coria</strong><small>Dueña</small></span>
+                  </div>
+                </aside>
+
+                <div class="sp-main">
+                  <div class="sp-view on" role="tabpanel" data-sp-view="tda-catalogo">
+                    <div class="sp-head">
+                      <h3 class="sp-title">Catálogo</h3>
+                      <span class="sp-period">6 productos publicados</span>
+                    </div>
+
+                    <div class="sp-shop-bar">
+                      <span>Probá sumar unidades: el stock baja al instante</span>
+                      <strong id="tda-cart">Carrito vacío</strong>
+                    </div>
+
+                    <ul class="sp-products" id="tda-products">
+                      <li class="sp-product" data-stock="12" data-precio="78000">
+                        <span class="sp-prod-img tono-a" aria-hidden="true">BC</span>
+                        <span class="sp-prod-body">
+                          <b>Buzo canguro</b>
+                          <small>Frisa pesada · negro</small>
+                          <span class="sp-prod-price">$ 78.000</span>
+                          <span class="sp-prod-stock"><i data-stock-num>12</i> en stock</span>
+                        </span>
+                        <button type="button" class="sp-prod-btn">Sumar</button>
+                      </li>
+                      <li class="sp-product" data-stock="4" data-precio="96000">
+                        <span class="sp-prod-img tono-b" aria-hidden="true">CP</span>
+                        <span class="sp-prod-body">
+                          <b>Campera de polar</b>
+                          <small>Con cierre · gris melange</small>
+                          <span class="sp-prod-price">$ 96.000</span>
+                          <span class="sp-prod-stock"><i data-stock-num>4</i> en stock</span>
+                        </span>
+                        <button type="button" class="sp-prod-btn">Sumar</button>
+                      </li>
+                      <li class="sp-product" data-stock="1" data-precio="34000">
+                        <span class="sp-prod-img tono-c" aria-hidden="true">RA</span>
+                        <span class="sp-prod-body">
+                          <b>Remera de algodón</b>
+                          <small>Cuello redondo · blanca</small>
+                          <span class="sp-prod-price">$ 34.000</span>
+                          <span class="sp-prod-stock"><i data-stock-num>1</i> en stock</span>
+                        </span>
+                        <button type="button" class="sp-prod-btn">Sumar</button>
+                      </li>
+                      <li class="sp-product" data-stock="0" data-precio="22000">
+                        <span class="sp-prod-img tono-d" aria-hidden="true">GT</span>
+                        <span class="sp-prod-body">
+                          <b>Gorra trucker</b>
+                          <small>Bordada · negra</small>
+                          <span class="sp-prod-price">$ 22.000</span>
+                          <span class="sp-prod-stock agotado"><i data-stock-num>0</i> sin stock</span>
+                        </span>
+                        <button type="button" class="sp-prod-btn" disabled>Sin stock</button>
+                      </li>
+                      <li class="sp-product" data-stock="7" data-precio="68000">
+                        <span class="sp-prod-img tono-e" aria-hidden="true">JF</span>
+                        <span class="sp-prod-body">
+                          <b>Jogging de frisa</b>
+                          <small>Puño elastizado · azul</small>
+                          <span class="sp-prod-price">$ 68.000</span>
+                          <span class="sp-prod-stock"><i data-stock-num>7</i> en stock</span>
+                        </span>
+                        <button type="button" class="sp-prod-btn">Sumar</button>
+                      </li>
+                      <li class="sp-product" data-stock="26" data-precio="18000">
+                        <span class="sp-prod-img tono-f" aria-hidden="true">MD</span>
+                        <span class="sp-prod-body">
+                          <b>Medias deportivas x3</b>
+                          <small>Pack surtido</small>
+                          <span class="sp-prod-price">$ 18.000</span>
+                          <span class="sp-prod-stock"><i data-stock-num>26</i> en stock</span>
+                        </span>
+                        <button type="button" class="sp-prod-btn">Sumar</button>
+                      </li>
+                    </ul>
+
+                    <p class="sp-legend" id="tda-note">
+                      El número que ve el cliente es el que hay. El que llega último a la remera
+                      que queda no la puede comprar igual.
+                    </p>
+                  </div>
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="tda-pedidos" hidden>
+                    <div class="sp-head">
+                      <h3 class="sp-title">Pedidos</h3>
+                      <span class="sp-period">Noviembre 2026</span>
+                    </div>
+                    <div class="sp-kpis">
+                      <div class="sp-kpi"><b>Pedidos</b><strong>142</strong><small>En el mes</small></div>
+                      <div class="sp-kpi sp-kpi-ok"><b>Pagados</b><strong>128</strong><small>$ 6.940.000</small></div>
+                      <div class="sp-kpi"><b>Esperando pago</b><strong>9</strong><small>Se liberan en 48 h</small></div>
+                      <div class="sp-kpi"><b>Para armar</b><strong>17</strong><small>Ya pagados</small></div>
+                    </div>
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Últimos pedidos</h4>
+                        <span class="sp-count">5 de 142</span>
+                      </div>
+                      <ul class="wd-lead-list">
+                        <li class="wd-lead">
+                          <span><strong>#1842 · Gastón Rivero</strong><small>2 buzos · $ 156.000 · tarjeta en 3 cuotas</small></span>
+                          <span class="wd-state ok">Pagado</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>#1841 · Luciana Ferrari</strong><small>1 campera · $ 96.000 · transferencia</small></span>
+                          <span class="wd-state wait">Esperando pago</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>#1840 · Club Atlético Norte</strong><small>24 remeras · $ 816.000 · transferencia</small></span>
+                          <span class="wd-state sent">Despachado</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>#1839 · Vanina Coria</strong><small>1 jogging · $ 68.000 · retira en el local</small></span>
+                          <span class="wd-state ok">Listo para retirar</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>#1838 · Estudio Paredes</strong><small>6 gorras · $ 132.000 · tarjeta</small></span>
+                          <span class="wd-state bad">Devuelto</span>
+                        </li>
+                      </ul>
+                      <p class="sp-legend">
+                        El pedido que espera transferencia tiene el stock reservado 48 horas. Si no
+                        entra la plata, las unidades vuelven al catálogo solas.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="tda-envios" hidden>
+                    <div class="sp-head">
+                      <h3 class="sp-title">Envíos</h3>
+                      <span class="sp-period">17 en camino</span>
+                    </div>
+                    <div class="sp-panel sp-panel-flush">
+                      <div class="sp-table" role="table">
+                        <div class="sp-tr sp-th" role="row">
+                          <span role="columnheader">Pedido</span>
+                          <span role="columnheader">Destino</span>
+                          <span role="columnheader">Correo</span>
+                          <span role="columnheader">Estado</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>#1840</strong><small>24 remeras · 4,8 kg</small></span>
+                          <span role="cell">Temperley, BA</span>
+                          <span role="cell">Andreani</span>
+                          <span role="cell"><span class="wd-state sent">En camino</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>#1836</strong><small>1 campera · 0,9 kg</small></span>
+                          <span role="cell">Córdoba Capital</span>
+                          <span role="cell">Correo Argentino</span>
+                          <span role="cell"><span class="wd-state warn">Demorado</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>#1834</strong><small>3 buzos · 2,1 kg</small></span>
+                          <span role="cell">Rosario, SF</span>
+                          <span role="cell">Andreani</span>
+                          <span role="cell"><span class="wd-state ok">Entregado</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>#1839</strong><small>1 jogging · 0,7 kg</small></span>
+                          <span role="cell">Retira en el local</span>
+                          <span role="cell">—</span>
+                          <span role="cell"><span class="wd-state ok">Listo</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>#1829</strong><small>2 gorras · 0,4 kg</small></span>
+                          <span role="cell">Neuquén Capital</span>
+                          <span role="cell">Correo Argentino</span>
+                          <span role="cell"><span class="wd-state bad">Devuelto</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="sp-legend">
+                      El seguimiento lo trae el sistema del correo. El cliente lo ve en su pedido
+                      sin tener que escribir para preguntar dónde está.
+                    </p>
+                  </div>
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="tda-tablero" hidden>
+                    <div class="sp-head">
+                      <h3 class="sp-title">Tablero</h3>
+                      <span class="sp-period">Noviembre 2026</span>
+                    </div>
+                    <div class="sp-panel">
+                      <div class="sp-panel-head"><h4>Cómo viene el mes</h4></div>
+                      <div class="sp-kpis">
+                        <div class="sp-kpi"><b>Vendido</b><strong>$ 6.940.000</strong><small>128 pedidos pagados</small></div>
+                        <div class="sp-kpi"><b>Ticket promedio</b><strong>$ 54.200</strong><small>El mes pasado, $ 48.900</small></div>
+                        <div class="sp-kpi"><b>Visitas</b><strong>8.420</strong><small>De la tienda</small></div>
+                        <div class="sp-kpi"><b>Conversión</b><strong>1,7%</strong><small>Visitas que compran</small></div>
+                      </div>
+                    </div>
+                    <div class="sp-panel">
+                      <div class="sp-panel-head"><h4>Carritos que quedaron a medias</h4><span class="sp-count">63 este mes</span></div>
+                      <ul class="wd-lead-list">
+                        <li class="wd-lead">
+                          <span><strong>Abandonó en el envío</strong><small>38 carritos · $ 1.840.000</small></span>
+                          <span class="wd-state bad">60%</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>Abandonó en el pago</strong><small>17 carritos · $ 910.000</small></span>
+                          <span class="wd-state warn">27%</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>Abandonó en el carrito</strong><small>8 carritos · $ 380.000</small></span>
+                          <span class="wd-state warn">13%</span>
+                        </li>
+                      </ul>
+                      <p class="sp-legend">
+                        Seis de cada diez se van cuando ven el costo del envío. Con ese dato se
+                        decide si conviene poner envío gratis desde cierto monto.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="tda-config" hidden>
+                    <div class="sp-head">
+                      <h3 class="sp-title">Configuración</h3>
+                      <span class="sp-period">Usuarios, roles y permisos</span>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Qué puede hacer cada rol</h4>
+                        <span class="sp-count">3 roles · 5 usuarios</span>
+                      </div>
+                      <div class="sp-perms" role="table" aria-label="Permisos por rol en la tienda">
+                        <div class="sp-perm-row sp-perm-head" role="row">
+                          <span role="columnheader">Acción</span>
+                          <span role="columnheader">Dueña</span>
+                          <span role="columnheader">Depósito</span>
+                          <span role="columnheader">Atención</span>
+                        </div>
+                        <div class="sp-perm-row" role="row">
+                          <span role="rowheader">Ver y armar los pedidos</span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                        </div>
+                        <div class="sp-perm-row" role="row">
+                          <span role="rowheader">Corregir el stock de un producto</span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                        </div>
+                        <div class="sp-perm-row" role="row">
+                          <span role="rowheader">Cambiar precios y publicar productos</span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                        </div>
+                        <div class="sp-perm-row" role="row">
+                          <span role="rowheader">Hacer una devolución de plata</span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                        </div>
+                        <div class="sp-perm-row" role="row">
+                          <span role="rowheader">Ver el tablero de ventas</span>
+                          <span role="cell"><i class="sp-perm yes" aria-label="Sí">✓</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                          <span role="cell"><i class="sp-perm no" aria-label="No">—</i></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Medios de pago y envío</h4>
+                      </div>
+                      <div class="sp-table" role="table">
+                        <div class="sp-tr sp-th" role="row">
+                          <span role="columnheader">Medio</span>
+                          <span role="columnheader">Cómo se usa</span>
+                          <span role="columnheader">Costo</span>
+                          <span role="columnheader">Estado</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Mercado Pago</strong><small>Tarjeta y cuotas</small></span>
+                          <span role="cell">Cobro al instante</span>
+                          <span role="cell">6,1%</span>
+                          <span role="cell"><span class="wd-state ok">Activo</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Transferencia</strong><small>Con 10% de descuento</small></span>
+                          <span role="cell">Se confirma a mano</span>
+                          <span role="cell">sin costo</span>
+                          <span role="cell"><span class="wd-state ok">Activo</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Andreani</strong><small>A domicilio y a sucursal</small></span>
+                          <span role="cell">Cotiza por peso</span>
+                          <span role="cell">según destino</span>
+                          <span role="cell"><span class="wd-state ok">Activo</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Envío gratis</strong><small>Desde $ 120.000</small></span>
+                          <span role="cell">Automático</span>
+                          <span role="cell">lo absorbe la tienda</span>
+                          <span role="cell"><span class="wd-state warn">En prueba</span></span>
+                        </div>
+                      </div>
+                      <p class="sp-legend">
+                        El descuento por transferencia y el monto del envío gratis se cambian acá,
+                        sin tocar el código de la tienda.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sys-panel" hidden data-sys-view="sitio" role="tabpanel" aria-label="Demo: sitio web con sus consultas">
+              <div class="sp-app">
+                <aside class="sp-side">
+                  <div class="sp-side-brand">
+                    <span class="sp-side-mark mark-sitio" aria-hidden="true"></span>
+                    <span>Sitio web</span>
+                  </div>
+                  <nav class="sp-nav" role="tablist" aria-label="Secciones del sitio">
+                    <button type="button" role="tab" class="sp-nav-item on" data-sp-tab="web-pagina" aria-selected="true">La página</button>
+                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="web-consultas" aria-selected="false">Consultas</button>
+                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="web-seguimiento" aria-selected="false">Seguimiento</button>
+                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="web-rendimiento" aria-selected="false">Rendimiento</button>
+                  </nav>
+                  <div class="sp-side-user">
+                    <span class="sp-avatar" aria-hidden="true">IT</span>
+                    <span><strong>Imprenta textil</strong><small>Zona sur</small></span>
+                  </div>
+                </aside>
+
+                <div class="sp-main">
+                  <div class="sp-view on" role="tabpanel" data-sp-view="web-pagina">
+                    <div class="sp-head">
+                      <h3 class="sp-title">La página</h3>
+                      <div class="site-switch" role="group" aria-label="Ancho de pantalla">
+                        <button type="button" class="site-switch-btn on" data-site-width="ancho">Escritorio</button>
+                        <button type="button" class="site-switch-btn" data-site-width="angosto">Celular</button>
+                      </div>
+                    </div>
+
+                    <div class="site-frame" id="site-frame">
+                      <div class="site-page">
+                        <header class="site-nav">
+                          <span class="site-logo">Textil Sur</span>
+                          <nav class="site-menu" aria-hidden="true">
+                            <span>Trabajos</span><span>Camisetas</span><span>Contacto</span>
+                          </nav>
+                          <span class="site-cta">Pedir presupuesto</span>
+                        </header>
+
+                        <section class="site-hero">
+                          <h4>Camisetas y ropa deportiva para clubes</h4>
+                          <p>
+                            Sublimado y bordado en Lomas de Zamora. Producción propia, sin
+                            intermediarios.
+                          </p>
+                          <span class="site-hero-btn">Pedir presupuesto</span>
+                          <span class="site-hero-note">Respondemos el mismo día hábil</span>
+                        </section>
+
+                        <section class="site-cards">
+                          <article><b>Camisetas de club</b><small>Desde 10 unidades, con número y nombre</small></article>
+                          <article><b>Ropa de trabajo</b><small>Bordado del logo, talles del 38 al 60</small></article>
+                          <article><b>Merchandising</b><small>Buzos, gorras y totes para eventos</small></article>
+                        </section>
+
+                        <section class="site-form">
+                          <b>Contanos qué necesitás</b>
+                          <span class="site-field">Nombre</span>
+                          <span class="site-field">Qué querés hacer</span>
+                          <span class="site-field">Cuántas unidades</span>
+                          <span class="site-form-btn">Enviar consulta</span>
+                        </section>
+                      </div>
+                    </div>
+
+                    <p class="sp-legend">
+                      Todo lo que se carga en este formulario entra en "Consultas" con el canal por
+                      el que llegó la persona, no a una casilla de correo.
+                    </p>
+                  </div>
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="web-consultas" hidden>
+                    <div class="sp-head">
+                      <h3 class="sp-title">Consultas</h3>
+                      <span class="sp-period"><b id="ld-total">24</b> en noviembre</span>
+                    </div>
+
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>De dónde llegaron</h4>
+                        <span class="sp-count">Tocá un canal para filtrar</span>
+                      </div>
+                      <div class="wd-sources" id="ld-sources">
+                        <button type="button" class="wd-source on" data-fuente="todas">Todas <b>24</b></button>
+                        <button type="button" class="wd-source" data-fuente="instagram">Instagram <b>11</b></button>
+                        <button type="button" class="wd-source" data-fuente="google">Google <b>8</b></button>
+                        <button type="button" class="wd-source" data-fuente="referido">Referidos <b>5</b></button>
+                      </div>
+
+                      <ul class="wd-lead-list" id="ld-list">
+                        <li class="wd-lead" data-fuente="instagram">
+                          <span><strong>Vanina Coria</strong><small>Quiere presupuesto para 40 remeras</small></span>
+                          <span class="wd-lead-src instagram">Instagram</span>
+                        </li>
+                        <li class="wd-lead" data-fuente="google">
+                          <span><strong>Gastón Rivero</strong><small>Buscó "imprenta textil zona sur"</small></span>
+                          <span class="wd-lead-src google">Google</span>
+                        </li>
+                        <li class="wd-lead" data-fuente="referido">
+                          <span><strong>Estudio Paredes</strong><small>Lo recomendó un cliente anterior</small></span>
+                          <span class="wd-lead-src referido">Referido</span>
+                        </li>
+                        <li class="wd-lead" data-fuente="instagram">
+                          <span><strong>Luciana Ferrari</strong><small>Consultó por la historia del viernes</small></span>
+                          <span class="wd-lead-src instagram">Instagram</span>
+                        </li>
+                        <li class="wd-lead" data-fuente="google">
+                          <span><strong>Club Atlético Norte</strong><small>Buscó "camisetas personalizadas"</small></span>
+                          <span class="wd-lead-src google">Google</span>
+                        </li>
+                      </ul>
+
+                      <p class="sp-legend">
+                        Con tres meses de esto sabés si te conviene pagar publicidad o mover la que
+                        ya tenés.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="web-seguimiento" hidden>
+                    <div class="sp-head">
+                      <h3 class="sp-title">Seguimiento</h3>
+                      <span class="sp-period">6 sin responder</span>
+                    </div>
+                    <div class="sp-panel sp-panel-flush">
+                      <div class="sp-table" role="table">
+                        <div class="sp-tr sp-th" role="row">
+                          <span role="columnheader">Consulta</span>
+                          <span role="columnheader">Qué pidió</span>
+                          <span role="columnheader">Última acción</span>
+                          <span role="columnheader">Estado</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Vanina Coria</strong><small>Entró hace 2 días</small></span>
+                          <span role="cell">40 remeras sublimadas</span>
+                          <span role="cell">Nadie la tocó</span>
+                          <span role="cell"><span class="wd-state bad">Sin responder</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Gastón Rivero</strong><small>Entró el 09/11</small></span>
+                          <span role="cell">12 camisetas de club</span>
+                          <span role="cell">Presupuesto el 12/11</span>
+                          <span role="cell"><span class="wd-state wait">Esperando</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Estudio Paredes</strong><small>Entró el 04/11</small></span>
+                          <span role="cell">30 camisas bordadas</span>
+                          <span role="cell">Aceptó el 07/11</span>
+                          <span role="cell"><span class="wd-state ok">Cerrado</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>Club Atlético Norte</strong><small>Entró el 02/11</small></span>
+                          <span role="cell">200 camisetas en 10 días</span>
+                          <span role="cell">No se llegaba</span>
+                          <span role="cell"><span class="wd-state">Descartado</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="sp-legend">
+                      Las que llevan más de 48 horas sin responder saltan arriba de la lista. Esa
+                      es la plata que se pierde sin que nadie se entere.
+                    </p>
+                  </div>
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="web-rendimiento" hidden>
+                    <div class="sp-head">
+                      <h3 class="sp-title">Rendimiento</h3>
+                      <span class="sp-period">Noviembre 2026</span>
+                    </div>
+                    <div class="sp-kpis">
+                      <div class="sp-kpi"><b>Visitas</b><strong>1.840</strong><small>En el mes</small></div>
+                      <div class="sp-kpi"><b>Consultas</b><strong>24</strong><small>Del formulario</small></div>
+                      <div class="sp-kpi sp-kpi-ok"><b>Conversión</b><strong>1,3%</strong><small>Visitas que consultan</small></div>
+                      <div class="sp-kpi"><b>Carga de la página</b><strong>1,1 s</strong><small>Medido en celular</small></div>
+                    </div>
+                    <div class="sp-panel">
+                      <div class="sp-panel-head"><h4>Qué página trae las consultas</h4></div>
+                      <div class="sp-table" role="table">
+                        <div class="sp-tr sp-th" role="row">
+                          <span role="columnheader">Página</span>
+                          <span role="columnheader">Visitas</span>
+                          <span role="columnheader">Consultas</span>
+                          <span role="columnheader">Convierte</span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>/camisetas-deportivas</strong><small>La que más se comparte</small></span>
+                          <span role="cell">612</span>
+                          <span role="cell">14</span>
+                          <span role="cell"><span class="wd-state ok">2,3%</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>/inicio</strong><small>Entrada directa y Google</small></span>
+                          <span role="cell">884</span>
+                          <span role="cell">7</span>
+                          <span role="cell"><span class="wd-state warn">0,8%</span></span>
+                        </div>
+                        <div class="sp-tr" role="row">
+                          <span role="cell"><strong>/trabajos</strong><small>Fotos de pedidos anteriores</small></span>
+                          <span role="cell">344</span>
+                          <span role="cell">3</span>
+                          <span role="cell"><span class="wd-state warn">0,9%</span></span>
+                        </div>
+                      </div>
+                      <p class="sp-legend">
+                        La página de camisetas convierte casi el triple que la de inicio. Eso dice
+                        dónde poner el presupuesto de publicidad.
                       </p>
                     </div>
                   </div>

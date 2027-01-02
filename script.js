@@ -367,53 +367,75 @@
   // Lo que muestra: el stock baja al sumar al carrito, no al pagar. Cuando
   // un talle llega a cero el botón se bloquea solo, que es lo que evita
   // vender algo que ya no está.
-  const tnSizes = document.getElementById("tn-sizes");
+  // --- Tienda: sumar al carrito descuenta stock a la vista -----------------
+  const tdaProductos = document.getElementById("tda-products");
 
-  if (tnSizes) {
-    const tnCart = document.getElementById("tn-cart");
-    const tnNote = document.getElementById("tn-note");
+  if (tdaProductos) {
+    const elCarrito = document.getElementById("tda-cart");
+    const elNota = document.getElementById("tda-note");
     let unidades = 0;
     let total = 0;
 
-    tnSizes.addEventListener("click", (e) => {
-      const btn = e.target.closest(".wd-size-btn");
+    tdaProductos.addEventListener("click", (e) => {
+      const btn = e.target.closest(".sp-prod-btn");
       if (!btn || btn.disabled) return;
 
-      const fila = btn.closest(".wd-size");
-      const stock = parseInt(fila.getAttribute("data-stock"), 10);
-      const precio = parseInt(fila.getAttribute("data-precio"), 10) || 0;
-      if (!stock || stock <= 0) return;
+      const card = btn.closest(".sp-product");
+      if (!card) return;
+
+      const stock = parseInt(card.getAttribute("data-stock"), 10) || 0;
+      const precio = parseInt(card.getAttribute("data-precio"), 10) || 0;
+      if (stock <= 0) return;
 
       const queda = stock - 1;
-      fila.setAttribute("data-stock", String(queda));
+      card.setAttribute("data-stock", String(queda));
 
-      const num = fila.querySelector("[data-stock-num]");
-      const etiqueta = fila.querySelector(".wd-size-stock");
-      if (num) num.textContent = String(queda);
+      const etiqueta = card.querySelector(".sp-prod-stock");
+      if (etiqueta) {
+        etiqueta.innerHTML = queda === 0
+          ? '<i data-stock-num>0</i> sin stock'
+          : '<i data-stock-num>' + queda + "</i> en stock";
+        etiqueta.classList.toggle("agotado", queda === 0);
+      }
 
       if (queda === 0) {
         btn.disabled = true;
         btn.textContent = "Sin stock";
-        if (etiqueta) {
-          etiqueta.classList.add("agotado");
-          etiqueta.innerHTML = '<b data-stock-num>0</b> · sin stock';
-        }
-      } else if (etiqueta) {
-        etiqueta.innerHTML =
-          '<b data-stock-num>' + queda + '</b> ' +
-          (queda === 1 ? "disponible" : "disponibles");
       }
 
       unidades += 1;
       total += precio;
-      if (tnCart) tnCart.textContent = `Carrito: ${unidades} · ${formatARS(total)}`;
-
-      if (tnNote) {
-        const agotados = tnSizes.querySelectorAll('.wd-size[data-stock="0"]').length;
-        tnNote.textContent = agotados > 1
-          ? "Dos talles agotados. El cliente no los puede ni intentar: no hay sobreventa."
-          : "El stock ya bajó. Si alguien más entra ahora, ve este número, no el de antes.";
+      if (elCarrito) {
+        elCarrito.textContent =
+          unidades + (unidades === 1 ? " unidad · " : " unidades · ") + formatARS(total);
       }
+
+      if (elNota) {
+        const agotados = tdaProductos.querySelectorAll('.sp-product[data-stock="0"]').length;
+        elNota.textContent = agotados > 1
+          ? "Dos productos agotados. El que entra ahora ni los puede intentar."
+          : "El stock ya bajó. El que entra ahora ve este número, no el de antes.";
+      }
+
+      const nombre = card.querySelector(".sp-prod-body b");
+      showDemoToast(
+        (nombre ? nombre.textContent : "Producto") + ": 1 unidad reservada. " +
+        "Quedan " + queda + " a la venta."
+      );
+    });
+  }
+
+  // --- Sitio: alternar entre ancho de escritorio y de celular --------------
+  const marcoSitio = document.getElementById("site-frame");
+
+  if (marcoSitio) {
+    const botones = document.querySelectorAll("[data-site-width]");
+    botones.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ancho = btn.getAttribute("data-site-width");
+        marcoSitio.classList.toggle("angosto", ancho === "angosto");
+        botones.forEach((b) => b.classList.toggle("on", b === btn));
+      });
     });
   }
 
