@@ -225,6 +225,46 @@
   // La gracia de la demo es una sola: un cobro puede estar *registrado*
   // (alguien lo cargó) sin estar *verificado* (se confirmó contra el banco).
   // El resultado del mes se calcula sobre lo verificado, no sobre lo cargado.
+  // --- Navegación entre vistas -------------------------------------------
+  const spTabs = document.querySelectorAll("[data-sp-tab]");
+  const spViews = document.querySelectorAll("[data-sp-view]");
+
+  if (spTabs.length && spViews.length) {
+    function mostrarVista(clave) {
+      spTabs.forEach((t) => {
+        const activa = t.getAttribute("data-sp-tab") === clave;
+        t.classList.toggle("on", activa);
+        t.setAttribute("aria-selected", String(activa));
+      });
+      spViews.forEach((v) => {
+        const activa = v.getAttribute("data-sp-view") === clave;
+        v.classList.toggle("on", activa);
+        if (activa) v.removeAttribute("hidden");
+        else v.setAttribute("hidden", "");
+      });
+    }
+
+    spTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        mostrarVista(tab.getAttribute("data-sp-tab"));
+      });
+    });
+
+    // Flechas del teclado, como en cualquier grupo de pestañas
+    spTabs.forEach((tab, i) => {
+      tab.addEventListener("keydown", (e) => {
+        let destino = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") destino = i + 1;
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") destino = i - 1;
+        if (destino === null) return;
+        e.preventDefault();
+        const siguiente = spTabs[(destino + spTabs.length) % spTabs.length];
+        siguiente.focus();
+        siguiente.click();
+      });
+    });
+  }
+
   const spRows = document.getElementById("sp-rows");
 
   if (spRows) {

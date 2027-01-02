@@ -1588,6 +1588,23 @@ h1, h2, h3, h4 {
   font-size: 0.85rem;
   color: #9ea3ae;
   font-weight: 500;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.sp-nav-item:hover:not(.on) {
+  background: #1d1e24;
+  color: #e6e7ea;
+}
+
+.sp-nav-item:focus-visible {
+  outline: 2px solid #5b87ef;
+  outline-offset: 2px;
 }
 
 .sp-nav-item.on {
@@ -1834,6 +1851,268 @@ h1, h2, h3, h4 {
   color: #1f7a4d;
   font-weight: 600;
   line-height: 1.55;
+}
+
+
+/* --- Vistas de la demo --- */
+.sp-view {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sp-view.on {
+  display: flex;
+}
+
+.sp-view[hidden] {
+  display: none;
+}
+
+/* --- Barra de herramientas --- */
+.sp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sp-seg {
+  display: inline-flex;
+  background: #e7e9ee;
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.sp-seg-btn {
+  border: 0;
+  background: transparent;
+  border-radius: 7px;
+  padding: 5px 13px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #3b4352;
+  cursor: default;
+}
+
+.sp-seg-btn.on {
+  background: #ffffff;
+  color: #0a0a0b;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(10, 10, 11, 0.12);
+}
+
+.sp-pill-warn {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8a5a12;
+  background: #fff3da;
+  border: 1px solid #ecd6a8;
+  border-radius: 999px;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
+
+.sp-search {
+  font-size: 0.8rem;
+  color: #8b93a1;
+  background: #ffffff;
+  border: 1px solid #d3d8e0;
+  border-radius: 9px;
+  padding: 7px 12px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+/* --- Calendario --- */
+.sp-cal {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.sp-cal-head,
+.sp-cal-row {
+  display: grid;
+  grid-template-columns: 58px repeat(5, minmax(62px, 1fr));
+  gap: 4px;
+  align-items: stretch;
+  min-width: 380px;
+}
+
+.sp-cal-head span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b6474;
+  padding-bottom: 4px;
+}
+
+.sp-cal-hour {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #5b6474;
+  display: flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-slot {
+  font-size: 0.68rem;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 7px 5px;
+  text-align: center;
+  background: #eaf0fb;
+  color: #274a9b;
+  border: 1px solid #d3e0f6;
+  line-height: 1.3;
+}
+
+.sp-slot.full {
+  background: #e8eaee;
+  color: #5b6474;
+  border-color: #dcdfe5;
+}
+
+.sp-slot.free {
+  background: #e8f6ee;
+  color: #1f7a4d;
+  border-color: #c2e3d0;
+}
+
+.sp-legend {
+  margin: 11px 0 0;
+  font-size: 0.78rem;
+  color: #5b6474;
+  line-height: 1.6;
+}
+
+/* --- Tabla de deportistas --- */
+.sp-panel-flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.sp-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.sp-tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) 74px 62px;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 14px;
+  border-bottom: 1px solid #eef0f3;
+  font-size: 0.82rem;
+}
+
+.sp-tr:last-child {
+  border-bottom: 0;
+}
+
+.sp-th {
+  background: #f7f8fa;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b6474;
+}
+
+.sp-tr strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0a0a0b;
+}
+
+.sp-tr small {
+  display: block;
+  font-size: 0.72rem;
+  color: #5b6474;
+}
+
+.sp-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-chip.ok { background: #e4f4ea; color: #1f7a4d; }
+.sp-chip.warn { background: #fdf0d6; color: #8a5a12; }
+.sp-chip.bad { background: #fbe4e2; color: #a3201a; }
+
+/* --- Barras de ocupación --- */
+.sp-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  align-items: end;
+  height: 124px;
+}
+
+.sp-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  min-width: 0;
+}
+
+.sp-bar i {
+  display: block;
+  width: 100%;
+  height: var(--v, 50%);
+  background: #93a8d4;
+  border-radius: 5px 5px 0 0;
+}
+
+.sp-bar.hot i {
+  background: #2a56c6;
+}
+
+.sp-bar em {
+  font-size: 0.66rem;
+  font-style: normal;
+  font-weight: 600;
+  color: #5b6474;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .sp-tr {
+    grid-template-columns: minmax(0, 1fr) 62px 56px;
+  }
+
+  .sp-tr > :nth-child(2) {
+    display: none;
+  }
+
+  .sp-bars {
+    height: 104px;
+    gap: 4px;
+  }
+
+  .sp-bar em {
+    font-size: 0.6rem;
+  }
 }
 
 /* --- Panel de aviso --- */

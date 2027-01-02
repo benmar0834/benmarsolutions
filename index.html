@@ -419,10 +419,10 @@
         <div class="section-header reveal">
           <h2 class="section-title">Así se ve por dentro</h2>
           <p class="section-subtitle">
-            Un panel de cobros de un centro de entrenamiento deportivo. Los datos son inventados,
-            pero el problema que resuelve es real: la plata que alguien <em>dice</em> que cobró no
-            es la misma que la que se puede verificar contra el banco. Tocá "Verificar" en un cobro
-            y mirá cómo se mueven los números.
+            El sistema de un centro de entrenamiento deportivo. Movete por las cuatro secciones
+            del menú. En <strong>Cobros</strong> está lo que más nos piden: la plata que alguien
+            <em>dice</em> que cobró no es la misma que se puede verificar contra el banco. Tocá
+            "Verificar" en un cobro y mirá cómo se recalcula el resultado del mes.
           </p>
         </div>
 
@@ -443,18 +443,17 @@
             </div>
 
             <div class="sp-app">
-              <!-- Barra lateral -->
-              <aside class="sp-side" aria-label="Secciones del sistema">
+              <!-- Barra lateral / navegación -->
+              <aside class="sp-side">
                 <div class="sp-side-brand">
                   <span class="sp-side-mark" aria-hidden="true"></span>
                   <span>Centro deportivo</span>
                 </div>
-                <nav class="sp-nav">
-                  <span class="sp-nav-item">Calendario</span>
-                  <span class="sp-nav-item">Deportistas</span>
-                  <span class="sp-nav-item on">Cobros y gastos</span>
-                  <span class="sp-nav-item">Dashboard</span>
-                  <span class="sp-nav-item">Configuración</span>
+                <nav class="sp-nav" role="tablist" aria-label="Secciones del sistema">
+                  <button type="button" role="tab" class="sp-nav-item" data-sp-tab="calendario" aria-selected="false">Calendario</button>
+                  <button type="button" role="tab" class="sp-nav-item" data-sp-tab="deportistas" aria-selected="false">Deportistas</button>
+                  <button type="button" role="tab" class="sp-nav-item on" data-sp-tab="cobros" aria-selected="true">Cobros y gastos</button>
+                  <button type="button" role="tab" class="sp-nav-item" data-sp-tab="dashboard" aria-selected="false">Dashboard</button>
                 </nav>
                 <div class="sp-side-user">
                   <span class="sp-avatar" aria-hidden="true">PD</span>
@@ -465,99 +464,259 @@
                 </div>
               </aside>
 
-              <!-- Contenido -->
               <div class="sp-main">
-                <div class="sp-head">
-                  <h3 class="sp-title">Cobros y gastos</h3>
-                  <span class="sp-period">Noviembre 2026 · en curso</span>
+
+                <!-- ============ VISTA: COBROS ============ -->
+                <div class="sp-view on" role="tabpanel" data-sp-view="cobros">
+                  <div class="sp-head">
+                    <h3 class="sp-title">Cobros y gastos</h3>
+                    <span class="sp-period">Noviembre 2026 · en curso</span>
+                  </div>
+
+                  <div class="sp-kpis">
+                    <div class="sp-kpi">
+                      <b>Cobrado registrado</b>
+                      <strong id="sp-registrado">$ 4.812.000</strong>
+                      <small>Todo lo cargado, sin anulados</small>
+                    </div>
+                    <div class="sp-kpi sp-kpi-ok">
+                      <b>Cobrado verificado</b>
+                      <strong id="sp-verificado">$ 3.290.000</strong>
+                      <small id="sp-pendiente-nota">$ 1.522.000 todavía por verificar</small>
+                    </div>
+                    <div class="sp-kpi">
+                      <b>Gastos</b>
+                      <strong>$ 468.400</strong>
+                      <small>9 gastos cargados</small>
+                    </div>
+                    <div class="sp-kpi">
+                      <b>Resultado</b>
+                      <strong id="sp-resultado">$ 2.821.600</strong>
+                      <small>Verificado menos gastos</small>
+                    </div>
+                  </div>
+
+                  <div class="sp-panel">
+                    <div class="sp-panel-head">
+                      <h4>Cobros por verificar</h4>
+                      <span class="sp-count"><span id="sp-quedan">4</span> pendientes</span>
+                    </div>
+                    <ul class="sp-rows" id="sp-rows">
+                      <li class="sp-row" data-monto="420000">
+                        <span class="sp-who"><strong>Sofía Rinaldi</strong><small>Plan 3x semana · 12 créditos</small></span>
+                        <span class="sp-mean">Transferencia</span>
+                        <span class="sp-amount">$ 420.000</span>
+                        <button type="button" class="sp-verify">Verificar</button>
+                      </li>
+                      <li class="sp-row" data-monto="280000">
+                        <span class="sp-who"><strong>Iván Quiroga</strong><small>Plan 2x semana · 8 créditos</small></span>
+                        <span class="sp-mean">Mercado Pago</span>
+                        <span class="sp-amount">$ 280.000</span>
+                        <button type="button" class="sp-verify">Verificar</button>
+                      </li>
+                      <li class="sp-row" data-monto="560000">
+                        <span class="sp-who"><strong>Camila Ferreyra</strong><small>Plan 3x semana · 12 créditos</small></span>
+                        <span class="sp-mean">Transferencia</span>
+                        <span class="sp-amount">$ 560.000</span>
+                        <button type="button" class="sp-verify">Verificar</button>
+                      </li>
+                      <li class="sp-row" data-monto="262000">
+                        <span class="sp-who"><strong>Bruno Salvatierra</strong><small>4 clases sueltas</small></span>
+                        <span class="sp-mean">Efectivo</span>
+                        <span class="sp-amount">$ 262.000</span>
+                        <button type="button" class="sp-verify">Verificar</button>
+                      </li>
+                    </ul>
+                    <p class="sp-empty" id="sp-empty" hidden>
+                      Todo verificado. El resultado del mes ya coincide con lo que entró al banco.
+                    </p>
+                  </div>
+
+                  <div class="sp-panel sp-panel-warn">
+                    <div class="sp-panel-head">
+                      <h4>Créditos por vencer en 7 días</h4>
+                      <span class="sp-count">6 deportistas</span>
+                    </div>
+                    <p class="sp-warn-copy">
+                      31 créditos vencen antes del 30/11. El mes pasado se perdieron 38 sin usar:
+                      plata cobrada que el socio siente que no aprovechó.
+                    </p>
+                  </div>
                 </div>
 
-                <!-- Tarjetas de plata -->
-                <div class="sp-kpis">
-                  <div class="sp-kpi">
-                    <b>Cobrado registrado</b>
-                    <strong id="sp-registrado">$ 4.812.000</strong>
-                    <small>Todo lo cargado, sin anulados</small>
+                <!-- ============ VISTA: CALENDARIO ============ -->
+                <div class="sp-view" role="tabpanel" data-sp-view="calendario" hidden>
+                  <div class="sp-head">
+                    <h3 class="sp-title">Calendario</h3>
+                    <span class="sp-period">Semana del 09/11 al 13/11/2026</span>
                   </div>
-                  <div class="sp-kpi sp-kpi-ok">
-                    <b>Cobrado verificado</b>
-                    <strong id="sp-verificado">$ 3.290.000</strong>
-                    <small id="sp-pendiente-nota">$ 1.522.000 todavía por verificar</small>
+
+                  <div class="sp-toolbar">
+                    <span class="sp-seg" role="group" aria-label="Vista del calendario">
+                      <button type="button" class="sp-seg-btn">Día</button>
+                      <button type="button" class="sp-seg-btn on">Semana</button>
+                      <button type="button" class="sp-seg-btn">Mes</button>
+                    </span>
+                    <span class="sp-pill-warn">Por ubicar: 3</span>
                   </div>
-                  <div class="sp-kpi">
-                    <b>Gastos</b>
-                    <strong>$ 468.400</strong>
-                    <small>9 gastos cargados</small>
-                  </div>
-                  <div class="sp-kpi">
-                    <b>Resultado</b>
-                    <strong id="sp-resultado">$ 2.821.600</strong>
-                    <small>Verificado menos gastos</small>
+
+                  <div class="sp-panel">
+                    <div class="sp-cal" role="table" aria-label="Turnos de la semana">
+                      <div class="sp-cal-head" role="row">
+                        <span role="columnheader">Horario</span>
+                        <span role="columnheader">Lun</span>
+                        <span role="columnheader">Mar</span>
+                        <span role="columnheader">Mié</span>
+                        <span role="columnheader">Jue</span>
+                        <span role="columnheader">Vie</span>
+                      </div>
+                      <div class="sp-cal-row" role="row">
+                        <span class="sp-cal-hour" role="cell">09:00</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo A</span>
+                        <span class="sp-slot" role="cell">2/3 · Campo A</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo A</span>
+                        <span class="sp-slot free" role="cell">1/3 · libre</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo A</span>
+                      </div>
+                      <div class="sp-cal-row" role="row">
+                        <span class="sp-cal-hour" role="cell">14:30</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo B</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo B</span>
+                        <span class="sp-slot" role="cell">2/3 · Campo B</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo B</span>
+                        <span class="sp-slot free" role="cell">0/3 · libre</span>
+                      </div>
+                      <div class="sp-cal-row" role="row">
+                        <span class="sp-cal-hour" role="cell">17:30</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo A</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo A</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo A</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo A</span>
+                        <span class="sp-slot" role="cell">2/3 · Campo A</span>
+                      </div>
+                      <div class="sp-cal-row" role="row">
+                        <span class="sp-cal-hour" role="cell">18:30</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo B</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo B</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo B</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo B</span>
+                        <span class="sp-slot full" role="cell">3/3 · Campo B</span>
+                      </div>
+                    </div>
+                    <p class="sp-legend">
+                      Cupo de 3 por grupo. El lugar de un turno fijo que avisa que falta queda libre
+                      para una clase suelta, sin que nadie lo tenga que anotar en otro lado.
+                    </p>
                   </div>
                 </div>
 
-                <!-- Cobros por verificar -->
-                <div class="sp-panel">
-                  <div class="sp-panel-head">
-                    <h4>Cobros por verificar</h4>
-                    <span class="sp-count"><span id="sp-quedan">4</span> pendientes</span>
+                <!-- ============ VISTA: DEPORTISTAS ============ -->
+                <div class="sp-view" role="tabpanel" data-sp-view="deportistas" hidden>
+                  <div class="sp-head">
+                    <h3 class="sp-title">Deportistas</h3>
+                    <span class="sp-period">86 activos · 54 con turno fijo</span>
                   </div>
 
-                  <ul class="sp-rows" id="sp-rows">
-                    <li class="sp-row" data-monto="420000">
-                      <span class="sp-who">
-                        <strong>Sofía Rinaldi</strong>
-                        <small>Plan 3x semana · 12 créditos</small>
-                      </span>
-                      <span class="sp-mean">Transferencia</span>
-                      <span class="sp-amount">$ 420.000</span>
-                      <button type="button" class="sp-verify">Verificar</button>
-                    </li>
-                    <li class="sp-row" data-monto="280000">
-                      <span class="sp-who">
-                        <strong>Iván Quiroga</strong>
-                        <small>Plan 2x semana · 8 créditos</small>
-                      </span>
-                      <span class="sp-mean">Mercado Pago</span>
-                      <span class="sp-amount">$ 280.000</span>
-                      <button type="button" class="sp-verify">Verificar</button>
-                    </li>
-                    <li class="sp-row" data-monto="560000">
-                      <span class="sp-who">
-                        <strong>Camila Ferreyra</strong>
-                        <small>Plan 3x semana · 12 créditos</small>
-                      </span>
-                      <span class="sp-mean">Transferencia</span>
-                      <span class="sp-amount">$ 560.000</span>
-                      <button type="button" class="sp-verify">Verificar</button>
-                    </li>
-                    <li class="sp-row" data-monto="262000">
-                      <span class="sp-who">
-                        <strong>Bruno Salvatierra</strong>
-                        <small>4 clases sueltas</small>
-                      </span>
-                      <span class="sp-mean">Efectivo</span>
-                      <span class="sp-amount">$ 262.000</span>
-                      <button type="button" class="sp-verify">Verificar</button>
-                    </li>
-                  </ul>
+                  <div class="sp-toolbar">
+                    <span class="sp-search" aria-hidden="true">Buscar por nombre…</span>
+                    <span class="sp-pill-warn">7 con créditos por vencer</span>
+                  </div>
 
-                  <p class="sp-empty" id="sp-empty" hidden>
-                    Todo verificado. El resultado del mes ya coincide con lo que entró al banco.
+                  <div class="sp-panel sp-panel-flush">
+                    <div class="sp-table" role="table" aria-label="Listado de deportistas">
+                      <div class="sp-tr sp-th" role="row">
+                        <span role="columnheader">Deportista</span>
+                        <span role="columnheader">Plan y horario</span>
+                        <span role="columnheader">Créditos</span>
+                        <span role="columnheader">Vence</span>
+                      </div>
+                      <div class="sp-tr" role="row">
+                        <span role="cell"><strong>Sofía Rinaldi</strong><small>Juvenil</small></span>
+                        <span role="cell">3x · Lun, Mié y Vie 17:30</span>
+                        <span role="cell"><span class="sp-chip ok">9</span></span>
+                        <span role="cell">12/01</span>
+                      </div>
+                      <div class="sp-tr" role="row">
+                        <span role="cell"><strong>Iván Quiroga</strong><small>Amateur</small></span>
+                        <span role="cell">2x · 1 fijo + 1 rotativo</span>
+                        <span role="cell"><span class="sp-chip ok">6</span></span>
+                        <span role="cell">15/01</span>
+                      </div>
+                      <div class="sp-tr" role="row">
+                        <span role="cell"><strong>Bruno Salvatierra</strong><small>Amateur</small></span>
+                        <span role="cell">Solo clases sueltas</span>
+                        <span role="cell"><span class="sp-chip warn">2</span></span>
+                        <span role="cell">20/11</span>
+                      </div>
+                      <div class="sp-tr" role="row">
+                        <span role="cell"><strong>Camila Ferreyra</strong><small>Semi-profesional</small></span>
+                        <span role="cell">3x · 2 fijos + 1 rotativo</span>
+                        <span role="cell"><span class="sp-chip ok">11</span></span>
+                        <span role="cell">10/01</span>
+                      </div>
+                      <div class="sp-tr" role="row">
+                        <span role="cell"><strong>Tobías Marchesi</strong><small>Juvenil</small></span>
+                        <span role="cell">1x · Mar 18:30</span>
+                        <span role="cell"><span class="sp-chip bad">0</span></span>
+                        <span role="cell">—</span>
+                      </div>
+                      <div class="sp-tr" role="row">
+                        <span role="cell"><strong>Delfina Arrieta</strong><small>Profesional</small></span>
+                        <span role="cell">2x · Lun y Mié 14:30</span>
+                        <span role="cell"><span class="sp-chip warn">3</span></span>
+                        <span role="cell">05/12</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="sp-legend">
+                    El que llega a cero créditos deja de poder reservar solo, sin que nadie tenga que
+                    acordarse. Los que están en rojo o amarillo salen también en el aviso de cobros.
                   </p>
                 </div>
 
-                <!-- Créditos por vencer -->
-                <div class="sp-panel sp-panel-warn">
-                  <div class="sp-panel-head">
-                    <h4>Créditos por vencer en 7 días</h4>
-                    <span class="sp-count">6 deportistas</span>
+                <!-- ============ VISTA: DASHBOARD ============ -->
+                <div class="sp-view" role="tabpanel" data-sp-view="dashboard" hidden>
+                  <div class="sp-head">
+                    <h3 class="sp-title">Dashboard</h3>
+                    <span class="sp-period">Octubre 2026 · mes cerrado</span>
                   </div>
-                  <p class="sp-warn-copy">
-                    31 créditos vencen antes del 30/11. El mes pasado se perdieron 38 sin usar:
-                    plata cobrada que el socio siente que no aprovechó.
-                  </p>
+
+                  <div class="sp-panel">
+                    <div class="sp-panel-head"><h4>Operación</h4></div>
+                    <div class="sp-kpis">
+                      <div class="sp-kpi">
+                        <b>Grupos dados</b><strong>476</strong><small>De 528 posibles</small>
+                      </div>
+                      <div class="sp-kpi">
+                        <b>Reservas</b><strong>1.215</strong><small>842 fijas · 214 rotativas · 159 sueltas</small>
+                      </div>
+                      <div class="sp-kpi">
+                        <b>Ocupación</b><strong>85%</strong><small>Sobre el cupo de 3 por grupo</small>
+                      </div>
+                      <div class="sp-kpi">
+                        <b>Asistencia</b><strong>88%</strong><small>Según el parte de los profes</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="sp-panel">
+                    <div class="sp-panel-head"><h4>Ocupación por horario</h4></div>
+                    <div class="sp-bars">
+                      <span class="sp-bar" style="--v: 58%"><i></i><em>09:00</em></span>
+                      <span class="sp-bar" style="--v: 41%"><i></i><em>11:00</em></span>
+                      <span class="sp-bar" style="--v: 52%"><i></i><em>13:30</em></span>
+                      <span class="sp-bar" style="--v: 64%"><i></i><em>14:30</em></span>
+                      <span class="sp-bar hot" style="--v: 93%"><i></i><em>17:30</em></span>
+                      <span class="sp-bar hot" style="--v: 89%"><i></i><em>18:30</em></span>
+                      <span class="sp-bar" style="--v: 47%"><i></i><em>20:00</em></span>
+                    </div>
+                    <p class="sp-legend">
+                      Las 17:30 y las 18:30 están casi llenas y las 11:00 sobran. Con esto el centro
+                      decide dónde abrir un grupo más y dónde no conviene.
+                    </p>
+                  </div>
                 </div>
+
               </div>
             </div>
 
