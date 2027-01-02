@@ -367,15 +367,117 @@
   // Lo que muestra: el stock baja al sumar al carrito, no al pagar. Cuando
   // un talle llega a cero el botón se bloquea solo, que es lo que evita
   // vender algo que ya no está.
-  // --- Tienda: sumar al carrito descuenta stock a la vista -----------------
+  // --- Tienda: catálogo, carrito y costo de envío --------------------------
+  // El carrito es de verdad: lo que se agrega sale del stock que ve el
+  // cliente, y el envío se recalcula contra el mínimo de envío sin cargo.
   const tdaProductos = document.getElementById("tda-products");
 
   if (tdaProductos) {
-    const elCarrito = document.getElementById("tda-cart");
-    const elNota = document.getElementById("tda-note");
-    let unidades = 0;
-    let total = 0;
+    const ENVIO_SIN_CARGO_DESDE = 120000;
+    const COSTO_ENVIO = { domicilio: 9800, sucursal: 6400, retiro: 0 };
 
+    const elBadge = document.getElementById("tda-badge");
+    const elNota = document.getElementById("tda-note");
+    const elLista = document.getElementById("tda-cart-list");
+    const elVacio = document.getElementById("tda-cart-empty");
+    const elCuenta = document.getElementById("tda-cart-count");
+    const elSubtotal = document.getElementById("tda-subtotal");
+    const elEnvio = document.getElementById("tda-envio");
+    const elTotal = document.getElementById("tda-total");
+    const elNotaEnvio = document.getElementById("tda-ship-note");
+    const botonesEnvio = document.querySelectorAll("[data-envio]");
+
+    const carrito = [];
+    let entrega = "domicilio";
+
+    function unidades() {
+      return carrito.reduce((n, it) => n + it.cantidad, 0);
+    }
+
+    function subtotal() {
+      return carrito.reduce((n, it) => n + it.precio * it.cantidad, 0);
+    }
+
+    function costoEnvio() {
+      if (!carrito.length) return 0;
+      if (entrega === "retiro") return 0;
+      return subtotal() >= ENVIO_SIN_CARGO_DESDE ? 0 : COSTO_ENVIO[entrega];
+    }
+
+    function pintarCarrito() {
+      const sub = subtotal();
+      const envio = costoEnvio();
+      const n = unidades();
+
+      if (elBadge) elBadge.textContent = "Carrito · " + n;
+      if (elCuenta) {
+        elCuenta.textContent = n === 0
+          ? "vacío"
+          : n + (n === 1 ? " producto" : " productos");
+      }
+      if (elSubtotal) elSubtotal.textContent = formatARS(sub);
+      if (elEnvio) {
+        elEnvio.textContent = carrito.length && envio === 0 && entrega !== "retiro"
+          ? "sin cargo"
+          : formatARS(envio);
+      }
+      if (elTotal) elTotal.textContent = formatARS(sub + envio);
+      if (elVacio) {
+        if (carrito.length) elVacio.setAttribute("hidden", "");
+        else elVacio.removeAttribute("hidden");
+      }
+
+      if (elNotaEnvio) {
+        if (!carrito.length) {
+          elNotaEnvio.textContent = "Desde " + formatARS(ENVIO_SIN_CARGO_DESDE) +
+            " el envío va sin cargo.";
+        } else if (entrega === "retiro") {
+          elNotaEnvio.textContent = "Retirás por el local, así que no se cobra envío.";
+        } else if (sub >= ENVIO_SIN_CARGO_DESDE) {
+          elNotaEnvio.textContent = "Pasaste " + formatARS(ENVIO_SIN_CARGO_DESDE) +
+            ": el envío va sin cargo.";
+        } else {
+          elNotaEnvio.textContent = "Te faltan " +
+            formatARS(ENVIO_SIN_CARGO_DESDE - sub) + " para el envío sin cargo.";
+        }
+      }
+
+      if (!elLista) return;
+      elLista.innerHTML = carrito.map((it) =>
+        '<li class="shop-line" data-nombre="' + it.nombre + '">' +
+          '<span class="shop-line-img">' + it.sigla + "</span>" +
+          '<span class="shop-line-name"><b>' + it.nombre + "</b>" +
+            "<small>" + it.cantidad + " × " + formatARS(it.precio) + "</small></span>" +
+          '<span class="shop-line-total">' + formatARS(it.precio * it.cantidad) + "</span>" +
+          '<button type="button" class="shop-line-del" aria-label="Quitar ' + it.nombre + '">×</button>' +
+        "</li>"
+      ).join("");
+    }
+
+    function pintarStock(card) {
+      const queda = parseInt(card.getAttribute("data-stock"), 10) || 0;
+      const etiqueta = card.querySelector(".sp-prod-stock");
+      const btn = card.querySelector(".sp-prod-btn");
+
+      if (etiqueta) {
+        etiqueta.innerHTML = queda === 0
+          ? '<i data-stock-num>0</i> sin stock'
+          : '<i data-stock-num>' + queda + "</i> en stock";
+        etiqueta.classList.toggle("agotado", queda === 0);
+      }
+      if (btn) {
+        btn.disabled = queda === 0;
+        btn.textContent = queda === 0 ? "Sin stock" : "Agregar";
+      }
+      if (elNota) {
+        const agotados = tdaProductos.querySelectorAll('.sp-product[data-stock="0"]').length;
+        elNota.textContent = agotados > 1
+          ? "Dos productos agotados. El que entra ahora ni los puede intentar."
+          : "El número que ve el cliente es el que hay. El que llega último a la remera que queda no la puede comprar igual.";
+      }
+    }
+
+    // Agregar al carrito
     tdaProductos.addEventListener("click", (e) => {
       const btn = e.target.closest(".sp-prod-btn");
       if (!btn || btn.disabled) return;
@@ -384,45 +486,82 @@
       if (!card) return;
 
       const stock = parseInt(card.getAttribute("data-stock"), 10) || 0;
-      const precio = parseInt(card.getAttribute("data-precio"), 10) || 0;
       if (stock <= 0) return;
 
-      const queda = stock - 1;
-      card.setAttribute("data-stock", String(queda));
+      const nombre = card.getAttribute("data-nombre") || "Producto";
+      const precio = parseInt(card.getAttribute("data-precio"), 10) || 0;
+      const sigla = (card.querySelector(".sp-prod-img") || {}).textContent || "";
 
-      const etiqueta = card.querySelector(".sp-prod-stock");
-      if (etiqueta) {
-        etiqueta.innerHTML = queda === 0
-          ? '<i data-stock-num>0</i> sin stock'
-          : '<i data-stock-num>' + queda + "</i> en stock";
-        etiqueta.classList.toggle("agotado", queda === 0);
-      }
+      card.setAttribute("data-stock", String(stock - 1));
+      pintarStock(card);
 
-      if (queda === 0) {
-        btn.disabled = true;
-        btn.textContent = "Sin stock";
-      }
+      const item = carrito.filter((it) => it.nombre === nombre)[0];
+      if (item) item.cantidad += 1;
+      else carrito.push({ nombre: nombre, precio: precio, cantidad: 1, sigla: sigla.trim() });
 
-      unidades += 1;
-      total += precio;
-      if (elCarrito) {
-        elCarrito.textContent =
-          unidades + (unidades === 1 ? " unidad · " : " unidades · ") + formatARS(total);
-      }
-
-      if (elNota) {
-        const agotados = tdaProductos.querySelectorAll('.sp-product[data-stock="0"]').length;
-        elNota.textContent = agotados > 1
-          ? "Dos productos agotados. El que entra ahora ni los puede intentar."
-          : "El stock ya bajó. El que entra ahora ve este número, no el de antes.";
-      }
-
-      const nombre = card.querySelector(".sp-prod-body b");
+      pintarCarrito();
       showDemoToast(
-        (nombre ? nombre.textContent : "Producto") + ": 1 unidad reservada. " +
-        "Quedan " + queda + " a la venta."
+        nombre + ": 1 unidad reservada. Quedan " + (stock - 1) + " a la venta."
       );
     });
+
+    // Quitar del carrito: la unidad vuelve al stock
+    if (elLista) {
+      elLista.addEventListener("click", (e) => {
+        const btn = e.target.closest(".shop-line-del");
+        if (!btn) return;
+
+        const fila = btn.closest(".shop-line");
+        const nombre = fila ? fila.getAttribute("data-nombre") : null;
+        if (!nombre) return;
+
+        const i = carrito.map((it) => it.nombre).indexOf(nombre);
+        if (i < 0) return;
+
+        const devueltas = carrito[i].cantidad;
+        carrito.splice(i, 1);
+
+        const card = tdaProductos.querySelector('.sp-product[data-nombre="' + nombre + '"]');
+        if (card) {
+          const stock = parseInt(card.getAttribute("data-stock"), 10) || 0;
+          card.setAttribute("data-stock", String(stock + devueltas));
+          pintarStock(card);
+        }
+
+        pintarCarrito();
+        showDemoToast(nombre + ": sacado del carrito. El stock vuelve al catálogo.");
+      });
+    }
+
+    // Forma de entrega
+    botonesEnvio.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        entrega = btn.getAttribute("data-envio");
+        botonesEnvio.forEach((b) => b.classList.toggle("on", b === btn));
+        pintarCarrito();
+      });
+    });
+
+    // Categorías del catálogo
+    const tdaCats = document.getElementById("tda-cats");
+    if (tdaCats) {
+      tdaCats.addEventListener("click", (e) => {
+        const btn = e.target.closest(".shop-cat");
+        if (!btn) return;
+
+        const cat = btn.getAttribute("data-cat");
+        tdaCats.querySelectorAll(".shop-cat").forEach((b) => {
+          b.classList.toggle("on", b === btn);
+        });
+        tdaProductos.querySelectorAll(".sp-product").forEach((card) => {
+          const visible = cat === "todo" || card.getAttribute("data-cat") === cat;
+          if (visible) card.removeAttribute("hidden");
+          else card.setAttribute("hidden", "");
+        });
+      });
+    }
+
+    pintarCarrito();
   }
 
   // --- Sitio: alternar entre ancho de escritorio y de celular --------------

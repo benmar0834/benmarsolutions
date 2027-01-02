@@ -484,12 +484,7 @@
         <div class="section-header reveal">
           <h2 class="section-title">Así se ve por dentro</h2>
           <p class="section-subtitle">
-            Cinco sistemas de rubros distintos. Elegí uno arriba y recorrelo con el menú de
-            la izquierda. Hay dos pantallas donde se toca: en el centro deportivo, entrá a
-            <strong>Cobros</strong> y tocá "Verificar" — la plata que alguien <em>dice</em>
-            que cobró no es la misma que se puede verificar contra el banco, y el resultado
-            del mes se recalcula. En la <strong>tienda</strong>, sumá unidades al carrito y
-            mirá bajar el stock.
+            Cinco demos de rubros distintos, cada una entera y navegable.
           </p>
         </div>
 
@@ -498,27 +493,27 @@
             <button type="button" role="tab" class="sys-tab on" data-sys-tab="deportivo" aria-selected="true"
                     data-sys-title="Demo · Sistema para un centro de entrenamiento deportivo">
               <b>Centro deportivo</b>
-              <small>Turnos, planes y cobros</small>
+              <small>Gestión · turnos, planes y cobros</small>
             </button>
             <button type="button" role="tab" class="sys-tab" data-sys-tab="salud" aria-selected="false"
                     data-sys-title="Demo · Sistema para un consultorio">
               <b>Consultorio</b>
-              <small>Agenda, pacientes y obras sociales</small>
+              <small>Gestión · agenda y obras sociales</small>
             </button>
             <button type="button" role="tab" class="sys-tab" data-sys-tab="corralon" aria-selected="false"
                     data-sys-title="Demo · Sistema para un corralón">
               <b>Corralón</b>
-              <small>Mostrador, listas y cuenta corriente</small>
+              <small>Gestión · mostrador y cuenta corriente</small>
             </button>
             <button type="button" role="tab" class="sys-tab" data-sys-tab="tienda" aria-selected="false"
-                    data-sys-title="Demo · Tienda online">
+                    data-sys-title="Demo · Tienda online, del catálogo al carrito">
               <b>Tienda online</b>
-              <small>Catálogo, pedidos y envíos</small>
+              <small>E-commerce · catálogo, carrito y envíos</small>
             </button>
             <button type="button" role="tab" class="sys-tab" data-sys-tab="sitio" aria-selected="false"
                     data-sys-title="Demo · Sitio web con sus consultas">
               <b>Sitio web</b>
-              <small>La página y de dónde llega cada consulta</small>
+              <small>Sitio · la página y sus consultas</small>
             </button>
           </div>
 
@@ -1576,39 +1571,33 @@
             </div>
 
             <div class="sys-panel" hidden data-sys-view="tienda" role="tabpanel" aria-label="Demo: tienda online">
-              <div class="sp-app">
-                <aside class="sp-side">
-                  <div class="sp-side-brand">
-                    <span class="sp-side-mark mark-tienda" aria-hidden="true"></span>
-                    <span>Tienda online</span>
-                  </div>
-                  <nav class="sp-nav" role="tablist" aria-label="Secciones de la tienda">
-                    <button type="button" role="tab" class="sp-nav-item on" data-sp-tab="tda-catalogo" aria-selected="true">Catálogo</button>
-                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="tda-pedidos" aria-selected="false">Pedidos</button>
-                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="tda-envios" aria-selected="false">Envíos</button>
-                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="tda-tablero" aria-selected="false">Tablero</button>
-                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="tda-config" aria-selected="false">Configuración</button>
-                  </nav>
-                  <div class="sp-side-user">
-                    <span class="sp-avatar" aria-hidden="true">VC</span>
-                    <span><strong>Vanina Coria</strong><small>Dueña</small></span>
-                  </div>
-                </aside>
+              <div class="flat-app">
+                <header class="flat-top">
+                  <span class="shop-brand">Textil Sur</span>
+                  <span class="shop-search" aria-hidden="true">Buscar en la tienda…</span>
+                  <span class="shop-badge" id="tda-badge">Carrito · 0</span>
+                </header>
+
+                <nav class="flat-nav" role="tablist" aria-label="Secciones de la tienda">
+                  <span class="flat-nav-sep" aria-hidden="true">Lo que ve el cliente</span>
+                  <button type="button" role="tab" class="flat-nav-item on" data-sp-tab="tda-catalogo" aria-selected="true">Tienda</button>
+                  <button type="button" role="tab" class="flat-nav-item" data-sp-tab="tda-carrito" aria-selected="false">Carrito</button>
+                  <span class="flat-nav-sep" aria-hidden="true">El panel de la dueña</span>
+                  <button type="button" role="tab" class="flat-nav-item" data-sp-tab="tda-pedidos" aria-selected="false">Pedidos</button>
+                  <button type="button" role="tab" class="flat-nav-item" data-sp-tab="tda-envios" aria-selected="false">Envíos</button>
+                  <button type="button" role="tab" class="flat-nav-item" data-sp-tab="tda-config" aria-selected="false">Configuración</button>
+                </nav>
 
                 <div class="sp-main">
                   <div class="sp-view on" role="tabpanel" data-sp-view="tda-catalogo">
-                    <div class="sp-head">
-                      <h3 class="sp-title">Catálogo</h3>
-                      <span class="sp-period">6 productos publicados</span>
-                    </div>
-
-                    <div class="sp-shop-bar">
-                      <span>Probá sumar unidades: el stock baja al instante</span>
-                      <strong id="tda-cart">Carrito vacío</strong>
+                    <div class="shop-cats" id="tda-cats">
+                      <button type="button" class="shop-cat on" data-cat="todo">Todo</button>
+                      <button type="button" class="shop-cat" data-cat="indumentaria">Indumentaria</button>
+                      <button type="button" class="shop-cat" data-cat="accesorios">Accesorios</button>
                     </div>
 
                     <ul class="sp-products" id="tda-products">
-                      <li class="sp-product" data-stock="12" data-precio="78000">
+                      <li class="sp-product" data-cat="indumentaria" data-nombre="Buzo canguro" data-stock="12" data-precio="78000">
                         <span class="sp-prod-img tono-a" aria-hidden="true">BC</span>
                         <span class="sp-prod-body">
                           <b>Buzo canguro</b>
@@ -1616,9 +1605,9 @@
                           <span class="sp-prod-price">$ 78.000</span>
                           <span class="sp-prod-stock"><i data-stock-num>12</i> en stock</span>
                         </span>
-                        <button type="button" class="sp-prod-btn">Sumar</button>
+                        <button type="button" class="sp-prod-btn">Agregar</button>
                       </li>
-                      <li class="sp-product" data-stock="4" data-precio="96000">
+                      <li class="sp-product" data-cat="indumentaria" data-nombre="Campera de polar" data-stock="4" data-precio="96000">
                         <span class="sp-prod-img tono-b" aria-hidden="true">CP</span>
                         <span class="sp-prod-body">
                           <b>Campera de polar</b>
@@ -1626,9 +1615,9 @@
                           <span class="sp-prod-price">$ 96.000</span>
                           <span class="sp-prod-stock"><i data-stock-num>4</i> en stock</span>
                         </span>
-                        <button type="button" class="sp-prod-btn">Sumar</button>
+                        <button type="button" class="sp-prod-btn">Agregar</button>
                       </li>
-                      <li class="sp-product" data-stock="1" data-precio="34000">
+                      <li class="sp-product" data-cat="indumentaria" data-nombre="Remera de algodón" data-stock="1" data-precio="34000">
                         <span class="sp-prod-img tono-c" aria-hidden="true">RA</span>
                         <span class="sp-prod-body">
                           <b>Remera de algodón</b>
@@ -1636,9 +1625,9 @@
                           <span class="sp-prod-price">$ 34.000</span>
                           <span class="sp-prod-stock"><i data-stock-num>1</i> en stock</span>
                         </span>
-                        <button type="button" class="sp-prod-btn">Sumar</button>
+                        <button type="button" class="sp-prod-btn">Agregar</button>
                       </li>
-                      <li class="sp-product" data-stock="0" data-precio="22000">
+                      <li class="sp-product" data-cat="accesorios" data-nombre="Gorra trucker" data-stock="0" data-precio="22000">
                         <span class="sp-prod-img tono-d" aria-hidden="true">GT</span>
                         <span class="sp-prod-body">
                           <b>Gorra trucker</b>
@@ -1648,7 +1637,7 @@
                         </span>
                         <button type="button" class="sp-prod-btn" disabled>Sin stock</button>
                       </li>
-                      <li class="sp-product" data-stock="7" data-precio="68000">
+                      <li class="sp-product" data-cat="indumentaria" data-nombre="Jogging de frisa" data-stock="7" data-precio="68000">
                         <span class="sp-prod-img tono-e" aria-hidden="true">JF</span>
                         <span class="sp-prod-body">
                           <b>Jogging de frisa</b>
@@ -1656,9 +1645,9 @@
                           <span class="sp-prod-price">$ 68.000</span>
                           <span class="sp-prod-stock"><i data-stock-num>7</i> en stock</span>
                         </span>
-                        <button type="button" class="sp-prod-btn">Sumar</button>
+                        <button type="button" class="sp-prod-btn">Agregar</button>
                       </li>
-                      <li class="sp-product" data-stock="26" data-precio="18000">
+                      <li class="sp-product" data-cat="accesorios" data-nombre="Medias deportivas x3" data-stock="26" data-precio="18000">
                         <span class="sp-prod-img tono-f" aria-hidden="true">MD</span>
                         <span class="sp-prod-body">
                           <b>Medias deportivas x3</b>
@@ -1666,7 +1655,7 @@
                           <span class="sp-prod-price">$ 18.000</span>
                           <span class="sp-prod-stock"><i data-stock-num>26</i> en stock</span>
                         </span>
-                        <button type="button" class="sp-prod-btn">Sumar</button>
+                        <button type="button" class="sp-prod-btn">Agregar</button>
                       </li>
                     </ul>
 
@@ -1674,6 +1663,52 @@
                       El número que ve el cliente es el que hay. El que llega último a la remera
                       que queda no la puede comprar igual.
                     </p>
+                  </div>
+
+                  <div class="sp-view" role="tabpanel" data-sp-view="tda-carrito" hidden>
+                    <div class="shop-checkout">
+                      <div class="shop-cart">
+                        <div class="shop-cart-head">
+                          <strong>Tu carrito</strong>
+                          <span id="tda-cart-count">vacío</span>
+                        </div>
+                        <ul class="shop-cart-list" id="tda-cart-list"></ul>
+                        <p class="shop-cart-empty" id="tda-cart-empty">
+                          Todavía no agregaste nada. Volvé a <b>Tienda</b> y sumá algo.
+                        </p>
+                      </div>
+
+                      <aside class="shop-summary">
+                        <div class="shop-ship" role="group" aria-label="Forma de entrega">
+                          <button type="button" class="shop-ship-btn on" data-envio="domicilio">
+                            <b>A domicilio</b><small>$ 9.800</small>
+                          </button>
+                          <button type="button" class="shop-ship-btn" data-envio="sucursal">
+                            <b>A sucursal</b><small>$ 6.400</small>
+                          </button>
+                          <button type="button" class="shop-ship-btn" data-envio="retiro">
+                            <b>Retiro en el local</b><small>sin cargo</small>
+                          </button>
+                        </div>
+
+                        <div class="shop-sum">
+                          <div class="shop-sum-row">
+                            <span>Subtotal</span><b id="tda-subtotal">$ 0</b>
+                          </div>
+                          <div class="shop-sum-row">
+                            <span>Envío</span><b id="tda-envio">$ 0</b>
+                          </div>
+                          <div class="shop-sum-row total">
+                            <span>Total</span><b id="tda-total">$ 0</b>
+                          </div>
+                        </div>
+
+                        <p class="shop-ship-note" id="tda-ship-note">
+                          Desde $ 120.000 el envío va sin cargo.
+                        </p>
+                        <span class="shop-pay">Ir a pagar</span>
+                      </aside>
+                    </div>
                   </div>
 
                   <div class="sp-view" role="tabpanel" data-sp-view="tda-pedidos" hidden>
@@ -1717,6 +1752,30 @@
                       <p class="sp-legend">
                         El pedido que espera transferencia tiene el stock reservado 48 horas. Si no
                         entra la plata, las unidades vuelven al catálogo solas.
+                      </p>
+                    </div>
+                    <div class="sp-panel">
+                      <div class="sp-panel-head">
+                        <h4>Carritos que quedaron a medias</h4>
+                        <span class="sp-count">63 este mes</span>
+                      </div>
+                      <ul class="wd-lead-list">
+                        <li class="wd-lead">
+                          <span><strong>Abandonó en el envío</strong><small>38 carritos · $ 1.840.000</small></span>
+                          <span class="wd-state bad">60%</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>Abandonó en el pago</strong><small>17 carritos · $ 910.000</small></span>
+                          <span class="wd-state warn">27%</span>
+                        </li>
+                        <li class="wd-lead">
+                          <span><strong>Abandonó en el carrito</strong><small>8 carritos · $ 380.000</small></span>
+                          <span class="wd-state warn">13%</span>
+                        </li>
+                      </ul>
+                      <p class="sp-legend">
+                        Seis de cada diez se van cuando ven el costo del envío. Con ese dato se
+                        decide si conviene poner envío gratis desde cierto monto.
                       </p>
                     </div>
                   </div>
@@ -1771,44 +1830,6 @@
                       sin tener que escribir para preguntar dónde está.
                     </p>
                   </div>
-
-                  <div class="sp-view" role="tabpanel" data-sp-view="tda-tablero" hidden>
-                    <div class="sp-head">
-                      <h3 class="sp-title">Tablero</h3>
-                      <span class="sp-period">Noviembre 2026</span>
-                    </div>
-                    <div class="sp-panel">
-                      <div class="sp-panel-head"><h4>Cómo viene el mes</h4></div>
-                      <div class="sp-kpis">
-                        <div class="sp-kpi"><b>Vendido</b><strong>$ 6.940.000</strong><small>128 pedidos pagados</small></div>
-                        <div class="sp-kpi"><b>Ticket promedio</b><strong>$ 54.200</strong><small>El mes pasado, $ 48.900</small></div>
-                        <div class="sp-kpi"><b>Visitas</b><strong>8.420</strong><small>De la tienda</small></div>
-                        <div class="sp-kpi"><b>Conversión</b><strong>1,7%</strong><small>Visitas que compran</small></div>
-                      </div>
-                    </div>
-                    <div class="sp-panel">
-                      <div class="sp-panel-head"><h4>Carritos que quedaron a medias</h4><span class="sp-count">63 este mes</span></div>
-                      <ul class="wd-lead-list">
-                        <li class="wd-lead">
-                          <span><strong>Abandonó en el envío</strong><small>38 carritos · $ 1.840.000</small></span>
-                          <span class="wd-state bad">60%</span>
-                        </li>
-                        <li class="wd-lead">
-                          <span><strong>Abandonó en el pago</strong><small>17 carritos · $ 910.000</small></span>
-                          <span class="wd-state warn">27%</span>
-                        </li>
-                        <li class="wd-lead">
-                          <span><strong>Abandonó en el carrito</strong><small>8 carritos · $ 380.000</small></span>
-                          <span class="wd-state warn">13%</span>
-                        </li>
-                      </ul>
-                      <p class="sp-legend">
-                        Seis de cada diez se van cuando ven el costo del envío. Con ese dato se
-                        decide si conviene poner envío gratis desde cierto monto.
-                      </p>
-                    </div>
-                  </div>
-
                   <div class="sp-view" role="tabpanel" data-sp-view="tda-config" hidden>
                     <div class="sp-head">
                       <h3 class="sp-title">Configuración</h3>
@@ -1907,28 +1928,27 @@
             </div>
 
             <div class="sys-panel" hidden data-sys-view="sitio" role="tabpanel" aria-label="Demo: sitio web con sus consultas">
-              <div class="sp-app">
-                <aside class="sp-side">
-                  <div class="sp-side-brand">
+              <div class="flat-app">
+                <header class="flat-top">
+                  <span class="shop-brand">
                     <span class="sp-side-mark mark-sitio" aria-hidden="true"></span>
-                    <span>Sitio web</span>
-                  </div>
-                  <nav class="sp-nav" role="tablist" aria-label="Secciones del sitio">
-                    <button type="button" role="tab" class="sp-nav-item on" data-sp-tab="web-pagina" aria-selected="true">La página</button>
-                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="web-consultas" aria-selected="false">Consultas</button>
-                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="web-seguimiento" aria-selected="false">Seguimiento</button>
-                    <button type="button" role="tab" class="sp-nav-item" data-sp-tab="web-rendimiento" aria-selected="false">Rendimiento</button>
-                  </nav>
-                  <div class="sp-side-user">
-                    <span class="sp-avatar" aria-hidden="true">IT</span>
-                    <span><strong>Imprenta textil</strong><small>Zona sur</small></span>
-                  </div>
-                </aside>
+                    textilsur.com.ar
+                  </span>
+                  <span class="shop-badge">6 consultas sin responder</span>
+                </header>
+
+                <nav class="flat-nav" role="tablist" aria-label="Secciones del sitio">
+                  <span class="flat-nav-sep" aria-hidden="true">Lo que ve quien te busca</span>
+                  <button type="button" role="tab" class="flat-nav-item on" data-sp-tab="web-pagina" aria-selected="true">La página</button>
+                  <span class="flat-nav-sep" aria-hidden="true">Lo que te llega a vos</span>
+                  <button type="button" role="tab" class="flat-nav-item" data-sp-tab="web-consultas" aria-selected="false">Consultas</button>
+                  <button type="button" role="tab" class="flat-nav-item" data-sp-tab="web-seguimiento" aria-selected="false">Seguimiento</button>
+                  <button type="button" role="tab" class="flat-nav-item" data-sp-tab="web-rendimiento" aria-selected="false">Rendimiento</button>
+                </nav>
 
                 <div class="sp-main">
                   <div class="sp-view on" role="tabpanel" data-sp-view="web-pagina">
-                    <div class="sp-head">
-                      <h3 class="sp-title">La página</h3>
+                    <div class="site-head">
                       <div class="site-switch" role="group" aria-label="Ancho de pantalla">
                         <button type="button" class="site-switch-btn on" data-site-width="ancho">Escritorio</button>
                         <button type="button" class="site-switch-btn" data-site-width="angosto">Celular</button>
