@@ -220,83 +220,69 @@
   });
 
   // =========================================================================
-  // DEMO: Panel de recepción de un gimnasio (validación por DNI/QR)
+  // DEMO: Panel de cobros de un centro de entrenamiento deportivo
   // =========================================================================
-  const gymFilterBtns = document.querySelectorAll("[data-gym-filter]");
-  const gymCards = document.querySelectorAll("#titan-members-grid [data-gym-status]");
-  const gymCheckinCounter = document.getElementById("gym-checkins-count");
-  const titanOccLabel = document.getElementById("titan-occ-label");
-  const titanOccFill = document.getElementById("titan-occ-fill");
-  const titanScanBtn = document.getElementById("titan-scan-btn");
-  const titanDniInput = document.getElementById("titan-dni-input");
-  const titanScanFeedback = document.getElementById("titan-scan-feedback");
+  // La gracia de la demo es una sola: un cobro puede estar *registrado*
+  // (alguien lo cargó) sin estar *verificado* (se confirmó contra el banco).
+  // El resultado del mes se calcula sobre lo verificado, no sobre lo cargado.
+  const spRows = document.getElementById("sp-rows");
 
-  let gymCheckins = 87;
-  let gymInRoom = 65;
-  const gymCapacity = 90;
+  if (spRows) {
+    const elVerificado = document.getElementById("sp-verificado");
+    const elResultado = document.getElementById("sp-resultado");
+    const elPendNota = document.getElementById("sp-pendiente-nota");
+    const elQuedan = document.getElementById("sp-quedan");
+    const elVacio = document.getElementById("sp-empty");
 
-  function registerGymEntry(memberLabel) {
-    gymCheckins += 1;
-    gymInRoom = Math.min(gymCapacity, gymInRoom + 1);
-    if (gymCheckinCounter) gymCheckinCounter.textContent = String(gymCheckins);
-    if (titanOccLabel) titanOccLabel.textContent = `${gymInRoom} / ${gymCapacity}`;
-    if (titanOccFill) {
-      titanOccFill.style.width = `${Math.round((gymInRoom / gymCapacity) * 100)}%`;
-    }
-    if (titanScanFeedback) {
-      titanScanFeedback.textContent = `✓ ACCESO HABILITADO — ${memberLabel} · Molinete liberado`;
-      titanScanFeedback.style.color = "#ccff00";
-    }
-    showDemoToast(`Ingreso validado (${memberLabel}) · Ocupación actual ${gymInRoom}/${gymCapacity}.`);
-  }
+    const REGISTRADO = 4812000;
+    const GASTOS = 468400;
+    let verificado = 3290000;
 
-  if (titanScanBtn) {
-    titanScanBtn.addEventListener("click", () => {
-      const typed = (titanDniInput?.value || "").trim();
-      const label = typed ? `DNI ${typed}` : "QR Pase Libre";
-      registerGymEntry(label);
-      if (titanDniInput) titanDniInput.value = "";
-    });
-  }
+    function pintar() {
+      const pendiente = REGISTRADO - verificado;
+      const quedan = spRows.querySelectorAll(".sp-row:not(.done)").length;
 
-  if (titanDniInput) {
-    titanDniInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        titanScanBtn?.click();
+      if (elVerificado) elVerificado.textContent = formatARS(verificado);
+      if (elResultado) elResultado.textContent = formatARS(verificado - GASTOS);
+      if (elQuedan) elQuedan.textContent = String(quedan);
+
+      if (elPendNota) {
+        elPendNota.textContent = pendiente > 0
+          ? `${formatARS(pendiente)} todavía por verificar`
+          : "Todo verificado contra el banco";
       }
+
+      if (elVacio) {
+        if (quedan === 0) elVacio.removeAttribute("hidden");
+        else elVacio.setAttribute("hidden", "");
+      }
+    }
+
+    spRows.addEventListener("click", (e) => {
+      const btn = e.target.closest(".sp-verify");
+      if (!btn) return;
+
+      const fila = btn.closest(".sp-row");
+      if (!fila || fila.classList.contains("done")) return;
+
+      const monto = parseInt(fila.getAttribute("data-monto"), 10) || 0;
+      const quien = fila.querySelector(".sp-who strong");
+
+      verificado += monto;
+      fila.classList.add("done");
+      btn.textContent = "Verificado";
+      btn.disabled = true;
+
+      pintar();
+      showDemoToast(
+        `${quien ? quien.textContent : "Cobro"}: ${formatARS(monto)} verificado. ` +
+        `El resultado del mes se recalculó solo.`
+      );
     });
+
+    pintar();
   }
 
-  gymFilterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.getAttribute("data-gym-filter");
-      gymFilterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      gymCards.forEach((card) => {
-        const status = card.getAttribute("data-gym-status");
-        card.style.display = filter === "all" || status === filter ? "" : "none";
-      });
-    });
-  });
-
-  document.querySelectorAll("[data-gym-checkin]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (btn.classList.contains("done")) return;
-      btn.textContent = "✓ EN SALA";
-      btn.classList.add("done");
-      registerGymEntry("Socio verificado");
-    });
-  });
-
-  document.querySelectorAll("[data-gym-remind]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      btn.textContent = "✓ ENVIADO";
-      btn.classList.add("done");
-      showDemoToast("Link de renovación enviado por WhatsApp.");
-    });
-  });
 
 
   // =========================================================================

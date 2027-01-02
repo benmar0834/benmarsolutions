@@ -1222,14 +1222,6 @@ h1, h2, h3, h4 {
   overflow: hidden;
 }
 
-.project-brand-banner.banner-titan {
-  background:
-    repeating-linear-gradient(-45deg, rgba(204, 255, 0, 0.05) 0 10px, transparent 10px 20px),
-    linear-gradient(135deg, #0a0b0e 0%, #161920 100%);
-  border-bottom: 2px solid #ccff00;
-  color: #ffffff;
-}
-
 .project-brand-banner.banner-kraft {
   background: linear-gradient(135deg, #faf6ee 0%, #efe6d5 100%);
   border-bottom: 2px solid #c86446;
@@ -1267,13 +1259,6 @@ h1, h2, h3, h4 {
   padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
-}
-
-.banner-titan .banner-style-pill {
-  background: #ccff00;
-  color: #0a0b0e;
-  border-radius: 3px;
-  transform: skewX(-8deg);
 }
 
 .banner-kraft .banner-style-pill {
@@ -1550,403 +1535,379 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   DEMO: Panel de gestion para gimnasio (tema oscuro, acento volt #CCFF00)
-   Fuentes: Barlow Condensed (800 italic uppercase) + Barlow
-   UX: Sidebar App + Terminal Escáner QR/DNI + Grilla de Tarjetas Deportivas
+   DEMO: Panel de cobros de un centro de entrenamiento deportivo
+   Paleta propia y sobria: es software de gestion, no una pieza de marketing.
    ========================================================================== */
-.titan-app {
+.sp-app {
   display: grid;
-  grid-template-columns: 210px 1fr;
-  min-height: 490px;
-  background: #0a0b0e;
-  color: #f3f4f6;
-  font-family: "Barlow", sans-serif;
+  grid-template-columns: 210px minmax(0, 1fr);
+  background: #f4f5f7;
+  color: #0a0a0b;
+  font-family: "Figtree", system-ui, sans-serif;
+  min-height: 430px;
+  text-align: left;
 }
 
-.titan-sidebar {
-  background: #111319;
-  border-right: 1px solid #232733;
-  padding: 20px 16px;
+/* --- Barra lateral --- */
+.sp-side {
+  background: #111216;
+  color: #e6e7ea;
+  padding: 18px 14px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 22px;
+  min-width: 0;
 }
 
-.titan-logo {
+.sp-side-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #232733;
-}
-
-.titan-wordmark {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 800;
-  font-style: italic;
-  font-size: 1.45rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #ffffff;
-  line-height: 1;
-}
-
-.titan-wordmark span {
-  color: #ccff00;
-}
-
-.titan-nav {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.titan-nav li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 11px;
-  font-family: "Barlow Condensed", sans-serif;
+  gap: 9px;
+  font-size: 0.82rem;
   font-weight: 700;
-  font-size: 0.96rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #8b92a5;
-  border-left: 3px solid transparent;
-  background: transparent;
+  letter-spacing: 0.01em;
 }
 
-.titan-nav li.active {
-  background: rgba(204, 255, 0, 0.09);
-  color: #ccff00;
-  border-left-color: #ccff00;
-}
-
-.titan-occupancy-box {
-  background: #171a22;
-  border: 1px solid #282d3b;
-  padding: 12px;
-  border-radius: 4px;
-}
-
-.titan-occ-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #9ca3af;
-  margin-bottom: 6px;
-}
-
-.titan-occ-head strong {
-  color: #ccff00;
-}
-
-.titan-occ-bar {
-  height: 7px;
-  background: #0a0b0e;
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.titan-occ-fill {
-  height: 100%;
-  width: 72%;
-  background: linear-gradient(90deg, #84cc16, #ccff00);
-  transition: width 0.3s ease;
-}
-
-.titan-main {
-  padding: 22px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* Terminal de Molinete / Escáner QR */
-.titan-turnstile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  background: linear-gradient(90deg, #151821 0%, #1b2029 100%);
-  border: 1px solid #2c3242;
-  border-left: 4px solid #ccff00;
-  padding: 14px 18px;
-  border-radius: 4px;
-}
-
-.titan-turnstile-info {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.titan-qr-box {
-  width: 42px;
-  height: 42px;
-  background: rgba(204, 255, 0, 0.12);
-  border: 1px solid rgba(204, 255, 0, 0.45);
-  color: #ccff00;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
+.sp-side-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(140deg, #3b6fe0, #1f3f9e);
   flex-shrink: 0;
 }
 
-.titan-turnstile-title {
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 1.15rem;
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: #ffffff;
-}
-
-.titan-turnstile-sub {
-  font-size: 0.8rem;
-  color: #9ca3af;
-}
-
-.titan-scan-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.titan-dni-input {
-  background: #0a0b0e;
-  border: 1px solid #32384a;
-  color: #ffffff;
-  font-family: "Barlow", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 9px 12px;
-  border-radius: 3px;
-  width: 165px;
-}
-
-.titan-dni-input:focus {
-  outline: none;
-  border-color: #ccff00;
-}
-
-.titan-volt-btn {
-  background: #ccff00;
-  color: #0a0b0e;
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 800;
-  font-style: italic;
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 8px 16px;
-  border-radius: 3px;
-  transition: transform 0.15s ease, filter 0.15s ease;
-}
-
-.titan-volt-btn:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-}
-
-.titan-header-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.titan-kpis-inline {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.titan-stat {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.titan-stat-num {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 800;
-  font-style: italic;
-  font-size: 1.7rem;
-  color: #ffffff;
-  line-height: 1;
-}
-
-.titan-stat-num.volt { color: #ccff00; }
-.titan-stat-num.warn { color: #ffb800; }
-
-.titan-stat-lbl {
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #8b92a5;
-}
-
-.titan-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.titan-filter-btn {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 700;
-  font-size: 0.86rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  background: #151821;
-  border: 1px solid #292e3d;
-  color: #9ca3af;
-  border-radius: 3px;
-  transition: all 0.15s ease;
-}
-
-.titan-filter-btn.active,
-.titan-filter-btn:hover {
-  background: #ccff00;
-  color: #0a0b0e;
-  border-color: #ccff00;
-}
-
-.titan-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.titan-member-card {
-  background: #141720;
-  border: 1px solid #252a38;
-  border-radius: 4px;
-  padding: 14px 16px;
+.sp-nav {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: border-color 0.2s ease;
+  gap: 2px;
 }
 
-.titan-member-card:hover {
-  border-color: #4b5563;
+.sp-nav-item {
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  color: #9ea3ae;
+  font-weight: 500;
 }
 
-.titan-m-top {
+.sp-nav-item.on {
+  background: #2a56c6;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.sp-side-user {
+  margin-top: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 9px;
+  padding-top: 14px;
+  border-top: 1px solid #25262c;
+  min-width: 0;
 }
 
-.titan-m-user {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.sp-side-user strong {
+  display: block;
+  font-size: 0.8rem;
+  color: #e6e7ea;
 }
 
-.titan-m-avatar {
-  width: 36px;
-  height: 36px;
-  background: #1f2433;
-  border: 1px solid #374151;
-  color: #ccff00;
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 800;
-  font-size: 1rem;
-  display: flex;
+.sp-side-user small {
+  display: block;
+  font-size: 0.72rem;
+  color: #868b95;
+}
+
+.sp-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #2a56c6;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 3px;
+  flex-shrink: 0;
 }
 
-.titan-m-name {
-  font-weight: 700;
-  font-size: 0.94rem;
-  color: #ffffff;
+/* --- Contenido --- */
+.sp-main {
+  padding: 20px 22px 24px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.titan-m-plan {
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #9ca3af;
+.sp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.titan-tag {
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 0.78rem;
+.sp-title {
+  margin: 0;
+  font-size: 1.32rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  color: #0a0a0b;
+  letter-spacing: -0.015em;
+}
+
+.sp-period {
+  font-size: 0.8rem;
+  color: #5b6474;
+  font-weight: 500;
+}
+
+/* --- Tarjetas de numeros --- */
+.sp-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sp-kpi {
+  background: #ffffff;
+  border: 1px solid #e3e6eb;
+  border-radius: 11px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sp-kpi b {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #5b6474;
   text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 2px;
+  letter-spacing: 0.03em;
 }
 
-.titan-tag.ok { background: rgba(204, 255, 0, 0.16); color: #ccff00; }
-.titan-tag.warn { background: rgba(255, 184, 0, 0.18); color: #ffb800; }
-.titan-tag.due { background: rgba(255, 59, 92, 0.2); color: #ff3b5c; }
-
-.titan-quota-meter {
-  height: 5px;
-  background: #0a0b0e;
-  border-radius: 2px;
-  overflow: hidden;
+.sp-kpi strong {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0a0a0b;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease;
 }
 
-.titan-quota-fill { height: 100%; }
-.titan-quota-fill.ok { width: 82%; background: #ccff00; }
-.titan-quota-fill.warn { width: 18%; background: #ffb800; }
-.titan-quota-fill.due { width: 100%; background: #ff3b5c; }
+.sp-kpi small {
+  font-size: 0.72rem;
+  color: #5b6474;
+  line-height: 1.4;
+}
 
-.titan-m-foot {
+.sp-kpi-ok {
+  border-color: #b9d9c4;
+  background: #f5fbf7;
+}
+
+.sp-kpi-ok strong {
+  color: #1f7a4d;
+}
+
+/* --- Paneles --- */
+.sp-panel {
+  background: #ffffff;
+  border: 1px solid #e3e6eb;
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+
+.sp-panel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 0.76rem;
-  color: #9ca3af;
+  gap: 10px;
+  margin-bottom: 11px;
 }
 
-.titan-action-btn {
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 800;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 5px 11px;
-  border-radius: 2px;
-  background: #222736;
+.sp-panel-head h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0a0a0b;
+}
+
+.sp-count {
+  font-size: 0.75rem;
+  color: #5b6474;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --- Filas de cobros --- */
+.sp-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #eef0f3;
+  transition: opacity 0.3s ease;
+}
+
+.sp-row:first-child {
+  border-top: 0;
+}
+
+.sp-row.done {
+  opacity: 0.5;
+}
+
+.sp-who {
+  min-width: 0;
+}
+
+.sp-who strong {
+  display: block;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: #0a0a0b;
+}
+
+.sp-who small {
+  display: block;
+  font-size: 0.75rem;
+  color: #5b6474;
+}
+
+.sp-mean {
+  font-size: 0.75rem;
+  color: #5b6474;
+  background: #f1f3f6;
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+.sp-amount {
+  font-size: 0.87rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sp-verify {
+  border: 1px solid #2a56c6;
+  background: #2a56c6;
   color: #ffffff;
-  border: 1px solid #384152;
-  transition: all 0.15s ease;
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease;
 }
 
-.titan-action-btn:hover {
-  background: #ccff00;
-  color: #0a0b0e;
-  border-color: #ccff00;
+.sp-verify:hover:not(:disabled) {
+  background: #1f3f9e;
+  border-color: #1f3f9e;
 }
 
-.titan-action-btn.done {
-  background: rgba(204, 255, 0, 0.15);
-  color: #ccff00;
-  border-color: #ccff00;
+.sp-verify:disabled {
+  background: #eef0f3;
+  border-color: #dfe3e9;
+  color: #6b7280;
+  cursor: default;
+}
+
+.sp-empty {
+  margin: 4px 0 0;
+  font-size: 0.83rem;
+  color: #1f7a4d;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+/* --- Panel de aviso --- */
+.sp-panel-warn {
+  border-color: #e8d4ae;
+  background: #fffaf0;
+}
+
+.sp-warn-copy {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #6b5526;
+  line-height: 1.6;
+}
+
+/* --- Adaptacion a pantallas chicas --- */
+@media (max-width: 900px) {
+  .sp-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sp-side {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 12px 14px;
+  }
+
+  .sp-nav {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .sp-nav-item {
+    white-space: nowrap;
+    font-size: 0.8rem;
+  }
+
+  .sp-side-user {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    margin-left: auto;
+  }
+
+  .sp-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .sp-main {
+    padding: 16px 14px 20px;
+  }
+
+  .sp-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+  }
+
+  .sp-mean {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .sp-verify {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .sp-side-user small {
+    display: none;
+  }
 }
 
 /* Demo Stage Bottom CTA Bar */
@@ -2499,8 +2460,9 @@ h1, h2, h3, h4 {
 }
 
 /* Botón de WhatsApp: solo visible si se activa en config.js */
-.cta-wa-btn {
-  margin-top: 14px;
+.cta-wa-btn,
+.cta-alt-btn {
+  margin-top: 16px;
 }
 
 .cta-wa-btn[hidden] {
@@ -2712,7 +2674,7 @@ textarea.form-control {
 }
 
 .floating-cta::after {
-  content: "Agendar reunión";
+  content: "Contactanos";
   font-size: 0.88rem;
   font-weight: 600;
   white-space: nowrap;
@@ -2741,11 +2703,8 @@ textarea.form-control {
    HERO SIMPLIFICADO + SECCIÓN "QUÉ HACEMOS"
    ========================================================================= */
 
-.hero-grid-simple {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: 54px;
-  align-items: center;
+.hero-grid-solo {
+  max-width: 760px;
 }
 
 .hero-note {
@@ -2825,11 +2784,6 @@ textarea.form-control {
 }
 
 @media (max-width: 980px) {
-  .hero-grid-simple {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-  }
-
   .hero-photo {
     aspect-ratio: 16 / 10;
   }
@@ -2983,23 +2937,12 @@ textarea.form-control {
 
   .compare-grid,
   .projects-bento,
-  .titan-app,
-  .titan-cards-grid,
   .steps-grid,
   .grid-2,
   .founders-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .titan-sidebar {
-    border-right: none;
-    border-bottom: 1px solid #232733;
-  }
-
-  .titan-nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
 }
 
 @media (max-width: 640px) {
@@ -3057,10 +3000,6 @@ textarea.form-control {
   .founder-identity {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .titan-main {
-    padding: 16px 14px;
   }
 
   .cta-box {
