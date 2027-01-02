@@ -2432,10 +2432,6 @@ h1, h2, h3, h4 {
   object-position: center 22%;
 }
 
-.founder-avatar img.pos-marianela {
-  object-position: center 78%;
-}
-
 .founder-titles {
   display: flex;
   flex-direction: column;
@@ -2804,6 +2800,18 @@ textarea.form-control {
   cursor: zoom-in;
   aspect-ratio: 4 / 3;
   background: var(--bg-surface-2);
+}
+
+.hero-photo.sin-zoom {
+  cursor: default;
+}
+
+.hero-photo.sin-zoom img {
+  transition: none;
+}
+
+.hero-photo.sin-zoom:hover img {
+  transform: none;
 }
 
 .hero-photo img {
