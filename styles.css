@@ -1372,19 +1372,6 @@ h1, h2, h3, h4 {
   color: #ffffff;
 }
 
-.project-quote-btn {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: color 0.2s ease;
-}
-
-.project-quote-btn:hover {
-  color: var(--amber-light);
-}
 
 /* ==========================================================================
    STAGE INTERACTIVO MULTI-MARCA (Cada pestaña cambia 100% de UI/UX)
@@ -2587,105 +2574,12 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
-.founder-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.founder-tag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 5px 11px;
-  border-radius: var(--radius-full);
-  background: var(--bg-base);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-}
 
 /* Marcos Interactive Photo Gallery Strip */
-.founder-gallery-block {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
 
-.founder-gallery-label {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.founder-gallery-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.gallery-thumb-btn {
-  position: relative;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  aspect-ratio: 16 / 11;
-  background: var(--bg-base);
-  cursor: zoom-in;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.gallery-thumb-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--amber-light);
-}
-
-.gallery-thumb-btn img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 24%;
-}
-
-.gallery-thumb-lbl {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 4px 7px;
-  background: linear-gradient(180deg, transparent, rgba(7, 9, 16, 0.88));
-  color: #f8fafc;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  text-align: left;
-}
 
 /* Marianela Highlight Philosophy Box */
-.founder-quote-box {
-  margin-top: auto;
-  padding: 18px 20px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--cyan-soft), rgba(99, 102, 241, 0.08));
-  border: 1px solid var(--cyan-border);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
 
-.founder-quote-box p {
-  font-size: 0.9rem;
-  font-style: italic;
-  color: var(--text-primary);
-  line-height: 1.55;
-}
-
-.founder-quote-meta {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  color: var(--cyan);
-}
 
 /* ==========================================================================
    CTA Final / Contacto
@@ -3104,7 +2998,6 @@ textarea.form-control {
   line-height: 1.7;
   max-width: 70ch;
 }
-
 
 
 /* ==========================================================================
