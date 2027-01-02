@@ -2521,16 +2521,6 @@ h1, h2, h3, h4 {
   font-weight: 800;
 }
 
-.founder-nickname {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: var(--radius-full);
-  background: var(--cyan-soft);
-  border: 1px solid var(--cyan-border);
-  color: var(--cyan);
-}
 
 .founder-role {
   font-family: var(--font-body);
