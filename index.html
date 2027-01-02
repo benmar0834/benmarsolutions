@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="es-AR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,7 +21,16 @@
   />
 
   <link rel="stylesheet" href="styles.css?v=5" />
-</head>
+  <script>
+      // Antes de pintar nada: el claro es el que viene puesto en <html>,
+      // así que acá sólo hay que sacarlo si la persona eligió el oscuro.
+      try {
+        if (localStorage.getItem("benmar-theme") === "dark") {
+          document.documentElement.removeAttribute("data-theme");
+        }
+      } catch (e) {}
+    </script>
+  </head>
 <body>
   <!-- ====================================================================
        NAVBAR SUPERIOR
@@ -50,6 +59,7 @@
           <li><a href="#que-hacemos">Qué hacemos</a></li>
           <li><a href="#demo">Demo</a></li>
           <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
@@ -249,19 +259,12 @@
             <div class="founder-bio">
               <p>
                 Trabajo en <strong>AWS Argentina</strong> como Jefe de Seguridad Física, con un
-                equipo a cargo. Es un laburo de procedimientos y de gente, en una empresa donde las
-                cosas se hacen de una manera bastante exigente. Aprendí ahí que un sistema no sirve
-                de nada si la persona que lo tiene que usar no lo entiende.
+                equipo a cargo. Es un puesto de procedimientos y de gente, en una empresa con
+                estándares altos y poco margen para improvisar.
               </p>
               <p>
-                La tecnología me interesó siempre, bastante antes de que fuera parte de mi trabajo.
-                Me la pasaba mirando cómo estaban hechas las cosas y preguntando por qué funcionaban
-                así y no de otra forma.
-              </p>
-              <p>
-                En los proyectos de Benmar me ocupo de la parte que nadie ve hasta que falla: quién
-                puede entrar a qué, dónde quedan guardados los datos del cliente y qué pasa el día
-                que algo se cae.
+                En Benmar me ocupo de los accesos, de dónde quedan guardados los datos del cliente
+                y de qué hacer el día que algo se cae.
               </p>
             </div>
 
@@ -314,18 +317,12 @@
             <div class="founder-bio">
               <p>
                 <strong>Desarrollo sistemas y automatizo procesos</strong> todos los días en mi
-                trabajo, con usuarios reales del otro lado que me avisan cuando algo no les cierra.
-                Estudio <strong>Ingeniería en Sistemas de Información en la UTN</strong>.
+                trabajo, con usuarios reales del otro lado. Estudio <strong>Ingeniería en Sistemas
+                de Información en la UTN</strong>.
               </p>
               <p>
-                Lo que más me gusta no es programar, es la parte de antes: sentarme con alguien que
-                me cuenta cómo hace su trabajo y darme cuenta de por qué está perdiendo tiempo.
-                Muchas veces el problema no es el que la persona cree que tiene.
-              </p>
-              <p>
-                También soy la que después acompaña la puesta en marcha. Migrar los datos viejos y
-                enseñarle a un equipo a usar algo nuevo lleva paciencia, y es donde se cae la
-                mayoría de los sistemas que se compran hechos.
+                Me gusta la parte de antes de programar: sentarme con alguien que me cuenta cómo
+                trabaja y entender dónde pierde tiempo. Después acompaño la puesta en marcha.
               </p>
             </div>
 
@@ -399,7 +396,7 @@
         </article>
 
           <!-- ============ DEMO: TIENDA ONLINE ============ -->
-        <article class="wd-block reveal" id="demo-tienda">
+        <article class="wd-block wd-block-flip reveal" id="demo-tienda">
           <div class="wd-copy">
             <h3>Tiendas online</h3>
             <p>
@@ -437,7 +434,7 @@
         </article>
 
           <!-- ============ DEMO: SITIOS Y LANDINGS ============ -->
-        <article class="wd-block wd-block-flip reveal" id="demo-landing">
+        <article class="wd-block reveal" id="demo-landing">
           <div class="wd-copy">
             <h3>Sitios y landings</h3>
             <p>
@@ -2208,6 +2205,66 @@
           Migramos lo que ya tenés cargado en Excel o en papel, le enseñamos a tu equipo a usarlo
           y después seguimos disponibles para ajustes y nuevas etapas.
         </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PREGUNTAS FRECUENTES
+         Las cinco que nos hacen siempre antes de escribir.
+         ==================================================================== -->
+    <section class="section section-alt" id="preguntas">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-grid reveal">
+          <article class="faq-item">
+            <h3>¿Cuánto sale?</h3>
+            <p>
+              Depende de lo que haya que hacer. No damos un número antes de entender el caso: para
+              eso están la llamada y el cuestionario. La propuesta llega con el alcance y el precio
+              cerrados.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>¿Cuánto tarda?</h3>
+            <p>
+              Entregamos por etapas. La primera es una parte que ya podés usar, y su fecha queda
+              escrita en la propuesta antes de empezar.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Tengo todo en Excel y en papel. ¿Se puede pasar?</h3>
+            <p>
+              Sí. Migrar lo que ya tenés cargado es parte del trabajo, no un adicional.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Si algo falla, ¿con quién hablo?</h3>
+            <p>
+              Con nosotros dos. No hay una mesa de ayuda en el medio ni nadie a quien te derivemos.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>¿Trabajan fuera de Buenos Aires?</h3>
+            <p>
+              Sí, trabajamos 100% remoto con clientes de todo el país.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>¿Hay que saber de computación?</h3>
+            <p>
+              No. El sistema se arma para cómo trabaja tu equipo, y le enseñamos a usarlo cuando se
+              pone en marcha.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 

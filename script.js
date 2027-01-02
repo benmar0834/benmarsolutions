@@ -11,10 +11,8 @@
 
   // 1. Selector de Tema Oscuro / Claro de la web principal de Benmar
   const themeToggle = document.getElementById("theme-toggle");
-  const savedTheme = localStorage.getItem("benmar-theme");
-  if (savedTheme === "light") {
-    document.documentElement.setAttribute("data-theme", "light");
-  }
+  // El claro viene puesto desde el HTML; el script de <head> ya aplicó
+  // la preferencia guardada, si había alguna.
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
