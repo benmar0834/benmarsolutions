@@ -176,37 +176,12 @@
   }
 
   // =========================================================================
-  // 8. ORQUESTADOR DE LAS 4 DEMOS CON IDENTIDAD Y UX PROPIA
+  // 8. DEMO INTERACTIVA (panel de gestión para gimnasio)
   // =========================================================================
-  const tabs = document.querySelectorAll("[data-mockup-tab]");
-  const panels = document.querySelectorAll("[data-mockup-panel]");
-  const projectCards = document.querySelectorAll("[data-project-card]");
-  const stageBox = document.getElementById("mockup-stage-box");
-  const windowTitle = document.querySelector("[data-window-title]");
+  // Quedó una sola demo. Ya no hay pestañas ni conmutador de marcas: el
+  // orquestador de las 4 identidades se eliminó junto con esas demos.
   const toastEl = document.getElementById("demo-live-toast");
-  const demoStageEl = document.getElementById("demo-interactiva");
-  const demoFooterCta = document.getElementById("demo-footer-cta");
 
-  const demoPrefills = {
-    gimnasio: {
-      rubro: "Gimnasio / Centro Deportivo",
-      msg: "Hola! Probé la demo de TitanFit Club y quiero cotizar una app web con acceso QR, control de socios y vencimientos.",
-    },
-    packaging: {
-      rubro: "Emprendimiento de Packaging / Marca",
-      msg: "Hola! Probé la demo editorial de Kraft & Co. y me gustaría una landing page comercial con cotizador a medida.",
-    },
-    ecommerce: {
-      rubro: "Tienda Infantil / E-Commerce",
-      msg: "Hola! Probé la tienda Nubecita Kids y quiero desarrollar un e-commerce con diseño propio, carrito y medios de pago.",
-    },
-    construccion: {
-      rubro: "PyME Construcción / Corralón",
-      msg: "Hola! Probé Austral ERP y necesito un sistema de gestión para stock, listas de precios y presupuestos/remitos.",
-    },
-  };
-
-  let activeDemoKey = "gimnasio";
   let toastTimeout = null;
 
   function showDemoToast(message) {
@@ -222,57 +197,7 @@
     return "$ " + Math.round(num).toLocaleString("es-AR");
   }
 
-  function activateDemo(targetKey, shouldScroll) {
-    activeDemoKey = targetKey;
-
-    if (stageBox) {
-      stageBox.setAttribute("data-active-brand", targetKey);
-    }
-
-    tabs.forEach((t) => {
-      const isMatch = t.getAttribute("data-mockup-tab") === targetKey;
-      t.classList.toggle("active", isMatch);
-      t.setAttribute("aria-selected", String(isMatch));
-      if (isMatch && windowTitle) {
-        windowTitle.textContent = t.getAttribute("data-tab-url") || "";
-      }
-    });
-
-    panels.forEach((p) => {
-      p.classList.toggle("active", p.getAttribute("data-mockup-panel") === targetKey);
-    });
-
-    projectCards.forEach((card) => {
-      card.classList.toggle("is-selected", card.getAttribute("data-project-card") === targetKey);
-    });
-
-    if (toastEl) toastEl.textContent = "";
-
-    if (shouldScroll && demoStageEl) {
-      demoStageEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  }
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      activateDemo(tab.getAttribute("data-mockup-tab"), false);
-    });
-  });
-
-  document.querySelectorAll("[data-select-demo]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activateDemo(btn.getAttribute("data-select-demo"), true);
-    });
-  });
-
-  document.querySelectorAll("[data-jump-demo]").forEach((link) => {
-    link.addEventListener("click", () => {
-      const key = link.getAttribute("data-jump-demo");
-      if (key) activateDemo(key, false);
-    });
-  });
-
-  // Pre-llenado inteligente del formulario de contacto
+  // Pre-llenado del formulario desde cualquier botón que lo pida
   const rubroInput = document.getElementById("rubro");
   const mensajeInput = document.getElementById("mensaje");
   const nombreInput = document.getElementById("nombre");
@@ -294,15 +219,8 @@
     });
   });
 
-  if (demoFooterCta) {
-    demoFooterCta.addEventListener("click", () => {
-      const info = demoPrefills[activeDemoKey];
-      if (info) prefillContactForm(info.rubro, info.msg);
-    });
-  }
-
   // =========================================================================
-  // DEMO 01: TITANFIT CLUB (Molinete QR/DNI + Ocupación en Sala + Cards)
+  // DEMO: Panel de recepción de un gimnasio (validación por DNI/QR)
   // =========================================================================
   const gymFilterBtns = document.querySelectorAll("[data-gym-filter]");
   const gymCards = document.querySelectorAll("#titan-members-grid [data-gym-status]");
@@ -329,7 +247,7 @@
       titanScanFeedback.textContent = `✓ ACCESO HABILITADO — ${memberLabel} · Molinete liberado`;
       titanScanFeedback.style.color = "#ccff00";
     }
-    showDemoToast(`TitanFit: Ingreso validado (${memberLabel}) · Ocupación actual ${gymInRoom}/${gymCapacity}.`);
+    showDemoToast(`Ingreso validado (${memberLabel}) · Ocupación actual ${gymInRoom}/${gymCapacity}.`);
   }
 
   if (titanScanBtn) {
@@ -376,251 +294,10 @@
     btn.addEventListener("click", () => {
       btn.textContent = "✓ ENVIADO";
       btn.classList.add("done");
-      showDemoToast("TitanFit: Link de renovación enviado automáticamente por WhatsApp.");
+      showDemoToast("Link de renovación enviado por WhatsApp.");
     });
   });
 
-  // =========================================================================
-  // DEMO 02: KRAFT & CO. (Selector Ilustrado + Acabado + Volumen)
-  // =========================================================================
-  const packLineBtns = document.querySelectorAll("[data-pack-line]");
-  const packFinishBtns = document.querySelectorAll("[data-pack-finish]");
-  const packQtyBtns = document.querySelectorAll("[data-pack-qty]");
-  const packSelectedLine = document.getElementById("pack-selected-line");
-  const packUnitPrice = document.getElementById("pack-unit-price");
-  const packTotalNote = document.getElementById("pack-total-note");
-  const packDemoCta = document.getElementById("pack-demo-cta");
-
-  let currentPackLine = "Caja Mailer E-Commerce";
-  let currentPackBase = 680;
-  let currentFinishMult = 1;
-  let currentFinishName = "Kraft 1 Tinta";
-  let currentPackQty = 500;
-  let currentPackDisc = 0.85;
-
-  function updatePackQuote() {
-    const unit = Math.round(currentPackBase * currentFinishMult * currentPackDisc);
-    const total = unit * currentPackQty;
-    if (packSelectedLine) packSelectedLine.textContent = currentPackLine;
-    if (packUnitPrice) packUnitPrice.textContent = `${formatARS(unit)} c/u`;
-    if (packTotalNote) {
-      packTotalNote.textContent = `Total ${currentPackQty} u.: ${formatARS(total)} · ${currentFinishName}`;
-    }
-  }
-
-  packLineBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      packLineBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentPackLine = btn.getAttribute("data-pack-line") || currentPackLine;
-      currentPackBase = Number(btn.getAttribute("data-pack-base")) || 680;
-      updatePackQuote();
-    });
-  });
-
-  packFinishBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      packFinishBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentFinishMult = Number(btn.getAttribute("data-pack-finish")) || 1;
-      currentFinishName = btn.getAttribute("data-finish-name") || "Kraft 1 Tinta";
-      updatePackQuote();
-    });
-  });
-
-  packQtyBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      packQtyBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentPackQty = Number(btn.getAttribute("data-pack-qty")) || 500;
-      currentPackDisc = Number(btn.getAttribute("data-pack-disc")) || 1;
-      updatePackQuote();
-    });
-  });
-
-  if (packDemoCta) {
-    packDemoCta.addEventListener("click", () => {
-      showDemoToast(
-        `Kraft & Co.: Se preparó consulta WhatsApp por ${currentPackQty} u. de ${currentPackLine} (${currentFinishName}).`
-      );
-    });
-  }
-
-  // =========================================================================
-  // DEMO 03: NUBECITA KIDS (Filtros + Selector Talles + Bolsita Interactiva)
-  // =========================================================================
-  const kidsFilterBtns = document.querySelectorAll("[data-kids-filter]");
-  const kidsCards = document.querySelectorAll("[data-kids-age]");
-  const kidsCartDisplay = document.getElementById("kids-cart-display");
-  const kidsCartReset = document.getElementById("kids-cart-reset");
-  let kidsCartCount = 1;
-  let kidsCartTotal = 28900;
-
-  function renderKidsBag() {
-    if (!kidsCartDisplay) return;
-    kidsCartDisplay.textContent = `🛍️ Mi Bolsita (${kidsCartCount}) · ${formatARS(kidsCartTotal)}`;
-  }
-
-  kidsFilterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const age = btn.getAttribute("data-kids-filter");
-      kidsFilterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      kidsCards.forEach((card) => {
-        card.style.display = age === "all" || card.getAttribute("data-kids-age") === age ? "" : "none";
-      });
-    });
-  });
-
-  document.querySelectorAll("[data-nube-size]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const parent = chip.parentElement;
-      parent?.querySelectorAll("[data-nube-size]").forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      showDemoToast(`Nubecita Kids: Talle ${chip.textContent} seleccionado.`);
-    });
-  });
-
-  document.querySelectorAll("[data-kids-add]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const price = Number(btn.getAttribute("data-kids-add")) || 0;
-      kidsCartCount += 1;
-      kidsCartTotal += price;
-      renderKidsBag();
-      const prev = btn.textContent;
-      btn.textContent = "¡Listo! ♥";
-      btn.classList.add("done");
-      showDemoToast(`Nubecita Kids: Sumado a tu bolsita · Total ${formatARS(kidsCartTotal)}`);
-      setTimeout(() => {
-        btn.textContent = prev;
-        btn.classList.remove("done");
-      }, 1100);
-    });
-  });
-
-  if (kidsCartReset) {
-    kidsCartReset.addEventListener("click", () => {
-      kidsCartCount = 0;
-      kidsCartTotal = 0;
-      renderKidsBag();
-      showDemoToast("Nubecita Kids: Bolsita vaciada.");
-    });
-  }
-
-  // =========================================================================
-  // DEMO 04: AUSTRAL ERP (Buscador SKU + Ajuste +5% + Remito Split-View Vivo)
-  // =========================================================================
-  const australSearch = document.getElementById("austral-search-input");
-  const erpRows = document.querySelectorAll("[data-erp-row]");
-  const erpRaiseBtn = document.getElementById("erp-raise-prices");
-  const erpPdfBtn = document.getElementById("erp-export-pdf");
-  const erpClearBtn = document.getElementById("erp-clear-quote");
-  const erpPriceCells = document.querySelectorAll("[data-erp-price]");
-  const quoteLinesEl = document.getElementById("austral-quote-lines");
-  const subtotalEl = document.getElementById("austral-subtotal");
-  const discountEl = document.getElementById("austral-discount");
-  const totalEl = document.getElementById("austral-total");
-
-  let erpMultiplier = 1;
-  let quoteItems = [
-    { name: "Cemento Portland 50kg", base: 11800, qty: 10 },
-    { name: "Hierro ADN 8mm 12m", base: 14500, qty: 4 },
-  ];
-
-  function renderAustralQuote() {
-    if (!quoteLinesEl) return;
-    if (quoteItems.length === 0) {
-      quoteLinesEl.innerHTML = `<li class="austral-line-item" style="border-left-color:#94a3b8; color:#64748b;">Sin ítems — usá "+ Remito" en la tabla</li>`;
-      if (subtotalEl) subtotalEl.textContent = "$ 0";
-      if (discountEl) discountEl.textContent = "- $ 0";
-      if (totalEl) totalEl.textContent = "$ 0";
-      return;
-    }
-
-    let sub = 0;
-    quoteLinesEl.innerHTML = quoteItems
-      .map((item) => {
-        const unitNow = Math.round(item.base * erpMultiplier);
-        const lineTotal = unitNow * item.qty;
-        sub += lineTotal;
-        return `<li class="austral-line-item">
-          <span><strong>${item.qty}x</strong> ${item.name}</span>
-          <strong>${formatARS(lineTotal)}</strong>
-        </li>`;
-      })
-      .join("");
-
-    const disc = Math.round(sub * 0.1);
-    const finalTotal = sub - disc;
-    if (subtotalEl) subtotalEl.textContent = formatARS(sub);
-    if (discountEl) discountEl.textContent = `- ${formatARS(disc)}`;
-    if (totalEl) totalEl.textContent = formatARS(finalTotal);
-  }
-
-  renderAustralQuote();
-
-  if (australSearch) {
-    australSearch.addEventListener("input", () => {
-      const q = australSearch.value.trim().toLowerCase();
-      erpRows.forEach((row) => {
-        const text = row.textContent.toLowerCase();
-        row.style.display = !q || text.includes(q) ? "" : "none";
-      });
-    });
-  }
-
-  document.querySelectorAll("[data-erp-add]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const row = btn.closest("[data-erp-row]");
-      if (!row) return;
-      const name = row.getAttribute("data-erp-name") || "Material";
-      const base = Number(row.getAttribute("data-erp-base")) || 0;
-
-      const existing = quoteItems.find((i) => i.name === name);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        quoteItems.push({ name, base, qty: 1 });
-      }
-      renderAustralQuote();
-      showDemoToast(`Austral ERP: "${name}" sumado al Presupuesto #PRE-0489.`);
-    });
-  });
-
-  if (erpRaiseBtn) {
-    erpRaiseBtn.addEventListener("click", () => {
-      erpMultiplier = erpMultiplier >= 1.15 ? 1 : erpMultiplier * 1.05;
-      erpPriceCells.forEach((cell) => {
-        const base = Number(cell.getAttribute("data-erp-price")) || 0;
-        cell.textContent = formatARS(base * erpMultiplier);
-      });
-      renderAustralQuote();
-
-      if (erpMultiplier === 1) {
-        erpRaiseBtn.textContent = "⚡ +5% Lista Proveedor";
-        showDemoToast("Austral ERP: Lista de precios restaurada a valores base.");
-      } else {
-        const pct = Math.round((erpMultiplier - 1) * 100);
-        erpRaiseBtn.textContent = `⚡ +${pct}% Aplicado`;
-        showDemoToast(`Austral ERP: Precios de depósito y presupuesto actualizados (+5%) al instante.`);
-      }
-    });
-  }
-
-  if (erpClearBtn) {
-    erpClearBtn.addEventListener("click", () => {
-      quoteItems = [];
-      renderAustralQuote();
-      showDemoToast("Austral ERP: Renglones del presupuesto reiniciados.");
-    });
-  }
-
-  if (erpPdfBtn) {
-    erpPdfBtn.addEventListener("click", () => {
-      showDemoToast("Austral ERP: Remito / Presupuesto #PRE-0489 emitido en PDF listo para imprimir o enviar.");
-    });
-  }
 
   // =========================================================================
   // 9. VISOR LIGHTBOX PARA FOTOS DEL EQUIPO Y FAMILIA

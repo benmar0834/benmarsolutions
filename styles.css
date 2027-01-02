@@ -1962,208 +1962,12 @@ h1, h2, h3, h4 {
   padding: 0;
 }
 
-.kraft-navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  padding: 16px 28px;
-  background: #f4ede0;
-  border-bottom: 1px solid #dfd5c3;
-}
-
-.kraft-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.kraft-wordmark {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 700;
-  font-size: 1.32rem;
-  color: #1b3b2b;
-  letter-spacing: -0.01em;
-}
-
-.kraft-wordmark em {
-  font-style: italic;
-  color: #c86446;
-  font-weight: 600;
-}
-
-.kraft-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #544c43;
-}
-
-.kraft-eco-pill {
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #1b3b2b;
-  color: #faf6ee;
-}
-
-.kraft-body {
-  display: grid;
-  grid-template-columns: 1.18fr 0.88fr;
-  gap: 26px;
-  padding: 28px;
-  align-items: center;
-}
-
-.kraft-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.73rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.11em;
-  color: #c86446;
-  margin-bottom: 10px;
-}
-
-.kraft-headline {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(1.48rem, 2.4vw, 1.95rem);
-  font-weight: 700;
-  color: #1b3b2b;
-  line-height: 1.18;
-  margin-bottom: 12px;
-}
-
-.kraft-headline em {
-  font-style: italic;
-  color: #c86446;
-}
-
-.kraft-lead {
-  font-size: 0.91rem;
-  color: #5c5349;
-  line-height: 1.62;
-  margin-bottom: 18px;
-}
-
-.kraft-catalog-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.kraft-prod-option {
-  background: #ffffff;
-  border: 1.5px solid #e0d6c5;
-  border-radius: 14px;
-  padding: 12px 10px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  color: #26221e;
-  transition: all 0.2s ease;
-}
-
 .kraft-prod-option:hover,
 .kraft-prod-option.active {
   border-color: #1b3b2b;
   background: #f2ece0;
   transform: translateY(-2px);
   box-shadow: 0 8px 18px rgba(27, 59, 43, 0.08);
-}
-
-.kraft-prod-option strong {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 0.84rem;
-  color: #1b3b2b;
-}
-
-.kraft-prod-option span {
-  font-size: 0.71rem;
-  color: #786d60;
-}
-
-.kraft-badges-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: #1b3b2b;
-}
-
-/* Configurador Editorial Derecha */
-.kraft-customizer {
-  background: #ffffff;
-  border: 1px solid #dfd5c3;
-  border-radius: 20px;
-  padding: 22px;
-  box-shadow: 0 16px 36px rgba(43, 35, 25, 0.07);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.kraft-cust-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #eee7da;
-  padding-bottom: 10px;
-}
-
-.kraft-cust-title {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: #1b3b2b;
-}
-
-.kraft-cust-step {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #c86446;
-}
-
-.kraft-field-lbl {
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #786d60;
-  margin-bottom: 6px;
-}
-
-.kraft-finishes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-}
-
-.kraft-finish-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 8px;
-  border-radius: 10px;
-  border: 1px solid #dfd5c3;
-  background: #faf6ee;
-  color: #3d362e;
-  font-size: 0.74rem;
-  font-weight: 600;
-  transition: all 0.18s ease;
 }
 
 .kraft-finish-btn.active {
@@ -2180,139 +1984,10 @@ h1, h2, h3, h4 {
   flex-shrink: 0;
 }
 
-.kraft-qty-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-}
-
-.kraft-qty-pill {
-  padding: 8px 6px;
-  border-radius: 10px;
-  border: 1px solid #dfd5c3;
-  background: #faf6ee;
-  color: #3d362e;
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-align: center;
-  transition: all 0.18s ease;
-}
-
 .kraft-qty-pill.active {
   background: #c86446;
   border-color: #c86446;
   color: #ffffff;
-}
-
-.kraft-quote-summary {
-  background: #faf6ee;
-  border: 1px dashed #cbbba2;
-  border-radius: 14px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.kraft-unit-big {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #1b3b2b;
-  line-height: 1.1;
-}
-
-.kraft-total-meta {
-  font-size: 0.75rem;
-  color: #6b6054;
-  margin-top: 3px;
-}
-
-.kraft-cta-btn {
-  width: 100%;
-  padding: 12px 18px;
-  border-radius: 999px;
-  background: #c86446;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.88rem;
-  text-align: center;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.kraft-cta-btn:hover {
-  background: #b25235;
-  transform: translateY(-1px);
-}
-
-/* ==========================================================================
-   DEMO 03 — NUBECITA KIDS (Playful Pastel Pop E-Commerce Storefront)
-   Fuentes: Baloo 2 (Redondeada Infantil) + Nunito
-   Colores: Blanco Nube #FFFDF9 + Coral #FF6B6B + Sol #FFD166 + Cielo #4EA8DE
-   UX: Barra Promo + Header con Bolsita Interactiva + Cards Ilustradas con Talles
-   ========================================================================== */
-.nube-store {
-  background: #fffdf9;
-  color: #2b2d42;
-  font-family: "Nunito", sans-serif;
-}
-
-.nube-promo-bar {
-  background: linear-gradient(90deg, #ff6b6b 0%, #ff8e53 50%, #ff6b6b 100%);
-  color: #ffffff;
-  text-align: center;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  padding: 7px 16px;
-}
-
-.nube-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  padding: 16px 26px;
-  background: #ffffff;
-  border-bottom: 2px dashed #ffe0dc;
-}
-
-.nube-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.nube-wordmark {
-  font-family: "Baloo 2", cursive, sans-serif;
-  font-weight: 800;
-  font-size: 1.48rem;
-  color: #ff6b6b;
-  line-height: 1;
-}
-
-.nube-wordmark span {
-  color: #3a86ff;
-}
-
-.nube-age-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.nube-age-btn {
-  font-family: "Nunito", sans-serif;
-  font-size: 0.8rem;
-  font-weight: 800;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: #f4f7fb;
-  color: #555b6e;
-  border: 2px solid transparent;
-  transition: all 0.18s ease;
 }
 
 .nube-age-btn:hover,
@@ -2322,186 +1997,14 @@ h1, h2, h3, h4 {
   border-color: #ffb5b5;
 }
 
-.nube-bag-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nube-bag-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #3a86ff;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.82rem;
-  padding: 8px 16px;
-  border-radius: 999px;
-  box-shadow: 0 6px 14px rgba(58, 134, 255, 0.25);
-}
-
-.nube-bag-reset {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #8d99ae;
-  text-decoration: underline;
-}
-
-.nube-bag-reset:hover {
-  color: #ff6b6b;
-}
-
-.nube-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  padding: 24px 26px 26px;
-}
-
-.nube-card {
-  background: #ffffff;
-  border: 2px solid #f1ece4;
-  border-radius: 24px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  box-shadow: 0 8px 20px rgba(43, 45, 66, 0.04);
-  transition: transform 0.22s ease, border-color 0.22s ease;
-}
-
-.nube-card:hover {
-  transform: translateY(-4px);
-  border-color: #ffd166;
-}
-
-.nube-illust {
-  height: 118px;
-  border-radius: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-
 .nube-illust.peach { background: linear-gradient(145deg, #fff1e6, #fde2e4); }
 .nube-illust.sky { background: linear-gradient(145deg, #e2eafc, #d7f9f8); }
 .nube-illust.butter { background: linear-gradient(145deg, #fff9db, #e8f8f5); }
-
-.nube-badge-age {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: #ffffff;
-  color: #2b2d42;
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 3px 10px;
-  border-radius: 999px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-}
-
-.nube-badge-off {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: #06d6a0;
-  color: #ffffff;
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 3px 9px;
-  border-radius: 999px;
-}
-
-.nube-stars {
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: #ffb703;
-}
-
-.nube-stars span {
-  color: #8d99ae;
-  font-weight: 700;
-}
-
-.nube-prod-name {
-  font-family: "Baloo 2", cursive, sans-serif;
-  font-size: 1.06rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #2b2d42;
-}
-
-.nube-variants {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.73rem;
-  font-weight: 700;
-  color: #6c757d;
-}
-
-.nube-size-chip {
-  padding: 2px 8px;
-  border-radius: 8px;
-  border: 1.5px solid #e2e8f0;
-  background: #f8fafc;
-  color: #495057;
-  font-size: 0.7rem;
-  font-weight: 800;
-}
 
 .nube-size-chip.active {
   border-color: #3a86ff;
   background: #ebf3ff;
   color: #3a86ff;
-}
-
-.nube-cuotas {
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: #059669;
-  background: #ecfdf5;
-  padding: 4px 10px;
-  border-radius: 10px;
-  width: fit-content;
-}
-
-.nube-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px dashed #eee;
-}
-
-.nube-price {
-  font-family: "Baloo 2", cursive, sans-serif;
-  font-size: 1.28rem;
-  font-weight: 800;
-  color: #2b2d42;
-  line-height: 1;
-}
-
-.nube-add-btn {
-  background: #ff6b6b;
-  color: #ffffff;
-  font-family: "Nunito", sans-serif;
-  font-weight: 800;
-  font-size: 0.78rem;
-  padding: 8px 14px;
-  border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.28);
-  transition: transform 0.16s ease, background-color 0.16s ease;
-}
-
-.nube-add-btn:hover {
-  background: #fa5252;
-  transform: scale(1.04);
 }
 
 .nube-add-btn.done {
@@ -2521,282 +2024,9 @@ h1, h2, h3, h4 {
   font-family: "Barlow", sans-serif;
 }
 
-.austral-topbar {
-  background: #0f172a;
-  color: #f8fafc;
-  padding: 13px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  border-bottom: 3px solid #ea580c;
-}
-
-.austral-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.austral-title {
-  font-family: "Barlow", sans-serif;
-  font-weight: 800;
-  font-size: 1.08rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  line-height: 1.1;
-}
-
-.austral-sub {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.68rem;
-  color: #94a3b8;
-}
-
-.austral-controls {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.austral-search {
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: #f8fafc;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.76rem;
-  padding: 7px 12px;
-  border-radius: 4px;
-  width: 220px;
-}
-
-.austral-search::placeholder {
-  color: #94a3b8;
-}
-
-.austral-search:focus {
-  outline: none;
-  border-color: #ea580c;
-}
-
-.austral-orange-btn {
-  background: #ea580c;
-  color: #ffffff;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.73rem;
-  font-weight: 600;
-  padding: 8px 13px;
-  border-radius: 4px;
-  transition: background-color 0.15s ease;
-}
-
-.austral-orange-btn:hover {
-  background: #c2410c;
-}
-
-.austral-workspace {
-  display: grid;
-  grid-template-columns: 1.38fr 0.92fr;
-  gap: 16px;
-  padding: 18px 20px;
-  align-items: start;
-}
-
-.austral-panel {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-  overflow: hidden;
-}
-
-.austral-panel-head {
-  background: #f8fafc;
-  border-bottom: 1px solid #cbd5e1;
-  padding: 10px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.73rem;
-  font-weight: 600;
-  color: #334155;
-  text-transform: uppercase;
-}
-
-.austral-table-wrap {
-  overflow-x: auto;
-}
-
-.austral-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.83rem;
-  min-width: 450px;
-}
-
-.austral-table th {
-  text-align: left;
-  padding: 9px 12px;
-  background: #f1f5f9;
-  border-bottom: 1px solid #cbd5e1;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  color: #475569;
-}
-
-.austral-table td {
-  padding: 10px 12px;
-  border-bottom: 1px solid #e2e8f0;
-  color: #0f172a;
-}
-
-.austral-sku {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #ea580c;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-  padding: 2px 6px;
-  border-radius: 3px;
-}
-
-.austral-mono-price {
-  font-family: "IBM Plex Mono", monospace;
-  font-weight: 600;
-  font-size: 0.82rem;
-  color: #0f172a;
-  white-space: nowrap;
-}
-
-.austral-stock-pill {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 3px;
-  white-space: nowrap;
-}
-
 .austral-stock-pill.ok { background: #dcfce7; color: #166534; }
 .austral-stock-pill.low { background: #fef3c7; color: #92400e; }
 .austral-stock-pill.acopio { background: #e0f2fe; color: #075985; }
-
-.austral-add-line {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 4px 9px;
-  border-radius: 3px;
-  background: #0f172a;
-  color: #ffffff;
-  white-space: nowrap;
-}
-
-.austral-add-line:hover {
-  background: #ea580c;
-}
-
-/* Remito / Presupuestador Derecha */
-.austral-quote-pad {
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.austral-client-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  padding: 8px 10px;
-  border-radius: 3px;
-  font-size: 0.76rem;
-  display: flex;
-  justify-content: space-between;
-  color: #475569;
-}
-
-.austral-lines-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 155px;
-  overflow-y: auto;
-}
-
-.austral-line-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.74rem;
-  padding: 6px 8px;
-  background: #f8fafc;
-  border-left: 3px solid #ea580c;
-}
-
-.austral-totals {
-  border-top: 2px solid #0f172a;
-  padding-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.76rem;
-}
-
-.austral-total-row {
-  display: flex;
-  justify-content: space-between;
-  color: #475569;
-}
-
-.austral-total-final {
-  display: flex;
-  justify-content: space-between;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-top: 4px;
-}
-
-.austral-pad-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.austral-pdf-btn {
-  flex: 1;
-  background: #ea580c;
-  color: #ffffff;
-  font-family: "Barlow", sans-serif;
-  font-weight: 800;
-  font-size: 0.84rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 10px 12px;
-  border-radius: 3px;
-}
-
-.austral-pdf-btn:hover {
-  background: #c2410c;
-}
-
-.austral-clear-btn {
-  background: #e2e8f0;
-  color: #334155;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 10px;
-  border-radius: 3px;
-}
 
 /* Demo Stage Bottom CTA Bar */
 .demo-stage-footer {
@@ -3585,6 +2815,110 @@ textarea.form-control {
   }
 }
 
+
+/* =========================================================================
+   HERO SIMPLIFICADO + SECCIÓN "QUÉ HACEMOS"
+   ========================================================================= */
+
+.hero-grid-simple {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 54px;
+  align-items: center;
+}
+
+.hero-note {
+  margin-top: 22px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 48ch;
+}
+
+.hero-photo-wrap {
+  min-width: 0;
+}
+
+.hero-photo {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-2);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.hero-photo:hover img,
+.hero-photo:focus-visible img {
+  transform: scale(1.03);
+}
+
+.hero-photo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* --- Qué hacemos: tres ítems, sin tarjetas con sombra --- */
+.what-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+  margin-top: 8px;
+}
+
+.what-item {
+  min-width: 0;
+  padding-top: 20px;
+  border-top: 2px solid var(--border);
+}
+
+.what-item h3 {
+  font-size: 1.16rem;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.what-item p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 0.97rem;
+}
+
+.what-footnote {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+@media (max-width: 980px) {
+  .hero-grid-simple {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .hero-photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  .what-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+}
+
 /* Photo Lightbox Modal */
 .lightbox-modal {
   position: fixed;
@@ -3748,10 +3082,6 @@ textarea.form-control {
     flex-direction: row;
     flex-wrap: wrap;
   }
-
-  .kraft-nav-links {
-    display: none;
-  }
 }
 
 @media (max-width: 640px) {
@@ -3818,10 +3148,6 @@ textarea.form-control {
   .nube-grid,
   .austral-workspace {
     padding: 16px 14px;
-  }
-
-  .austral-search {
-    width: 100%;
   }
 
   .cta-box {
