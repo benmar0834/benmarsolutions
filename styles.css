@@ -1,10 +1,10 @@
 /* ==========================================================================
-   BENMAR SOLUTIONS — Next-Gen Tech Studio Stylesheet (v4)
+   BENMAR SOLUTIONS — Hoja de estilos
    Identidad Visual:
      - Tema principal: Obsidian Carbon (#070910) + Electric Indigo (#6366F1)
        + Solar Amber (#F59E0B) + Cyber Sky (#38BDF8)
      - Tema alternativo (toggle): Warm Alabaster (#F6F5F1) + Deep Ink (#0F111A)
-   Tipografías Google Fonts (diferenciales, sin clichés):
+   Tipografías:
      - Display / Títulos: Bricolage Grotesque
      - Cuerpo / UI:       Figtree
      - Técnica / Datos:   JetBrains Mono
@@ -1550,7 +1550,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   DEMO 01 — TITANFIT CLUB (Dark Brutalist Athletic SaaS + Neon Volt #CCFF00)
+   DEMO: Panel de gestion para gimnasio (tema oscuro, acento volt #CCFF00)
    Fuentes: Barlow Condensed (800 italic uppercase) + Barlow
    UX: Sidebar App + Terminal Escáner QR/DNI + Grilla de Tarjetas Deportivas
    ========================================================================== */
@@ -1948,85 +1948,6 @@ h1, h2, h3, h4 {
   color: #ccff00;
   border-color: #ccff00;
 }
-
-/* ==========================================================================
-   DEMO 02 — KRAFT & CO. (Light Cream Editorial Eco-Boutique Landing Page)
-   Fuentes: Playfair Display (Serif Editorial + Italic) + Figtree
-   Colores: Papel Crema #FAF6EE + Bosque #1B3B2B + Terracota #C86446
-   UX: Mini-Sitio Web Completo con Navbar, Galería SVG de Envases y Configurador
-   ========================================================================== */
-.kraft-landing {
-  background: #faf6ee;
-  color: #26221e;
-  font-family: "Figtree", sans-serif;
-  padding: 0;
-}
-
-.kraft-prod-option:hover,
-.kraft-prod-option.active {
-  border-color: #1b3b2b;
-  background: #f2ece0;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(27, 59, 43, 0.08);
-}
-
-.kraft-finish-btn.active {
-  background: #1b3b2b;
-  color: #ffffff;
-  border-color: #1b3b2b;
-}
-
-.swatch-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.18);
-  flex-shrink: 0;
-}
-
-.kraft-qty-pill.active {
-  background: #c86446;
-  border-color: #c86446;
-  color: #ffffff;
-}
-
-.nube-age-btn:hover,
-.nube-age-btn.active {
-  background: #fff0f0;
-  color: #ff5964;
-  border-color: #ffb5b5;
-}
-
-.nube-illust.peach { background: linear-gradient(145deg, #fff1e6, #fde2e4); }
-.nube-illust.sky { background: linear-gradient(145deg, #e2eafc, #d7f9f8); }
-.nube-illust.butter { background: linear-gradient(145deg, #fff9db, #e8f8f5); }
-
-.nube-size-chip.active {
-  border-color: #3a86ff;
-  background: #ebf3ff;
-  color: #3a86ff;
-}
-
-.nube-add-btn.done {
-  background: #06d6a0;
-  box-shadow: 0 4px 12px rgba(6, 214, 160, 0.3);
-}
-
-/* ==========================================================================
-   DEMO 04 — AUSTRAL ERP // CORRALÓN & CONSTRUCCIÓN (Industrial Steel & Orange)
-   Fuentes: Barlow (Industrial Bold) + IBM Plex Mono (SKUs, Stock, Remito)
-   Colores: Acero Claro #E2E8F0 + Pizarra #0F172A + Naranja Obra #EA580C
-   UX: ERP de Mostrador en Pantalla Dividida (Buscador + Maestro Stock + Remito Vivo)
-   ========================================================================== */
-.austral-erp {
-  background: #e2e8f0;
-  color: #0f172a;
-  font-family: "Barlow", sans-serif;
-}
-
-.austral-stock-pill.ok { background: #dcfce7; color: #166534; }
-.austral-stock-pill.low { background: #fef3c7; color: #92400e; }
-.austral-stock-pill.acopio { background: #e0f2fe; color: #075985; }
 
 /* Demo Stage Bottom CTA Bar */
 .demo-stage-footer {
@@ -3064,9 +2985,6 @@ textarea.form-control {
   .projects-bento,
   .titan-app,
   .titan-cards-grid,
-  .kraft-body,
-  .nube-grid,
-  .austral-workspace,
   .steps-grid,
   .grid-2,
   .founders-grid {
@@ -3117,8 +3035,6 @@ textarea.form-control {
 
   .command-metrics,
   .cmd-modules,
-  .kraft-catalog-cards,
-  .kraft-finishes,
   .grid-4 {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3143,10 +3059,7 @@ textarea.form-control {
     align-items: flex-start;
   }
 
-  .titan-main,
-  .kraft-body,
-  .nube-grid,
-  .austral-workspace {
+  .titan-main {
     padding: 16px 14px;
   }
 
