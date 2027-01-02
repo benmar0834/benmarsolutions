@@ -3251,6 +3251,72 @@ textarea.form-control {
 .wd-lead-src.google { background: #e8f0fe; color: #1a55b8; }
 .wd-lead-src.referido { background: #e4f4ea; color: #1f7a4d; }
 
+
+/* Pestanas de las demos chicas */
+.wd-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 10px;
+  background: #1b1c22;
+  border-bottom: 1px solid #e3e6eb;
+  overflow-x: auto;
+}
+
+.wd-tab {
+  border: 0;
+  background: transparent;
+  color: #9ea3ae;
+  font: 600 0.78rem "Figtree", sans-serif;
+  padding: 9px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.wd-tab:hover:not(.on) {
+  color: #e6e7ea;
+}
+
+.wd-tab.on {
+  color: #ffffff;
+  border-bottom-color: #5b87ef;
+}
+
+.wd-tab:focus-visible {
+  outline: 2px solid #5b87ef;
+  outline-offset: -2px;
+}
+
+.wd-view {
+  display: none;
+}
+
+.wd-view.on {
+  display: block;
+}
+
+.wd-view[hidden] {
+  display: none;
+}
+
+/* Estados de pedidos y de consultas */
+.wd-state {
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  background: #eef0f3;
+  color: #5b6474;
+}
+
+.wd-state.ok { background: #e4f4ea; color: #1f7a4d; }
+.wd-state.warn { background: #fdf0d6; color: #8a5a12; }
+.wd-state.bad { background: #fbe4e2; color: #a3201a; }
+.wd-state.wait { background: #eaf0fb; color: #274a9b; }
+.wd-state.sent { background: #ede9fb; color: #4c35a8; }
+
 /* --- Vista previa del sistema de gestión --- */
 /* Mas tenue: esta demo es un adelanto, la completa vive en su seccion */
 .wd-stage-quiet {

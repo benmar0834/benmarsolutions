@@ -349,8 +349,7 @@
         <div class="section-header reveal">
           <h2 class="section-title">Qué construimos</h2>
           <p class="section-subtitle">
-            Hacemos sistemas completos, no pantallas sueltas. Lo que mostramos acá abajo es una
-            pantalla de cada uno, elegida porque deja ver rápido qué problema resuelve.
+            Cada uno resuelve un problema concreto. Probalos.
           </p>
         </div>
 
@@ -412,7 +411,13 @@
                 <span class="wd-bar-title">Demo · Tienda online con stock sincronizado</span>
               </div>
 
-              <div class="wd-shop">
+              <div class="wd-tabs" role="tablist" aria-label="Secciones de la tienda">
+                <button type="button" role="tab" class="wd-tab on" data-tn-tab="productos" aria-selected="true">Productos</button>
+                <button type="button" role="tab" class="wd-tab" data-tn-tab="pedidos" aria-selected="false">Pedidos</button>
+                <button type="button" role="tab" class="wd-tab" data-tn-tab="stock" aria-selected="false">Stock</button>
+              </div>
+
+              <div class="wd-shop wd-view on" role="tabpanel" data-tn-view="productos">
                 <div class="wd-shop-head">
                   <strong>Camperas de polar</strong>
                   <span class="wd-cart" id="tn-cart">Carrito: 0 · $ 0</span>
@@ -445,6 +450,59 @@
                   Probá sumar el talle M: al llegar a cero, deja de poder elegirse.
                 </p>
               </div>
+
+              <div class="wd-shop wd-view" role="tabpanel" data-tn-view="pedidos" hidden>
+                <div class="wd-shop-head">
+                  <strong>Pedidos de la semana</strong>
+                  <span class="wd-cart">14 pedidos</span>
+                </div>
+                <ul class="wd-lead-list">
+                  <li class="wd-lead">
+                    <span><strong>#1042 · Romina Ayala</strong><small>2 camperas · Envío a Rosario</small></span>
+                    <span class="wd-state ok">Pagado</span>
+                  </li>
+                  <li class="wd-lead">
+                    <span><strong>#1041 · Néstor Brizuela</strong><small>1 campera · Retira en el local</small></span>
+                    <span class="wd-state wait">Esperando pago</span>
+                  </li>
+                  <li class="wd-lead">
+                    <span><strong>#1040 · Carla Montenegro</strong><small>3 camperas · Envío a Córdoba</small></span>
+                    <span class="wd-state sent">Despachado</span>
+                  </li>
+                  <li class="wd-lead">
+                    <span><strong>#1039 · Julián Paz</strong><small>1 campera · Envío a CABA</small></span>
+                    <span class="wd-state sent">Despachado</span>
+                  </li>
+                </ul>
+                <p class="wd-note">
+                  El que está esperando pago mantiene el stock reservado 48 horas. Si no paga,
+                  vuelve solo al catálogo.
+                </p>
+              </div>
+
+              <div class="wd-shop wd-view" role="tabpanel" data-tn-view="stock" hidden>
+                <div class="wd-shop-head">
+                  <strong>Stock por reponer</strong>
+                  <span class="wd-cart">3 avisos</span>
+                </div>
+                <ul class="wd-lead-list">
+                  <li class="wd-lead">
+                    <span><strong>Campera de polar · Talle L</strong><small>Se agotó hace 4 días</small></span>
+                    <span class="wd-state bad">0</span>
+                  </li>
+                  <li class="wd-lead">
+                    <span><strong>Campera de polar · Talle M</strong><small>Se vende 6 por semana</small></span>
+                    <span class="wd-state warn">1</span>
+                  </li>
+                  <li class="wd-lead">
+                    <span><strong>Buzo canguro · Talle S</strong><small>Se vende 4 por semana</small></span>
+                    <span class="wd-state warn">2</span>
+                  </li>
+                </ul>
+                <p class="wd-note">
+                  El aviso sale del ritmo de venta de cada talle, no de un número fijo para todos.
+                </p>
+              </div>
             </div>
           </article>
 
@@ -469,25 +527,23 @@
                 <span class="wd-bar-title">Demo · Consultas con el origen identificado</span>
               </div>
 
-              <div class="wd-leads">
+              <div class="wd-tabs" role="tablist" aria-label="Secciones del sitio">
+                <button type="button" role="tab" class="wd-tab on" data-ld-tab="consultas" aria-selected="true">Consultas</button>
+                <button type="button" role="tab" class="wd-tab" data-ld-tab="seguimiento" aria-selected="false">Seguimiento</button>
+                <button type="button" role="tab" class="wd-tab" data-ld-tab="paginas" aria-selected="false">Páginas</button>
+              </div>
+
+              <div class="wd-leads wd-view on" role="tabpanel" data-ld-view="consultas">
                 <div class="wd-leads-head">
                   <strong>Consultas de noviembre</strong>
                   <span class="wd-leads-total"><b id="ld-total">24</b> en el mes</span>
                 </div>
 
                 <div class="wd-sources" id="ld-sources">
-                  <button type="button" class="wd-source on" data-fuente="todas">
-                    Todas <b>24</b>
-                  </button>
-                  <button type="button" class="wd-source" data-fuente="instagram">
-                    Instagram <b>11</b>
-                  </button>
-                  <button type="button" class="wd-source" data-fuente="google">
-                    Google <b>8</b>
-                  </button>
-                  <button type="button" class="wd-source" data-fuente="referido">
-                    Referidos <b>5</b>
-                  </button>
+                  <button type="button" class="wd-source on" data-fuente="todas">Todas <b>24</b></button>
+                  <button type="button" class="wd-source" data-fuente="instagram">Instagram <b>11</b></button>
+                  <button type="button" class="wd-source" data-fuente="google">Google <b>8</b></button>
+                  <button type="button" class="wd-source" data-fuente="referido">Referidos <b>5</b></button>
                 </div>
 
                 <ul class="wd-lead-list" id="ld-list">
@@ -518,15 +574,62 @@
                   o mover la que ya tenés.
                 </p>
               </div>
+
+              <div class="wd-leads wd-view" role="tabpanel" data-ld-view="seguimiento" hidden>
+                <div class="wd-leads-head">
+                  <strong>En qué quedó cada una</strong>
+                  <span class="wd-leads-total"><b>6</b> sin responder</span>
+                </div>
+                <ul class="wd-lead-list">
+                  <li class="wd-lead">
+                    <span><strong>Vanina Coria</strong><small>Entró hace 2 días</small></span>
+                    <span class="wd-state bad">Sin responder</span>
+                  </li>
+                  <li class="wd-lead">
+                    <span><strong>Gastón Rivero</strong><small>Se le mandó presupuesto el 12/11</small></span>
+                    <span class="wd-state wait">Esperando respuesta</span>
+                  </li>
+                  <li class="wd-lead">
+                    <span><strong>Estudio Paredes</strong><small>Aceptó el presupuesto</small></span>
+                    <span class="wd-state ok">Cerrado</span>
+                  </li>
+                  <li class="wd-lead">
+                    <span><strong>Club Atlético Norte</strong><small>Pidió más de lo que hacemos</small></span>
+                    <span class="wd-state">Descartado</span>
+                  </li>
+                </ul>
+                <p class="wd-note">
+                  Las que llevan más de 48 horas sin responder saltan arriba de la lista.
+                </p>
+              </div>
+
+              <div class="wd-leads wd-view" role="tabpanel" data-ld-view="paginas" hidden>
+                <div class="wd-leads-head">
+                  <strong>Qué página trae las consultas</strong>
+                  <span class="wd-leads-total"><b>1.840</b> visitas</span>
+                </div>
+                <ul class="wd-lead-list">
+                  <li class="wd-lead">
+                    <span><strong>/camisetas-deportivas</strong><small>612 visitas · 14 consultas</small></span>
+                    <span class="wd-state ok">2,3%</span>
+                  </li>
+                  <li class="wd-lead">
+                    <span><strong>/inicio</strong><small>884 visitas · 7 consultas</small></span>
+                    <span class="wd-state warn">0,8%</span>
+                  </li>
+                  <li class="wd-lead">
+                    <span><strong>/trabajos</strong><small>344 visitas · 3 consultas</small></span>
+                    <span class="wd-state warn">0,9%</span>
+                  </li>
+                </ul>
+                <p class="wd-note">
+                  La página de camisetas convierte casi el triple que la de inicio. Eso dice dónde
+                  poner el presupuesto de publicidad.
+                </p>
+              </div>
             </div>
           </article>
 
-        <p class="what-footnote reveal">
-          Un sistema de verdad tiene muchas más pantallas que estas: usuarios con distintos
-          permisos, reportes, historial de cambios, respaldos. Acá mostramos una de cada uno para
-          que se entienda la idea, no porque sea todo lo que hacemos. Contanos tu caso y vemos el
-          alcance completo.
-        </p>
       </div>
     </section>
 
@@ -542,9 +645,8 @@
         <div class="section-header reveal">
           <h2 class="section-title">Así se ve por dentro</h2>
           <p class="section-subtitle">
-            Cuatro pantallas de un sistema para un centro de entrenamiento deportivo. El de
-            verdad tiene bastantes más, pero con estas se entiende cómo trabaja. Movete por el
-            menú. En <strong>Cobros</strong> está lo que más nos piden: la plata que alguien
+            Un sistema para un centro de entrenamiento deportivo. Movete por el menú.
+            En <strong>Cobros</strong> está lo que más nos piden: la plata que alguien
             <em>dice</em> que cobró no es la misma que se puede verificar contra el banco. Tocá
             "Verificar" en un cobro y mirá cómo se recalcula el resultado del mes.
           </p>
@@ -561,7 +663,7 @@
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
-                <span>Demo · Sistema de gestión para un gimnasio (4 de sus pantallas)</span>
+                <span>Demo · Sistema de gestión para un gimnasio</span>
               </div>
               <div class="window-badge">DATOS DE EJEMPLO</div>
             </div>

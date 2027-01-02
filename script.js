@@ -326,6 +326,46 @@
 
 
   // =========================================================================
+  // Navegación por pestañas de las demos chicas
+  // =========================================================================
+  function montarPestanas(attrTab, attrVista) {
+    const tabs = document.querySelectorAll(`[${attrTab}]`);
+    const vistas = document.querySelectorAll(`[${attrVista}]`);
+    if (!tabs.length || !vistas.length) return;
+
+    function mostrar(clave) {
+      tabs.forEach((t) => {
+        const activa = t.getAttribute(attrTab) === clave;
+        t.classList.toggle("on", activa);
+        t.setAttribute("aria-selected", String(activa));
+      });
+      vistas.forEach((v) => {
+        const activa = v.getAttribute(attrVista) === clave;
+        v.classList.toggle("on", activa);
+        if (activa) v.removeAttribute("hidden");
+        else v.setAttribute("hidden", "");
+      });
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => mostrar(tab.getAttribute(attrTab)));
+      tab.addEventListener("keydown", (e) => {
+        let destino = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") destino = i + 1;
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") destino = i - 1;
+        if (destino === null) return;
+        e.preventDefault();
+        const siguiente = tabs[(destino + tabs.length) % tabs.length];
+        siguiente.focus();
+        siguiente.click();
+      });
+    });
+  }
+
+  montarPestanas("data-tn-tab", "data-tn-view");
+  montarPestanas("data-ld-tab", "data-ld-view");
+
+  // =========================================================================
   // DEMO: Tienda online con stock sincronizado
   // =========================================================================
   // Lo que muestra: el stock baja al sumar al carrito, no al pagar. Cuando
