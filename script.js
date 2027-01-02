@@ -225,44 +225,75 @@
   // La gracia de la demo es una sola: un cobro puede estar *registrado*
   // (alguien lo cargó) sin estar *verificado* (se confirmó contra el banco).
   // El resultado del mes se calcula sobre lo verificado, no sobre lo cargado.
-  // --- Navegación entre vistas -------------------------------------------
-  const spTabs = document.querySelectorAll("[data-sp-tab]");
-  const spViews = document.querySelectorAll("[data-sp-view]");
+  // --- Grupo de pestañas genérico ------------------------------------------
+  // Recibe la raíz donde buscar, así cada sistema maneja su propio menú y no
+  // se pisan entre ellos cuando hay varios en la misma página.
+  function montarGrupo(raiz, attrTab, attrVista, alCambiar) {
+    const tabs = Array.prototype.slice.call(
+      raiz.querySelectorAll("[" + attrTab + "]")
+    );
+    const vistas = Array.prototype.slice.call(
+      raiz.querySelectorAll("[" + attrVista + "]")
+    );
+    if (!tabs.length || !vistas.length) return;
 
-  if (spTabs.length && spViews.length) {
-    function mostrarVista(clave) {
-      spTabs.forEach((t) => {
-        const activa = t.getAttribute("data-sp-tab") === clave;
+    function mostrar(clave) {
+      let elegida = null;
+      tabs.forEach((t) => {
+        const activa = t.getAttribute(attrTab) === clave;
         t.classList.toggle("on", activa);
         t.setAttribute("aria-selected", String(activa));
+        if (activa) elegida = t;
       });
-      spViews.forEach((v) => {
-        const activa = v.getAttribute("data-sp-view") === clave;
+      vistas.forEach((v) => {
+        const activa = v.getAttribute(attrVista) === clave;
         v.classList.toggle("on", activa);
         if (activa) v.removeAttribute("hidden");
         else v.setAttribute("hidden", "");
       });
+      if (alCambiar && elegida) alCambiar(elegida, clave);
     }
 
-    spTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        mostrarVista(tab.getAttribute("data-sp-tab"));
-      });
-    });
-
-    // Flechas del teclado, como en cualquier grupo de pestañas
-    spTabs.forEach((tab, i) => {
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => mostrar(tab.getAttribute(attrTab)));
       tab.addEventListener("keydown", (e) => {
         let destino = null;
         if (e.key === "ArrowDown" || e.key === "ArrowRight") destino = i + 1;
         if (e.key === "ArrowUp" || e.key === "ArrowLeft") destino = i - 1;
         if (destino === null) return;
         e.preventDefault();
-        const siguiente = spTabs[(destino + spTabs.length) % spTabs.length];
+        const siguiente = tabs[(destino + tabs.length) % tabs.length];
         siguiente.focus();
         siguiente.click();
       });
     });
+  }
+
+  // --- Selector de sistema (las pestañas de arriba de la ventana) ----------
+  const barraTitulo = document.getElementById("demo-window-title");
+  const selectorSistemas = document.querySelector(".sys-tabs");
+
+  if (selectorSistemas) {
+    montarGrupo(
+      document,
+      "data-sys-tab",
+      "data-sys-view",
+      function (tab) {
+        const titulo = tab.getAttribute("data-sys-title");
+        if (barraTitulo && titulo) barraTitulo.textContent = titulo;
+      }
+    );
+  }
+
+  // --- Menú interno de cada sistema ----------------------------------------
+  const panelesSistema = document.querySelectorAll(".sys-panel");
+
+  if (panelesSistema.length) {
+    panelesSistema.forEach((panel) => {
+      montarGrupo(panel, "data-sp-tab", "data-sp-view");
+    });
+  } else {
+    montarGrupo(document, "data-sp-tab", "data-sp-view");
   }
 
   const spRows = document.getElementById("sp-rows");
@@ -323,47 +354,12 @@
     pintar();
   }
 
-
-
   // =========================================================================
   // Navegación por pestañas de las demos chicas
   // =========================================================================
-  function montarPestanas(attrTab, attrVista) {
-    const tabs = document.querySelectorAll(`[${attrTab}]`);
-    const vistas = document.querySelectorAll(`[${attrVista}]`);
-    if (!tabs.length || !vistas.length) return;
 
-    function mostrar(clave) {
-      tabs.forEach((t) => {
-        const activa = t.getAttribute(attrTab) === clave;
-        t.classList.toggle("on", activa);
-        t.setAttribute("aria-selected", String(activa));
-      });
-      vistas.forEach((v) => {
-        const activa = v.getAttribute(attrVista) === clave;
-        v.classList.toggle("on", activa);
-        if (activa) v.removeAttribute("hidden");
-        else v.setAttribute("hidden", "");
-      });
-    }
-
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => mostrar(tab.getAttribute(attrTab)));
-      tab.addEventListener("keydown", (e) => {
-        let destino = null;
-        if (e.key === "ArrowRight" || e.key === "ArrowDown") destino = i + 1;
-        if (e.key === "ArrowLeft" || e.key === "ArrowUp") destino = i - 1;
-        if (destino === null) return;
-        e.preventDefault();
-        const siguiente = tabs[(destino + tabs.length) % tabs.length];
-        siguiente.focus();
-        siguiente.click();
-      });
-    });
-  }
-
-  montarPestanas("data-tn-tab", "data-tn-view");
-  montarPestanas("data-ld-tab", "data-ld-view");
+  montarGrupo(document, "data-tn-tab", "data-tn-view");
+  montarGrupo(document, "data-ld-tab", "data-ld-view");
 
   // =========================================================================
   // DEMO: Tienda online con stock sincronizado
